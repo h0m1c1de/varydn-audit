@@ -1,0 +1,17 @@
+require "pathname"
+
+module Varydn
+  module Audit
+    class Error < StandardError; end
+
+    # Checks run by `assess`. Each responds to #call(root) and returns findings.
+    def self.checks
+      []
+    end
+  end
+end
+
+require_relative "audit/version"
+require_relative "audit/severity"
+require_relative "audit/assessment"
+require_relative "audit/cli"

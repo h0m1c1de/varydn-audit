@@ -1,0 +1,7 @@
+/.bundle/
+/coverage/
+/pkg/
+/spec/examples.txt
+/tmp/
+*.gem
+.DS_Store

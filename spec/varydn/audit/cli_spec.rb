@@ -1,0 +1,211 @@
+RSpec.describe Varydn::Audit::CLI do
+  subject(:status) { described_class.new(argv, stdout:, stderr:, checks:).call }
+
+  let(:stdout) { StringIO.new }
+  let(:stderr) { StringIO.new }
+  let(:checks) { [] }
+
+  around do |example|
+    Dir.mktmpdir("varydn-audit-cli") do |directory|
+      @repository = directory
+      example.run
+    end
+  end
+
+  attr_reader :repository
+
+  def check_returning(*severities)
+    finding = Data.define(:severity)
+    ->(_root) { severities.map { |severity| finding.new(severity:) } }
+  end
+
+  def recording_check(received)
+    lambda do |root|
+      received << root
+      []
+    end
+  end
+
+  describe "--version" do
+    let(:argv) { [ "--version" ] }
+
+    it "prints the version and exits cleanly" do
+      expect(status).to eq(described_class::EXIT_CLEAN)
+      expect(stdout.string).to eq("varydn-audit #{Varydn::Audit::VERSION}\n")
+    end
+  end
+
+  describe "--help" do
+    let(:argv) { [ "--help" ] }
+
+    it "prints usage to stdout and exits cleanly" do
+      expect(status).to eq(described_class::EXIT_CLEAN)
+      expect(stdout.string).to include("Usage: varydn-audit assess PATH")
+    end
+  end
+
+  describe "with no arguments" do
+    let(:argv) { [] }
+
+    it "prints usage to stderr and exits with a usage error" do
+      expect(status).to eq(described_class::EXIT_ERROR)
+      expect(stderr.string).to include("Usage: varydn-audit assess PATH")
+      expect(stdout.string).to be_empty
+    end
+  end
+
+  describe "an unknown command" do
+    let(:argv) { [ "scan" ] }
+
+    it "names the command and exits with a usage error" do
+      expect(status).to eq(described_class::EXIT_ERROR)
+      expect(stderr.string).to eq("varydn-audit: unknown command scan. Run varydn-audit --help\n")
+    end
+  end
+
+  describe "an unknown global flag" do
+    let(:argv) { [ "--token", "secret" ] }
+
+    it "rejects it without echoing a backtrace" do
+      expect(status).to eq(described_class::EXIT_ERROR)
+      expect(stderr.string).to eq("varydn-audit: invalid option: --token\n")
+    end
+  end
+
+  describe "assess" do
+    context "with a directory and no findings" do
+      let(:argv) { [ "assess", repository ] }
+
+      it "reports the count and exits cleanly" do
+        expect(status).to eq(described_class::EXIT_CLEAN)
+        expect(stdout.string).to eq("0 findings in #{Pathname(repository).expand_path}\n")
+      end
+    end
+
+    context "with a relative path" do
+      let(:argv) { [ "assess", "." ] }
+
+      it "expands it against the working directory" do
+        expected_root = Dir.chdir(repository) do
+          status
+          Dir.pwd
+        end
+
+        expect(stdout.string).to eq("0 findings in #{expected_root}\n")
+      end
+    end
+
+    context "with --help" do
+      let(:argv) { [ "assess", "--help" ] }
+
+      it "prints assess options and exits cleanly" do
+        expect(status).to eq(described_class::EXIT_CLEAN)
+        expect(stdout.string).to include("--fail-on LEVEL")
+      end
+    end
+
+    context "with a missing path" do
+      let(:argv) { [ "assess", File.join(repository, "absent") ] }
+
+      it "exits with a one line error" do
+        expect(status).to eq(described_class::EXIT_ERROR)
+        expect(stderr.string.lines.size).to eq(1)
+        expect(stderr.string).to include("absent does not exist")
+      end
+    end
+
+    context "with a file instead of a directory" do
+      let(:argv) { [ "assess", File.join(repository, "Gemfile") ] }
+
+      before { File.write(File.join(repository, "Gemfile"), "") }
+
+      it "exits with a one line error" do
+        expect(status).to eq(described_class::EXIT_ERROR)
+        expect(stderr.string).to include("Gemfile is not a directory")
+      end
+    end
+
+    context "without a path" do
+      let(:argv) { [ "assess" ] }
+
+      it "exits with a usage error" do
+        expect(status).to eq(described_class::EXIT_ERROR)
+        expect(stderr.string).to eq("varydn-audit: assess takes exactly one PATH, got 0\n")
+      end
+    end
+
+    context "with two paths" do
+      let(:argv) { [ "assess", repository, repository ] }
+
+      it "exits with a usage error" do
+        expect(status).to eq(described_class::EXIT_ERROR)
+        expect(stderr.string).to include("got 2")
+      end
+    end
+
+    context "with an unknown severity for --fail-on" do
+      let(:argv) { [ "assess", repository, "--fail-on", "severe" ] }
+
+      it "exits with a usage error" do
+        expect(status).to eq(described_class::EXIT_ERROR)
+        expect(stderr.string).to include("invalid argument: --fail-on severe")
+      end
+    end
+
+    context "with findings below the default threshold" do
+      let(:argv) { [ "assess", repository ] }
+      let(:checks) { [ check_returning("medium", "low") ] }
+
+      it "exits cleanly and pluralizes the count" do
+        expect(status).to eq(described_class::EXIT_CLEAN)
+        expect(stdout.string).to start_with("2 findings in ")
+      end
+    end
+
+    context "with a finding at the default threshold" do
+      let(:argv) { [ "assess", repository ] }
+      let(:checks) { [ check_returning("high") ] }
+
+      it "exits with the findings status" do
+        expect(status).to eq(described_class::EXIT_FINDINGS)
+        expect(stdout.string).to start_with("1 finding in ")
+      end
+    end
+
+    context "with --fail-on lowered below the findings" do
+      let(:argv) { [ "assess", repository, "--fail-on", "low" ] }
+      let(:checks) { [ check_returning("info"), check_returning("low") ] }
+
+      it "exits with the findings status" do
+        expect(status).to eq(described_class::EXIT_FINDINGS)
+      end
+    end
+
+    context "with --fail-on raised above the findings" do
+      let(:argv) { [ "assess", repository, "--fail-on", "critical" ] }
+      let(:checks) { [ check_returning("high") ] }
+
+      it "exits cleanly" do
+        expect(status).to eq(described_class::EXIT_CLEAN)
+      end
+    end
+
+    it "passes the expanded root to every check" do
+      received = []
+      checks = [ recording_check(received), recording_check(received) ]
+
+      described_class.new([ "assess", repository ], stdout:, stderr:, checks:).call
+
+      expect(received).to eq([ Pathname(repository).expand_path ] * 2)
+    end
+  end
+
+  describe "an interrupt" do
+    let(:argv) { [ "assess", repository ] }
+    let(:checks) { [ ->(_root) { raise Interrupt } ] }
+
+    it "exits with the conventional interrupted status" do
+      expect(status).to eq(described_class::EXIT_INTERRUPTED)
+    end
+  end
+end
