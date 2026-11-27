@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://varydn.com/schemas/varydn-audit/report-1.json",
+  "title": "varydn-audit report, schema version 1",
+  "type": "object",
+  "required": ["schema_version", "tool", "scan", "summary", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "const": "varydn-audit" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+" }
+      }
+    },
+    "scan": {
+      "type": "object",
+      "required": ["root", "started_at", "finished_at", "files_scanned", "files_skipped"],
+      "additionalProperties": false,
+      "properties": {
+        "root": { "type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^[^/]+$" },
+        "started_at": { "type": "string", "format": "date-time" },
+        "finished_at": { "type": "string", "format": "date-time" },
+        "files_scanned": { "type": "integer", "minimum": 0 },
+        "files_skipped": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["low", "medium", "high", "critical", "total", "by_category"],
+      "additionalProperties": false,
+      "properties": {
+        "low": { "type": "integer", "minimum": 0 },
+        "medium": { "type": "integer", "minimum": 0 },
+        "high": { "type": "integer", "minimum": 0 },
+        "critical": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 },
+        "by_category": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": [
+        "rule_id", "category", "severity", "title", "file", "line", "excerpt",
+        "remediation", "in_test_code", "fingerprint", "occurrences", "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9]+(?:[._][a-z0-9]+)*$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "severity": { "enum": ["low", "medium", "high", "critical"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "file": { "type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^[^/~]" },
+        "line": { "type": ["integer", "null"], "minimum": 1 },
+        "excerpt": { "type": "string", "maxLength": 2000 },
+        "remediation": { "type": "string", "maxLength": 1000 },
+        "in_test_code": { "type": "boolean" },
+        "fingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "occurrences": { "type": "integer", "minimum": 1 },
+        "evidence": { "type": "object" }
+      }
+    }
+  }
+}

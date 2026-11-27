@@ -1,7 +1,9 @@
 module Varydn
   module Audit
+    # Closed vocabulary, identical to the console's ScanReport::SEVERITIES. A
+    # level the console has never seen makes it refuse the whole report.
     module Severity
-      LEVELS = %w[info low medium high critical].freeze
+      LEVELS = %w[low medium high critical].freeze
 
       def self.valid?(level)
         LEVELS.include?(level.to_s)

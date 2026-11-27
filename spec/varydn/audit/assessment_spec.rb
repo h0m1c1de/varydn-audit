@@ -1,18 +1,35 @@
 RSpec.describe Varydn::Audit::Assessment do
-  let(:finding) { Data.define(:severity) }
+  let(:times) { [ Time.utc(2026, 11, 25, 12, 0, 0), Time.utc(2026, 11, 25, 12, 0, 2) ] }
+  let(:clock) { -> { times.shift } }
 
-  it "collects findings from every check in order" do
-    Dir.mktmpdir do |repository|
+  it "collects findings from every check into a report" do
+    Dir.mktmpdir("acme-health") do |repository|
       checks = [
-        ->(_root) { [ finding.new(severity: "low") ] },
+        ->(_root) { [ build_finding(severity: "low", rule_id: "test.low") ] },
         ->(_root) { [] },
-        ->(_root) { [ finding.new(severity: "high"), finding.new(severity: "info") ] }
+        ->(_root) { [ build_finding(severity: "high", rule_id: "test.high") ] }
       ]
 
-      result = described_class.new(repository, checks:).run
+      report = described_class.new(repository, checks:, clock:).run
 
-      expect(result.findings.map(&:severity)).to eq(%w[low high info])
-      expect(result.root).to eq(Pathname(repository).expand_path)
+      expect(report.findings.map(&:rule_id)).to eq(%w[test.high test.low])
+      expect(report.root_name).to eq(File.basename(repository))
+      expect([ report.started_at,
+               report.finished_at ]).to eq([ Time.utc(2026, 11, 25, 12, 0, 0), Time.utc(2026, 11, 25, 12, 0, 2) ])
+    end
+  end
+
+  it "passes the expanded root to every check" do
+    Dir.mktmpdir do |repository|
+      received = []
+      check = lambda do |root|
+        received << root
+        []
+      end
+
+      described_class.new(repository, checks: [ check, check ]).run
+
+      expect(received).to eq([ Pathname(repository).expand_path ] * 2)
     end
   end
 
@@ -21,18 +38,5 @@ RSpec.describe Varydn::Audit::Assessment do
 
     expect { described_class.new("/nonexistent/varydn-audit", checks: [ check ]).run }
       .to raise_error(Varydn::Audit::Error, "/nonexistent/varydn-audit does not exist")
-  end
-
-  describe Varydn::Audit::Assessment::Result do
-    it "fails only when a finding meets the threshold" do
-      result = described_class.new(root: Pathname("/"), findings: [ finding.new(severity: "medium") ])
-
-      expect(result.fails?("medium")).to be(true)
-      expect(result.fails?("high")).to be(false)
-    end
-
-    it "never fails without findings" do
-      expect(described_class.new(root: Pathname("/"), findings: []).fails?("info")).to be(false)
-    end
   end
 end

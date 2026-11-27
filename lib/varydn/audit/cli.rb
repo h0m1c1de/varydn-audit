@@ -11,7 +11,7 @@ module Varydn
       DEFAULT_FAIL_ON = "high".freeze
 
       USAGE = <<~USAGE.freeze
-        Usage: varydn-audit assess PATH [options]
+        Usage: varydn-audit assess PATH [--output DIR] [--fail-on LEVEL]
                varydn-audit --version
                varydn-audit --help
 
@@ -57,16 +57,21 @@ module Varydn
       end
 
       def assess(arguments)
-        settings = { fail_on: DEFAULT_FAIL_ON, help: false }
+        settings = { fail_on: DEFAULT_FAIL_ON, output: nil, help: false }
         parser = assess_parser(settings)
         paths = parser.parse(arguments)
 
         return print_and_exit(@stdout, parser.help, EXIT_CLEAN) if settings[:help]
         raise Error, "assess takes exactly one PATH, got #{paths.size}" unless paths.one?
 
-        result = Assessment.new(paths.first, checks: @checks).run
-        @stdout.puts summary(result)
-        result.fails?(settings[:fail_on]) ? EXIT_FINDINGS : EXIT_CLEAN
+        run_assessment(paths.first, settings)
+      end
+
+      def run_assessment(path, settings)
+        report = Assessment.new(path, checks: @checks).run
+        @stdout.puts summary(report, path)
+        write_report(report, settings[:output]) if settings[:output]
+        report.fails?(settings[:fail_on]) ? EXIT_FINDINGS : EXIT_CLEAN
       end
 
       def assess_parser(settings)
@@ -75,13 +80,20 @@ module Varydn
           options.on("--fail-on LEVEL", Severity::LEVELS,
                      "Exit 1 when any finding is at or above LEVEL (#{Severity::LEVELS.join(", ")}). " \
                      "Default: #{DEFAULT_FAIL_ON}") { |level| settings[:fail_on] = level }
+          options.on("--output DIR", "Write report.json into DIR, creating it if needed") do |directory|
+            settings[:output] = directory
+          end
           options.on("-h", "--help", "Show this help") { settings[:help] = true }
         end
       end
 
-      def summary(result)
-        noun = result.findings.one? ? "finding" : "findings"
-        "#{result.findings.size} #{noun} in #{result.root}"
+      def summary(report, path)
+        noun = report.findings.one? ? "finding" : "findings"
+        "#{report.findings.size} #{noun} in #{Pathname(path).expand_path}"
+      end
+
+      def write_report(report, directory)
+        ReportWriter.new(directory).write(report).each { |written| @stdout.puts "Wrote #{written}" }
       end
 
       def print_and_exit(stream, message, status)

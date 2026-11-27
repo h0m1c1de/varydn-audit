@@ -15,8 +15,9 @@ RSpec.describe Varydn::Audit::CLI do
   attr_reader :repository
 
   def check_returning(*severities)
-    finding = Data.define(:severity)
-    ->(_root) { severities.map { |severity| finding.new(severity:) } }
+    lambda do |_root|
+      severities.map.with_index { |severity, index| build_finding(severity:, rule_id: "test.#{severity}_#{index}") }
+    end
   end
 
   def recording_check(received)
@@ -174,7 +175,7 @@ RSpec.describe Varydn::Audit::CLI do
 
     context "with --fail-on lowered below the findings" do
       let(:argv) { [ "assess", repository, "--fail-on", "low" ] }
-      let(:checks) { [ check_returning("info"), check_returning("low") ] }
+      let(:checks) { [ check_returning("low"), check_returning("low") ] }
 
       it "exits with the findings status" do
         expect(status).to eq(described_class::EXIT_FINDINGS)
@@ -197,6 +198,28 @@ RSpec.describe Varydn::Audit::CLI do
       described_class.new([ "assess", repository ], stdout:, stderr:, checks:).call
 
       expect(received).to eq([ Pathname(repository).expand_path ] * 2)
+    end
+  end
+
+  describe "assess --output" do
+    let(:output) { File.join(repository, "out", "nested") }
+    let(:argv) { [ "assess", repository, "--output", output ] }
+    let(:checks) { [ check_returning("medium") ] }
+
+    it "writes report.json into a created directory and names it" do
+      expect(status).to eq(described_class::EXIT_CLEAN)
+
+      report = JSON.parse(File.read(File.join(output, "report.json")))
+      expect(report["findings"].size).to eq(1)
+      expect(stdout.string).to include("Wrote #{Pathname(output).expand_path.join("report.json")}")
+    end
+
+    it "exits with a one line error when the directory cannot be created" do
+      File.write(File.join(repository, "out"), "")
+
+      expect(status).to eq(described_class::EXIT_ERROR)
+      expect(stderr.string).to start_with("varydn-audit: could not write the report to ")
+      expect(stderr.string.lines.size).to eq(1)
     end
   end
 
