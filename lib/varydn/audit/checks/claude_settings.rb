@@ -95,7 +95,8 @@ module Varydn
           Finding.new(
             rule_id: "agent.secret_path_not_denied", category: "agent_permissions", severity: "medium",
             title: "Project settings do not stop Claude Code reading #{secret.label}",
-            file: ".claude/settings.json", excerpt: "missing deny: #{secret.suggested.join(", ")}", evidence: { "secret_path" => secret.id, "suggested_deny" => secret.suggested },
+            file: ".claude/settings.json", excerpt: "missing deny: #{secret.suggested.join(", ")}",
+            evidence: { "secret_path" => secret.id, "suggested_deny" => secret.suggested },
             remediation: "Add #{secret.suggested.join(" and ")} to permissions.deny in .claude/settings.json. " \
                          "A Read deny does not stop `cat` through Bash, so restrict Bash as well."
           )
