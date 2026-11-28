@@ -89,11 +89,13 @@ module Varydn
           SECRET_PATHS.select { |secret| rails || !secret.rails_only }
         end
 
+        # The excerpt names the missing rules, which also keeps each secret
+        # path's fingerprint distinct: they share a rule id and a file.
         def undenied(secret)
           Finding.new(
             rule_id: "agent.secret_path_not_denied", category: "agent_permissions", severity: "medium",
-            title: "Project settings do not stop Claude Code reading #{secret.label}", file: ".claude/settings.json",
-            excerpt: "", evidence: { "secret_path" => secret.id, "suggested_deny" => secret.suggested },
+            title: "Project settings do not stop Claude Code reading #{secret.label}",
+            file: ".claude/settings.json", excerpt: "missing deny: #{secret.suggested.join(", ")}", evidence: { "secret_path" => secret.id, "suggested_deny" => secret.suggested },
             remediation: "Add #{secret.suggested.join(" and ")} to permissions.deny in .claude/settings.json. " \
                          "A Read deny does not stop `cat` through Bash, so restrict Bash as well."
           )

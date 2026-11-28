@@ -109,6 +109,17 @@ RSpec.describe Varydn::Audit::Checks::ClaudeSettings do
       expect(undenied).to eq(%w[env_files rails_master_key rails_credentials_keys])
     end
 
+    it "keeps one finding per secret path through the report's fingerprint collapse" do
+      write("config/application.rb", "module Acme; end\n")
+      settings
+
+      report = Varydn::Audit::Report.new(root:, findings:, started_at: Time.now, finished_at: Time.now)
+
+      expect(report.findings.map { |finding| finding.evidence["secret_path"] })
+        .to contain_exactly("env_files", "rails_master_key", "rails_credentials_keys")
+      expect(report.findings.map(&:excerpt)).to include("missing deny: Read(./.env), Read(./.env.*)")
+    end
+
     it "suppresses only the path a deny rule covers" do
       write("config/application.rb", "module Acme; end\n")
       settings(deny: [ "Read(./config/master.key)" ])
