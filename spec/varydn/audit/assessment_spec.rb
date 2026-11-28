@@ -5,9 +5,9 @@ RSpec.describe Varydn::Audit::Assessment do
   it "collects findings from every check into a report" do
     Dir.mktmpdir("acme-health") do |repository|
       checks = [
-        ->(_root) { [ build_finding(severity: "low", rule_id: "test.low") ] },
-        ->(_root) { [] },
-        ->(_root) { [ build_finding(severity: "high", rule_id: "test.high") ] }
+        ->(_repository) { [ build_finding(severity: "low", rule_id: "test.low") ] },
+        ->(_repository) { [] },
+        ->(_repository) { [ build_finding(severity: "high", rule_id: "test.high") ] }
       ]
 
       report = described_class.new(repository, checks:, clock:).run
@@ -19,22 +19,26 @@ RSpec.describe Varydn::Audit::Assessment do
     end
   end
 
-  it "passes the expanded root to every check" do
+  it "hands every check the same repository and reports its file counts" do
     Dir.mktmpdir do |repository|
+      File.write(File.join(repository, "CLAUDE.md"), "rules")
+      File.binwrite(File.join(repository, "logo.png"), "\x89PNG\0\0")
       received = []
-      check = lambda do |root|
-        received << root
+      check = lambda do |checked|
+        received << checked
         []
       end
 
-      described_class.new(repository, checks: [ check, check ]).run
+      report = described_class.new(repository, checks: [ check, check ]).run
 
-      expect(received).to eq([ Pathname(repository).expand_path ] * 2)
+      expect(received.uniq.size).to eq(1)
+      expect(received.first.root).to eq(Pathname(repository).expand_path)
+      expect([ report.files_scanned, report.files_skipped, report.skipped["binary"] ]).to eq([ 1, 1, 1 ])
     end
   end
 
   it "does not run any check against a missing root" do
-    check = ->(_root) { raise "check ran" }
+    check = ->(_repository) { raise "check ran" }
 
     expect { described_class.new("/nonexistent/varydn-audit", checks: [ check ]).run }
       .to raise_error(Varydn::Audit::Error, "/nonexistent/varydn-audit does not exist")

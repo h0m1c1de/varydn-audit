@@ -91,12 +91,20 @@ RSpec.describe Varydn::Audit::Report do
   it "writes UTC ISO 8601 timestamps and the counts it was given" do
     local_start = Time.new(2026, 11, 25, 7, 0, 0, "-05:00")
     report = described_class.new(root: "/r", findings: [], started_at: local_start, finished_at: local_start + 1,
-                                 files_scanned: 12, files_skipped: 3)
+                                 files_scanned: 12, skipped: { "binary" => 2, "ignored" => 1 })
 
     expect(JSON.parse(report.to_json)["scan"]).to eq(
       "root" => "r", "started_at" => "2026-11-25T12:00:00Z", "finished_at" => "2026-11-25T12:00:01Z",
-      "files_scanned" => 12, "files_skipped" => 3
+      "files_scanned" => 12, "files_skipped" => 3,
+      "skipped" => {
+        "ignored" => 1, "untracked" => 0, "excluded_directory" => 0, "outside_root" => 0,
+        "not_a_file" => 0, "binary" => 2, "oversized" => 0, "unreadable" => 0
+      }
     )
+  end
+
+  it "refuses a skip reason the walker does not produce" do
+    expect { report_for([], skipped: { "misc" => 1 }) }.to raise_error(ArgumentError, "unknown skip reasons: misc")
   end
 
   it "refuses a finish before the start" do

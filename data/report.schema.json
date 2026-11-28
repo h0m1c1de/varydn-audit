@@ -18,14 +18,29 @@
     },
     "scan": {
       "type": "object",
-      "required": ["root", "started_at", "finished_at", "files_scanned", "files_skipped"],
+      "required": ["root", "started_at", "finished_at", "files_scanned", "files_skipped", "skipped"],
       "additionalProperties": false,
       "properties": {
         "root": { "type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^[^/]+$" },
         "started_at": { "type": "string", "format": "date-time" },
         "finished_at": { "type": "string", "format": "date-time" },
         "files_scanned": { "type": "integer", "minimum": 0 },
-        "files_skipped": { "type": "integer", "minimum": 0 }
+        "files_skipped": { "type": "integer", "minimum": 0 },
+        "skipped": {
+          "type": "object",
+          "required": ["ignored", "untracked", "excluded_directory", "outside_root", "not_a_file", "binary", "oversized", "unreadable"],
+          "additionalProperties": false,
+          "properties": {
+            "ignored": { "type": "integer", "minimum": 0 },
+            "untracked": { "type": "integer", "minimum": 0 },
+            "excluded_directory": { "type": "integer", "minimum": 0 },
+            "outside_root": { "type": "integer", "minimum": 0 },
+            "not_a_file": { "type": "integer", "minimum": 0 },
+            "binary": { "type": "integer", "minimum": 0 },
+            "oversized": { "type": "integer", "minimum": 0 },
+            "unreadable": { "type": "integer", "minimum": 0 }
+          }
+        }
       }
     },
     "summary": {

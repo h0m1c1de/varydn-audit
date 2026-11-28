@@ -12,9 +12,11 @@ module Varydn
         raise Error, "#{@root} is not a directory" unless @root.directory?
 
         started_at = @clock.call
-        findings = @checks.flat_map { |check| check.call(@root) }
+        repository = Repository.new(@root)
+        findings = @checks.flat_map { |check| check.call(repository) }
 
-        Report.new(root: @root, findings:, started_at:, finished_at: @clock.call)
+        Report.new(root: @root, findings:, started_at:, finished_at: @clock.call,
+                   files_scanned: repository.files.size, skipped: repository.skipped)
       end
     end
   end

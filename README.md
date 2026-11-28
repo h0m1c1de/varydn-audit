@@ -7,13 +7,21 @@ uploaded.
 ## Usage
 
 ```
-varydn-audit assess PATH [--fail-on LEVEL]
+varydn-audit assess PATH [--output DIR] [--fail-on LEVEL]
 varydn-audit --version
 varydn-audit --help
 ```
 
 Exit status: `0` no findings at or above `--fail-on` (default `high`), `1` at
 least one such finding, `2` usage or runtime error, `130` interrupted.
+
+## What it reads
+
+In a git checkout, only tracked files. Ignored files such as `.env` are never
+opened. Outside git, every file under `PATH`. Either way it skips dependency
+and build directories (`vendor`, `node_modules`, `tmp` and similar), binaries,
+files over 8 MiB, and symlinks that resolve outside `PATH`. Every skipped
+entry is counted by reason under `scan.skipped` in `report.json`.
 
 ## Development
 
