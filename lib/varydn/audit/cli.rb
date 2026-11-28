@@ -80,7 +80,7 @@ module Varydn
           options.on("--fail-on LEVEL", Severity::LEVELS,
                      "Exit 1 when any finding is at or above LEVEL (#{Severity::LEVELS.join(", ")}). " \
                      "Default: #{DEFAULT_FAIL_ON}") { |level| settings[:fail_on] = level }
-          options.on("--output DIR", "Write report.json into DIR, creating it if needed") do |directory|
+          options.on("--output DIR", "Write report.json and report.md into DIR, creating it if needed") do |directory|
             settings[:output] = directory
           end
           options.on("-h", "--help", "Show this help") { settings[:help] = true }
