@@ -5,9 +5,9 @@ RSpec.describe Varydn::Audit::Assessment do
   it "collects findings from every check into a report" do
     Dir.mktmpdir("acme-health") do |repository|
       checks = [
-        ->(_repository) { [ build_finding(severity: "low", rule_id: "test.low") ] },
-        ->(_repository) { [] },
-        ->(_repository) { [ build_finding(severity: "high", rule_id: "test.high") ] }
+        ->(_subject) { [ build_finding(severity: "low", rule_id: "test.low") ] },
+        ->(_subject) { [] },
+        ->(_subject) { [ build_finding(severity: "high", rule_id: "test.high") ] }
       ]
 
       report = described_class.new(repository, checks:, clock:).run
@@ -32,13 +32,13 @@ RSpec.describe Varydn::Audit::Assessment do
       report = described_class.new(repository, checks: [ check, check ]).run
 
       expect(received.uniq.size).to eq(1)
-      expect(received.first.root).to eq(Pathname(repository).expand_path)
+      expect(received.first.repository.root).to eq(Pathname(repository).expand_path)
       expect([ report.files_scanned, report.files_skipped, report.skipped["binary"] ]).to eq([ 1, 1, 1 ])
     end
   end
 
   it "does not run any check against a missing root" do
-    check = ->(_repository) { raise "check ran" }
+    check = ->(_subject) { raise "check ran" }
 
     expect { described_class.new("/nonexistent/varydn-audit", checks: [ check ]).run }
       .to raise_error(Varydn::Audit::Error, "/nonexistent/varydn-audit does not exist")

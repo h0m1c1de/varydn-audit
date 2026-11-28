@@ -9,11 +9,14 @@ module Varydn
       SCHEMA_VERSION = 1
       TOOL_NAME = "varydn-audit".freeze
 
-      attr_reader :root_name, :findings, :started_at, :finished_at, :files_scanned, :skipped
+      NOT_EVALUATED = { "status" => "not_evaluated", "files" => [] }.freeze
+
+      attr_reader :root_name, :findings, :started_at, :finished_at, :files_scanned, :skipped, :agent_configuration
 
       # Only the directory name of the root is kept. The full path names the
       # operator's home directory and differs between machines.
-      def initialize(root:, findings:, started_at:, finished_at:, files_scanned: 0, skipped: {})
+      def initialize(root:, findings:, started_at:, finished_at:, files_scanned: 0, skipped: {},
+                     agent_configuration: NOT_EVALUATED)
         raise ArgumentError, "finished_at is before started_at" if finished_at < started_at
 
         @root_name = Pathname(root).basename.to_s
@@ -22,6 +25,7 @@ module Varydn
         @finished_at = finished_at.utc
         @files_scanned = files_scanned
         @skipped = every_skip_reason(skipped)
+        @agent_configuration = agent_configuration
       end
 
       def files_skipped
@@ -54,6 +58,7 @@ module Varydn
             "skipped" => skipped
           },
           "summary" => summary,
+          "agent_configuration" => agent_configuration,
           "findings" => findings.map(&:as_json)
         }
       end

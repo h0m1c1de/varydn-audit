@@ -4,9 +4,9 @@ module Varydn
   module Audit
     class Error < StandardError; end
 
-    # Checks run by `assess`. Each responds to #call(repository) and returns findings.
+    # Checks run by `assess`. Each responds to #call(subject) and returns findings.
     def self.checks
-      []
+      [ ->(subject) { subject.agent_configuration.findings } ]
     end
   end
 end
@@ -19,5 +19,10 @@ require_relative "audit/report"
 require_relative "audit/report_writer"
 require_relative "audit/git_index"
 require_relative "audit/repository"
+require_relative "audit/agent_configuration"
+require_relative "audit/agent_configuration/documents"
+require_relative "audit/agent_configuration/front_matter"
+require_relative "audit/agent_configuration/summaries"
+require_relative "audit/subject"
 require_relative "audit/assessment"
 require_relative "audit/cli"
