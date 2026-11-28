@@ -241,7 +241,8 @@ RSpec.describe Varydn::Audit::CLI do
 
         report = JSON.parse(File.read(File.join(output, "report.json")))
         expect(report["agent_configuration"]["files"].map { |file| file["path"] }).to eq([ ".mcp.json", "CLAUDE.md" ])
-        expect(report["findings"].map { |finding| finding["rule_id"] }).to eq([ "config.unparseable" ])
+        expect(report["findings"].map { |finding| finding["rule_id"] })
+          .to eq(%w[agent.secret_path_not_denied config.unparseable])
       end
     end
 
