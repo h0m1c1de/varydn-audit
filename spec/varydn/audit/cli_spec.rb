@@ -15,14 +15,14 @@ RSpec.describe Varydn::Audit::CLI do
   attr_reader :repository
 
   def check_returning(*severities)
-    lambda do |_root|
+    lambda do |_repository|
       severities.map.with_index { |severity, index| build_finding(severity:, rule_id: "test.#{severity}_#{index}") }
     end
   end
 
   def recording_check(received)
-    lambda do |root|
-      received << root
+    lambda do |checked|
+      received << checked.root
       []
     end
   end

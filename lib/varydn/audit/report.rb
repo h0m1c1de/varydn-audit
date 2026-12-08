@@ -9,11 +9,11 @@ module Varydn
       SCHEMA_VERSION = 1
       TOOL_NAME = "varydn-audit".freeze
 
-      attr_reader :root_name, :findings, :started_at, :finished_at, :files_scanned, :files_skipped
+      attr_reader :root_name, :findings, :started_at, :finished_at, :files_scanned, :skipped
 
       # Only the directory name of the root is kept. The full path names the
       # operator's home directory and differs between machines.
-      def initialize(root:, findings:, started_at:, finished_at:, files_scanned: 0, files_skipped: 0)
+      def initialize(root:, findings:, started_at:, finished_at:, files_scanned: 0, skipped: {})
         raise ArgumentError, "finished_at is before started_at" if finished_at < started_at
 
         @root_name = Pathname(root).basename.to_s
@@ -21,7 +21,11 @@ module Varydn
         @started_at = started_at.utc
         @finished_at = finished_at.utc
         @files_scanned = files_scanned
-        @files_skipped = files_skipped
+        @skipped = every_skip_reason(skipped)
+      end
+
+      def files_skipped
+        skipped.values.sum
       end
 
       def fails?(threshold)
@@ -46,7 +50,8 @@ module Varydn
             "started_at" => started_at.iso8601,
             "finished_at" => finished_at.iso8601,
             "files_scanned" => files_scanned,
-            "files_skipped" => files_skipped
+            "files_skipped" => files_skipped,
+            "skipped" => skipped
           },
           "summary" => summary,
           "findings" => findings.map(&:as_json)
@@ -58,6 +63,13 @@ module Varydn
       end
 
       private
+
+      def every_skip_reason(skipped)
+        unknown = skipped.keys - Repository::SKIP_REASONS
+        raise ArgumentError, "unknown skip reasons: #{unknown.join(", ")}" if unknown.any?
+
+        Repository::SKIP_REASONS.to_h { |reason| [ reason, skipped.fetch(reason, 0) ] }.freeze
+      end
 
       # Identical lines share a fingerprint by construction. They are reported
       # once, at the first location, with the count in `occurrences`, so a
