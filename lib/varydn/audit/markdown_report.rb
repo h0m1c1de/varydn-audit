@@ -3,23 +3,32 @@ module Varydn
     # report.md: the readable form of a Report, for the buyer and the auditor.
     # Rendered only from the report's own data, so it carries exactly what
     # report.json carries and is already redacted. Text that came from the
-    # repository goes into code spans, so it cannot inject markdown.
+    # repository or from GitHub goes into code spans, so it cannot inject
+    # markdown. Every section renders, saying so when it found nothing or
+    # could not be evaluated.
     class MarkdownReport
       SEVERITY_ORDER = Severity::LEVELS.reverse.freeze
 
       include Copy
+      include Formatting
+      include FindingSections
+      include EvidenceSections
 
       def initialize(report)
         @report = report
+        @view = ReportView.new(report)
       end
 
       def render
-        [ header, summary, findings, inventory, *not_evaluated, limitations ].join("\n\n").concat("\n")
+        [
+          header, executive_summary, policy_checks, findings, sensitive_path_map, agent_inventory,
+          pull_request_sample, control_mapping, limitations, manual_review_notes
+        ].join("\n\n").concat("\n")
       end
 
       private
 
-      attr_reader :report
+      attr_reader :report, :view
 
       def header
         <<~MARKDOWN.chomp
@@ -30,96 +39,75 @@ module Varydn
         MARKDOWN
       end
 
-      def summary
-        counts = report.summary
-        rows = SEVERITY_ORDER.map { |level| "| #{level.capitalize} | #{counts.fetch(level)} |" }
-
-        total = "| **Total** | **#{counts.fetch("total")}** |"
-        [ "## Summary", "", "| Severity | Findings |", "| --- | --- |", *rows, total ].join("\n")
+      def executive_summary
+        [ "## Executive summary", finding_sentence, check_sentence, pull_sentence, severity_table, top_risks ]
+          .compact.join("\n\n")
       end
 
-      # Findings arrive worst first, so a heading is emitted wherever the
-      # severity changes and numbering runs through the whole list.
-      def findings
-        return "## Findings\n\nNo findings at any severity." if report.findings.empty?
+      def finding_sentence
+        counts = view.severity_counts
+        breakdown = SEVERITY_ORDER.map { |level| "#{counts.fetch(level)} #{level}" }.join(", ")
+        "#{count(report.findings.size, "finding")}: #{breakdown}."
+      end
 
-        blocks = report.findings.each_with_index.flat_map do |finding, index|
-          [ severity_heading(index), finding_block(finding, index + 1) ].compact
+      def check_sentence
+        return "The policy checks did not run." if view.checks.empty?
+
+        tally = view.check_tally
+        "Of #{view.checks.size} policy checks, #{tally.fetch("failed")} failed, #{tally.fetch("passed")} passed, " \
+          "#{tally.fetch("not_evaluated")} could not be evaluated and #{tally.fetch("not_applicable")} did not apply."
+      end
+
+      def pull_sentence
+        return "Merged pull requests were not read: #{view.pulls_reason}." unless view.pulls_evaluated?
+
+        tally = view.pull_tally
+        "#{count(tally.fetch(:read), "merged pull request")} read since #{view.window.fetch("since")[0, 10]}. " \
+          "#{tally.fetch(:agent_involved)} showed agent involvement, #{tally.fetch(:without_human_approval)} " \
+          "merged without a human approval, and #{tally.fetch(:unreviewed_sensitive)} of those touched a " \
+          "sensitive path."
+      end
+
+      def severity_table
+        counts = view.severity_counts
+        rows = SEVERITY_ORDER.map { |level| [ level.capitalize, counts.fetch(level).to_s ] }
+        table(%w[Severity Findings], [ *rows, [ "**Total**", "**#{report.findings.size}**" ] ])
+      end
+
+      def top_risks
+        risks = view.top_risks
+        return "No critical or high findings." if risks.empty?
+
+        items = risks.each_with_index.map do |risk, index|
+          "#{index + 1}. **#{risk.title}** (#{risk.severity}, #{count(risk.count, "finding")})"
         end
-
-        [ "## Findings", *blocks ].join("\n\n")
+        [ "Highest risks:", "", *items ].join("\n")
       end
 
-      def severity_heading(index)
-        severity = report.findings[index].severity
-        "### #{severity.capitalize}" if index.zero? || report.findings[index - 1].severity != severity
-      end
+      def policy_checks
+        return "## Policy checks\n\nNot evaluated." if view.checks.empty?
 
-      def finding_block(finding, number)
-        [ "#### #{number}. #{finding.title}", "", *finding_details(finding) ].join("\n")
-      end
-
-      def finding_details(finding)
-        location = finding.line ? "#{finding.file}:#{finding.line}" : finding.file
-
-        [ "- Rule: #{code(finding.rule_id)}", "- Location: #{code(location)}", *optional_details(finding) ]
-      end
-
-      def optional_details(finding)
-        [
-          ("- Excerpt: #{code(finding.excerpt)}" unless finding.excerpt.strip.empty?),
-          ("- Occurrences: #{finding.occurrences}" if finding.occurrences > 1),
-          ("- Remediation: #{finding.remediation}" unless finding.remediation.strip.empty?)
-        ].compact
-      end
-
-      def inventory
-        configuration = report.agent_configuration
-
-        body = case configuration.fetch("status")
-               when "none_found" then "No agent configuration was found in the repository."
-               when "not_evaluated" then "Not evaluated."
-               else inventory_table(configuration.fetch("files"))
-               end
-
-        "## Agent configuration inventory\n\n#{body}"
-      end
-
-      def inventory_table(files)
-        rows = files.map do |file|
-          "| #{KIND_LABELS.fetch(file["kind"])} | #{cell(code(file["path"]))} | #{file_note(file)} |"
+        rows = view.checks.map do |check|
+          [ cell(check["title"]), CHECK_STATUS_LABELS.fetch(check["status"]), check_detail(check) ]
         end
-
-        [ "| Kind | Path | Notes |", "| --- | --- | --- |", *rows ].join("\n")
+        "## Policy checks\n\n#{table(%w[Check Status Detail], rows)}"
       end
 
-      def file_note(file)
-        return cell("Could not be parsed: #{code(file["error"])}") unless file["parsed"]
-        return "Parsed" unless file["kind"] == "codeowners"
+      def check_detail(check)
+        return count(check["findings"], "finding") if check["status"] == "failed"
 
-        file["summary"]["effective"] ? "Effective" : "Ignored by GitHub, another CODEOWNERS takes precedence"
-      end
-
-      def not_evaluated
-        NOT_EVALUATED.map { |section, reason| "## #{section}\n\n#{reason}" }
+        reason = check["reason"].to_s
+        cell(reason.empty? ? reason : "#{reason[0].upcase}#{reason[1..]}.".sub(/\.\.\z/, "."))
       end
 
       def limitations
         [ "## Methodology and limitations", "", *LIMITATIONS.map { |limitation| "- #{limitation}" } ].join("\n")
       end
 
-      # A code span fenced with one more backtick than the longest run inside
-      # it, padded when the text starts or ends with a backtick.
-      def code(text)
-        text = text.to_s.gsub(/\s*\n\s*/, " ").strip
-        fence = "`" * (text.scan(/`+/).map(&:length).max.to_i + 1)
-        padding = text.start_with?("`") || text.end_with?("`") ? " " : ""
-        "#{fence}#{padding}#{text}#{padding}#{fence}"
-      end
-
-      # GitHub tables split on a pipe even inside a code span.
-      def cell(text)
-        text.gsub("|", "\\|")
+      # The operator's own words, as they wrote them.
+      def manual_review_notes
+        notes = report.notes.to_s.strip
+        "## Manual review notes\n\n#{notes.empty? ? NO_NOTES : notes}"
       end
     end
   end

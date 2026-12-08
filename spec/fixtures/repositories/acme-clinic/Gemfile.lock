@@ -1,0 +1,19 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    devise (4.9.4)
+    pundit (2.4.0)
+    rails (8.1.1)
+    stripe (13.3.0)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  devise
+  pundit
+  rails (~> 8.1)
+  stripe
+
+BUNDLED WITH
+   2.6.2

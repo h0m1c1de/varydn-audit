@@ -1,0 +1,1282 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "varydn-audit",
+    "version": "0.1.0"
+  },
+  "scan": {
+    "root": "acme-clinic",
+    "started_at": "2026-12-08T15:00:00Z",
+    "finished_at": "2026-12-08T15:00:04Z",
+    "files_scanned": 10,
+    "files_skipped": 0,
+    "skipped": {
+      "ignored": 0,
+      "untracked": 0,
+      "excluded_directory": 0,
+      "outside_root": 0,
+      "not_a_file": 0,
+      "binary": 0,
+      "oversized": 0,
+      "unreadable": 0
+    }
+  },
+  "summary": {
+    "low": 0,
+    "medium": 1,
+    "high": 12,
+    "critical": 0,
+    "total": 13,
+    "by_category": {
+      "agent_instructions": 1,
+      "agent_permissions": 2,
+      "review_policy": 10
+    }
+  },
+  "agent_configuration": {
+    "status": "found",
+    "files": [
+      {
+        "kind": "claude_settings",
+        "path": ".claude/settings.json",
+        "parsed": true,
+        "summary": {
+          "permissions": {
+            "allow": [
+              "Bash(*)",
+              "Read(**)"
+            ],
+            "deny": [
+              "Read(./.env)"
+            ],
+            "ask": [],
+            "default_mode": null,
+            "additional_directories": []
+          },
+          "hooks": [],
+          "env_keys": [],
+          "enabled_mcp_servers": [],
+          "enable_all_project_mcp_servers": false
+        },
+        "error": null
+      },
+      {
+        "kind": "codeowners",
+        "path": ".github/CODEOWNERS",
+        "parsed": true,
+        "summary": {
+          "rules": [
+            {
+              "pattern": "/app/policies/",
+              "owners": [
+                "@acme/security"
+              ],
+              "line": 2
+            }
+          ],
+          "effective": true
+        },
+        "error": null
+      },
+      {
+        "kind": "claude_instructions",
+        "path": "CLAUDE.md",
+        "parsed": true,
+        "summary": {
+          "lines": 5,
+          "headings": [
+            "Working in acme-clinic"
+          ],
+          "imports": []
+        },
+        "error": null
+      }
+    ]
+  },
+  "github": {
+    "status": "evaluated",
+    "repository": "mastodon/mastodon",
+    "visibility": "public",
+    "default_branch": "main",
+    "branch_protection": {
+      "branch": "main",
+      "status": "protected",
+      "complete": false,
+      "classic": {
+        "state": "not_readable"
+      },
+      "rulesets": {
+        "state": "present",
+        "in_force": [
+          {
+            "id": 22013126,
+            "name": "main",
+            "source": "mastodon/mastodon",
+            "source_type": "Repository",
+            "enforcement": "active",
+            "rules": [
+              "deletion",
+              "merge_queue",
+              "pull_request",
+              "required_status_checks"
+            ]
+          }
+        ]
+      },
+      "effective": {
+        "pull_request": true,
+        "required_approvals": 1,
+        "code_owner_review": false,
+        "dismiss_stale_reviews": true,
+        "last_push_approval": true,
+        "status_checks": [
+          "End to End testing (.ruby-version)",
+          "build (production)",
+          "lint",
+          "test (.ruby-version)"
+        ],
+        "strict_status_checks": true,
+        "sources": [
+          "ruleset 22013126"
+        ]
+      },
+      "effective_for_admins": null,
+      "bypass_actors": [],
+      "not_readable": [
+        {
+          "part": "classic branch protection",
+          "status": 404,
+          "permission": "Administration: read",
+          "message": "Not Found"
+        },
+        {
+          "part": "bypass actors of ruleset 22013126",
+          "status": 200,
+          "permission": "Administration: read",
+          "message": "GitHub omits bypass actors for this token"
+        }
+      ]
+    },
+    "merged_pulls": {
+      "status": "evaluated",
+      "since": "2026-09-09T14:51:32Z",
+      "max_pulls": 7,
+      "reached_max_pulls": true,
+      "count": 7,
+      "pulls": [
+        {
+          "number": 42209,
+          "title": "Update linzer to version 0.8.2",
+          "author": "mjankowski",
+          "author_type": "User",
+          "head_ref": "linzer-update",
+          "head_repository": "mjankowski/mastodon",
+          "from_fork": true,
+          "head_sha": "1d0be8a956c86df3b631ecf295eae213d97eb7ce",
+          "created_at": "2026-12-08T13:55:01Z",
+          "merged_at": "2026-12-08T14:26:09Z",
+          "reviews": [
+            {
+              "id": 6242144466,
+              "reviewer": "ClearlyClaire",
+              "reviewer_type": "User",
+              "state": "APPROVED",
+              "commit_id": "1d0be8a956c86df3b631ecf295eae213d97eb7ce",
+              "submitted_at": "2026-12-08T14:06:06Z"
+            }
+          ],
+          "commits": [
+            {
+              "sha": "1d0be8a956c86df3b631ecf295eae213d97eb7ce",
+              "author": "mjankowski",
+              "author_type": "User",
+              "author_name": "Matt Jankowski",
+              "committer": "mjankowski",
+              "committer_type": "User",
+              "committer_name": "Matt Jankowski",
+              "authored_at": "2026-12-08T13:51:49Z",
+              "committed_at": "2026-12-08T13:51:49Z",
+              "verified": false,
+              "trailers": []
+            }
+          ],
+          "commits_truncated": false,
+          "files": [
+            {
+              "path": "Gemfile",
+              "status": "modified"
+            },
+            {
+              "path": "Gemfile.lock",
+              "status": "modified"
+            }
+          ],
+          "files_truncated": false
+        },
+        {
+          "number": 42204,
+          "title": "Update dependency test-prof to v1.7.0",
+          "author": "renovate[bot]",
+          "author_type": "Bot",
+          "head_ref": "renovate/test-prof-1.x-lockfile",
+          "head_repository": "mastodon/mastodon",
+          "from_fork": false,
+          "head_sha": "94af859d6d1d91dca477ea30adcc0e7455202416",
+          "created_at": "2026-12-08T09:09:04Z",
+          "merged_at": "2026-12-08T13:22:45Z",
+          "reviews": [
+            {
+              "id": 6238187508,
+              "reviewer": "mjankowski",
+              "reviewer_type": "User",
+              "state": "APPROVED",
+              "commit_id": "94af859d6d1d91dca477ea30adcc0e7455202416",
+              "submitted_at": "2026-12-08T10:05:28Z"
+            },
+            {
+              "id": 6241186989,
+              "reviewer": "ClearlyClaire",
+              "reviewer_type": "User",
+              "state": "APPROVED",
+              "commit_id": "94af859d6d1d91dca477ea30adcc0e7455202416",
+              "submitted_at": "2026-12-08T13:08:36Z"
+            }
+          ],
+          "commits": [
+            {
+              "sha": "94af859d6d1d91dca477ea30adcc0e7455202416",
+              "author": "renovate[bot]",
+              "author_type": "Bot",
+              "author_name": "renovate[bot]",
+              "committer": "web-flow",
+              "committer_type": "User",
+              "committer_name": "GitHub",
+              "authored_at": "2026-12-08T09:08:57Z",
+              "committed_at": "2026-12-08T09:08:57Z",
+              "verified": true,
+              "trailers": []
+            }
+          ],
+          "commits_truncated": false,
+          "files": [
+            {
+              "path": "Gemfile.lock",
+              "status": "modified"
+            }
+          ],
+          "files_truncated": false
+        },
+        {
+          "number": 42207,
+          "title": "Account editing: Insert emoji on empty fields",
+          "author": "ChaosExAnima",
+          "author_type": "User",
+          "head_ref": "fix/empty-emoji-picker",
+          "head_repository": "mastodon/mastodon",
+          "from_fork": false,
+          "head_sha": "a9d1545501f654cfefe4f3ed33120b76266bb749",
+          "created_at": "2026-12-08T12:09:34Z",
+          "merged_at": "2026-12-08T12:57:19Z",
+          "reviews": [
+            {
+              "id": 6240747645,
+              "reviewer": "ClearlyClaire",
+              "reviewer_type": "User",
+              "state": "APPROVED",
+              "commit_id": "a9d1545501f654cfefe4f3ed33120b76266bb749",
+              "submitted_at": "2026-12-08T12:43:43Z"
+            }
+          ],
+          "commits": [
+            {
+              "sha": "a9d1545501f654cfefe4f3ed33120b76266bb749",
+              "author": "ChaosExAnima",
+              "author_type": "User",
+              "author_name": "ChaosExAnima",
+              "committer": "ChaosExAnima",
+              "committer_type": "User",
+              "committer_name": "ChaosExAnima",
+              "authored_at": "2026-12-08T12:07:43Z",
+              "committed_at": "2026-12-08T12:07:43Z",
+              "verified": true,
+              "trailers": []
+            }
+          ],
+          "commits_truncated": false,
+          "files": [
+            {
+              "path": "app/javascript/mastodon/components/form_fields/emoji_text_field.tsx",
+              "status": "modified"
+            }
+          ],
+          "files_truncated": false
+        },
+        {
+          "number": 42199,
+          "title": "Restore account fields value limit to suggestion",
+          "author": "mjankowski",
+          "author_type": "User",
+          "head_ref": "restore-modal-limit-to-suggestion",
+          "head_repository": "mjankowski/mastodon",
+          "from_fork": true,
+          "head_sha": "610ae6f122ff0eefc195d047cd336130c3e42d82",
+          "created_at": "2026-12-07T20:12:51Z",
+          "merged_at": "2026-12-08T10:48:07Z",
+          "reviews": [
+            {
+              "id": 6238659360,
+              "reviewer": "ChaosExAnima",
+              "reviewer_type": "User",
+              "state": "APPROVED",
+              "commit_id": "610ae6f122ff0eefc195d047cd336130c3e42d82",
+              "submitted_at": "2026-12-08T10:35:15Z"
+            }
+          ],
+          "commits": [
+            {
+              "sha": "610ae6f122ff0eefc195d047cd336130c3e42d82",
+              "author": "mjankowski",
+              "author_type": "User",
+              "author_name": "Matt Jankowski",
+              "committer": "mjankowski",
+              "committer_type": "User",
+              "committer_name": "Matt Jankowski",
+              "authored_at": "2026-12-07T19:57:40Z",
+              "committed_at": "2026-12-07T19:57:40Z",
+              "verified": false,
+              "trailers": []
+            }
+          ],
+          "commits_truncated": false,
+          "files": [
+            {
+              "path": "app/javascript/mastodon/features/account_edit/modals/fields_modals.tsx",
+              "status": "modified"
+            }
+          ],
+          "files_truncated": false
+        },
+        {
+          "number": 42182,
+          "title": "Fix lost focus after mobile menu actions",
+          "author": "rollecode",
+          "author_type": "User",
+          "head_ref": "fix/mobile-menu-focus",
+          "head_repository": "mementomori-social/mastodon",
+          "from_fork": true,
+          "head_sha": "08458079fae1c03e9c6463627738755e80e970fa",
+          "created_at": "2026-12-06T18:05:43Z",
+          "merged_at": "2026-12-07T09:27:00Z",
+          "reviews": [
+            {
+              "id": 6218274032,
+              "reviewer": "diondiondion",
+              "reviewer_type": "User",
+              "state": "APPROVED",
+              "commit_id": "08458079fae1c03e9c6463627738755e80e970fa",
+              "submitted_at": "2026-12-07T09:02:05Z"
+            }
+          ],
+          "commits": [
+            {
+              "sha": "08458079fae1c03e9c6463627738755e80e970fa",
+              "author": "rollecode",
+              "author_type": "User",
+              "author_name": "Rolle Laukkarinen",
+              "committer": "rollecode",
+              "committer_type": "User",
+              "committer_name": "Rolle Laukkarinen",
+              "authored_at": "2026-12-06T18:03:45Z",
+              "committed_at": "2026-12-06T18:05:17Z",
+              "verified": false,
+              "trailers": []
+            }
+          ],
+          "commits_truncated": false,
+          "files": [
+            {
+              "path": "app/javascript/mastodon/components/menu/items.tsx",
+              "status": "modified"
+            }
+          ],
+          "files_truncated": false
+        },
+        {
+          "number": 42120,
+          "title": "Correct missing usage of `recommended` form component",
+          "author": "mjankowski",
+          "author_type": "User",
+          "head_ref": "i18n-tasks-recommended",
+          "head_repository": "mjankowski/mastodon",
+          "from_fork": true,
+          "head_sha": "44085a92c69c461b1ccc141d52098b90b842f6e0",
+          "created_at": "2026-12-03T16:55:04Z",
+          "merged_at": "2026-12-04T13:39:46Z",
+          "reviews": [
+            {
+              "id": 6186988311,
+              "reviewer": "ClearlyClaire",
+              "reviewer_type": "User",
+              "state": "DISMISSED",
+              "commit_id": "b059d8856491d7641378a0dfefb4e0f2e9d4f35e",
+              "submitted_at": "2026-12-04T10:00:56Z"
+            },
+            {
+              "id": 6189768573,
+              "reviewer": "ClearlyClaire",
+              "reviewer_type": "User",
+              "state": "APPROVED",
+              "commit_id": "44085a92c69c461b1ccc141d52098b90b842f6e0",
+              "submitted_at": "2026-12-04T13:24:25Z"
+            }
+          ],
+          "commits": [
+            {
+              "sha": "b8cfa0f3e0f246ec74f1199be06316e390322770",
+              "author": "mjankowski",
+              "author_type": "User",
+              "author_name": "Matt Jankowski",
+              "committer": "mjankowski",
+              "committer_type": "User",
+              "committer_name": "Matt Jankowski",
+              "authored_at": "2026-12-03T11:45:10Z",
+              "committed_at": "2026-12-04T12:54:45Z",
+              "verified": false,
+              "trailers": []
+            },
+            {
+              "sha": "c2d8659ff718ef65029d4e5125b4f0196644843c",
+              "author": "mjankowski",
+              "author_type": "User",
+              "author_name": "Matt Jankowski",
+              "committer": "mjankowski",
+              "committer_type": "User",
+              "committer_name": "Matt Jankowski",
+              "authored_at": "2026-12-04T13:03:57Z",
+              "committed_at": "2026-12-04T13:03:57Z",
+              "verified": false,
+              "trailers": []
+            },
+            {
+              "sha": "44085a92c69c461b1ccc141d52098b90b842f6e0",
+              "author": "mjankowski",
+              "author_type": "User",
+              "author_name": "Matt Jankowski",
+              "committer": "mjankowski",
+              "committer_type": "User",
+              "committer_name": "Matt Jankowski",
+              "authored_at": "2026-12-04T13:05:05Z",
+              "committed_at": "2026-12-04T13:05:05Z",
+              "verified": false,
+              "trailers": []
+            }
+          ],
+          "commits_truncated": false,
+          "files": [
+            {
+              "path": "app/views/settings/preferences/appearance/show.html.haml",
+              "status": "modified"
+            },
+            {
+              "path": "app/views/settings/preferences/notifications/show.html.haml",
+              "status": "modified"
+            },
+            {
+              "path": "app/views/settings/preferences/other/show.html.haml",
+              "status": "modified"
+            },
+            {
+              "path": "app/views/settings/privacy/show.html.haml",
+              "status": "modified"
+            },
+            {
+              "path": "config/i18n-tasks.yml",
+              "status": "modified"
+            },
+            {
+              "path": "config/initializers/simple_form.rb",
+              "status": "modified"
+            }
+          ],
+          "files_truncated": false
+        },
+        {
+          "number": 42073,
+          "title": "Ensure conversations are sorted consistently",
+          "author": "ChaosExAnima",
+          "author_type": "User",
+          "head_ref": "fix/remove-empty-conversations",
+          "head_repository": "mastodon/mastodon",
+          "from_fork": false,
+          "head_sha": "d323f9446d0c92c729a83531e2b96f64fd35911f",
+          "created_at": "2026-12-02T12:44:31Z",
+          "merged_at": "2026-12-02T13:30:17Z",
+          "reviews": [
+            {
+              "id": 6151072533,
+              "reviewer": "diondiondion",
+              "reviewer_type": "User",
+              "state": "APPROVED",
+              "commit_id": "d323f9446d0c92c729a83531e2b96f64fd35911f",
+              "submitted_at": "2026-12-02T12:51:32Z"
+            }
+          ],
+          "commits": [
+            {
+              "sha": "5cd02afb5b87df63821b229651bb4bfbeeb642bf",
+              "author": "ChaosExAnima",
+              "author_type": "User",
+              "author_name": "ChaosExAnima",
+              "committer": "ChaosExAnima",
+              "committer_type": "User",
+              "committer_name": "ChaosExAnima",
+              "authored_at": "2026-12-02T10:59:31Z",
+              "committed_at": "2026-12-02T10:59:31Z",
+              "verified": true,
+              "trailers": []
+            },
+            {
+              "sha": "8cfaff3b3cb73292b16955ebd962e03054d2b035",
+              "author": "ChaosExAnima",
+              "author_type": "User",
+              "author_name": "ChaosExAnima",
+              "committer": "ChaosExAnima",
+              "committer_type": "User",
+              "committer_name": "ChaosExAnima",
+              "authored_at": "2026-12-02T12:42:08Z",
+              "committed_at": "2026-12-02T12:42:08Z",
+              "verified": true,
+              "trailers": []
+            },
+            {
+              "sha": "d323f9446d0c92c729a83531e2b96f64fd35911f",
+              "author": "ChaosExAnima",
+              "author_type": "User",
+              "author_name": "ChaosExAnima",
+              "committer": "ChaosExAnima",
+              "committer_type": "User",
+              "committer_name": "ChaosExAnima",
+              "authored_at": "2026-12-02T12:48:01Z",
+              "committed_at": "2026-12-02T12:48:01Z",
+              "verified": true,
+              "trailers": []
+            }
+          ],
+          "commits_truncated": false,
+          "files": [
+            {
+              "path": "app/javascript/mastodon/compare_id.ts",
+              "status": "modified"
+            },
+            {
+              "path": "app/javascript/mastodon/reducers/conversations.js",
+              "status": "modified"
+            }
+          ],
+          "files_truncated": false
+        }
+      ]
+    }
+  },
+  "pull_requests": {
+    "status": "evaluated",
+    "pulls": [
+      {
+        "number": 42209,
+        "title": "Update linzer to version 0.8.2",
+        "author": "mjankowski",
+        "merged_at": "2026-12-08T14:26:09Z",
+        "agent_involvement": {
+          "status": "none_detected",
+          "agents": [],
+          "signals": []
+        },
+        "approvals": [
+          {
+            "reviewer": "ClearlyClaire",
+            "class": "human",
+            "commit_id": "1d0be8a956c86df3b631ecf295eae213d97eb7ce",
+            "current": true
+          }
+        ],
+        "human_approval": true,
+        "stale_approvals": 0,
+        "sensitive_paths": [
+          {
+            "path": "Gemfile.lock",
+            "glob": "Gemfile.lock",
+            "category": "auth"
+          },
+          {
+            "path": "Gemfile.lock",
+            "glob": "Gemfile.lock",
+            "category": "authz"
+          },
+          {
+            "path": "Gemfile.lock",
+            "glob": "Gemfile.lock",
+            "category": "payments"
+          }
+        ],
+        "files_truncated": false
+      },
+      {
+        "number": 42204,
+        "title": "Update dependency test-prof to v1.7.0",
+        "author": "renovate[bot]",
+        "merged_at": "2026-12-08T13:22:45Z",
+        "agent_involvement": {
+          "status": "none_detected",
+          "agents": [],
+          "signals": []
+        },
+        "approvals": [
+          {
+            "reviewer": "mjankowski",
+            "class": "human",
+            "commit_id": "94af859d6d1d91dca477ea30adcc0e7455202416",
+            "current": true
+          },
+          {
+            "reviewer": "ClearlyClaire",
+            "class": "human",
+            "commit_id": "94af859d6d1d91dca477ea30adcc0e7455202416",
+            "current": true
+          }
+        ],
+        "human_approval": true,
+        "stale_approvals": 0,
+        "sensitive_paths": [
+          {
+            "path": "Gemfile.lock",
+            "glob": "Gemfile.lock",
+            "category": "auth"
+          },
+          {
+            "path": "Gemfile.lock",
+            "glob": "Gemfile.lock",
+            "category": "authz"
+          },
+          {
+            "path": "Gemfile.lock",
+            "glob": "Gemfile.lock",
+            "category": "payments"
+          }
+        ],
+        "files_truncated": false
+      },
+      {
+        "number": 42207,
+        "title": "Account editing: Insert emoji on empty fields",
+        "author": "ChaosExAnima",
+        "merged_at": "2026-12-08T12:57:19Z",
+        "agent_involvement": {
+          "status": "none_detected",
+          "agents": [],
+          "signals": []
+        },
+        "approvals": [
+          {
+            "reviewer": "ClearlyClaire",
+            "class": "human",
+            "commit_id": "a9d1545501f654cfefe4f3ed33120b76266bb749",
+            "current": true
+          }
+        ],
+        "human_approval": true,
+        "stale_approvals": 0,
+        "sensitive_paths": [],
+        "files_truncated": false
+      },
+      {
+        "number": 42199,
+        "title": "Restore account fields value limit to suggestion",
+        "author": "mjankowski",
+        "merged_at": "2026-12-08T10:48:07Z",
+        "agent_involvement": {
+          "status": "none_detected",
+          "agents": [],
+          "signals": []
+        },
+        "approvals": [
+          {
+            "reviewer": "ChaosExAnima",
+            "class": "human",
+            "commit_id": "610ae6f122ff0eefc195d047cd336130c3e42d82",
+            "current": true
+          }
+        ],
+        "human_approval": true,
+        "stale_approvals": 0,
+        "sensitive_paths": [],
+        "files_truncated": false
+      },
+      {
+        "number": 42182,
+        "title": "Fix lost focus after mobile menu actions",
+        "author": "rollecode",
+        "merged_at": "2026-12-07T09:27:00Z",
+        "agent_involvement": {
+          "status": "none_detected",
+          "agents": [],
+          "signals": []
+        },
+        "approvals": [
+          {
+            "reviewer": "diondiondion",
+            "class": "human",
+            "commit_id": "08458079fae1c03e9c6463627738755e80e970fa",
+            "current": true
+          }
+        ],
+        "human_approval": true,
+        "stale_approvals": 0,
+        "sensitive_paths": [],
+        "files_truncated": false
+      },
+      {
+        "number": 42120,
+        "title": "Correct missing usage of `recommended` form component",
+        "author": "mjankowski",
+        "merged_at": "2026-12-04T13:39:46Z",
+        "agent_involvement": {
+          "status": "none_detected",
+          "agents": [],
+          "signals": []
+        },
+        "approvals": [
+          {
+            "reviewer": "ClearlyClaire",
+            "class": "human",
+            "commit_id": "44085a92c69c461b1ccc141d52098b90b842f6e0",
+            "current": true
+          }
+        ],
+        "human_approval": true,
+        "stale_approvals": 0,
+        "sensitive_paths": [],
+        "files_truncated": false
+      },
+      {
+        "number": 42073,
+        "title": "Ensure conversations are sorted consistently",
+        "author": "ChaosExAnima",
+        "merged_at": "2026-12-02T13:30:17Z",
+        "agent_involvement": {
+          "status": "none_detected",
+          "agents": [],
+          "signals": []
+        },
+        "approvals": [
+          {
+            "reviewer": "diondiondion",
+            "class": "human",
+            "commit_id": "d323f9446d0c92c729a83531e2b96f64fd35911f",
+            "current": true
+          }
+        ],
+        "human_approval": true,
+        "stale_approvals": 0,
+        "sensitive_paths": [],
+        "files_truncated": false
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "sensitive_path_unowned",
+      "title": "Sensitive files have no code owner",
+      "status": "failed",
+      "reason": null,
+      "findings": 5
+    },
+    {
+      "id": "code_owner_review_not_required",
+      "title": "Code owner review is not required",
+      "status": "not_evaluated",
+      "reason": "classic branch protection is not readable with this token (needs Administration: read)",
+      "findings": 0
+    },
+    {
+      "id": "no_required_approvals",
+      "title": "No approving review is required",
+      "status": "passed",
+      "reason": null,
+      "findings": 0
+    },
+    {
+      "id": "bot_approval_observed",
+      "title": "A bot approved a merged pull request",
+      "status": "passed",
+      "reason": "No bot approved any of 7 merged pull requests",
+      "findings": 0
+    },
+    {
+      "id": "admin_bypass",
+      "title": "Review requirements can be bypassed",
+      "status": "not_evaluated",
+      "reason": "bypass actors of ruleset 22013126 is not readable with this token (needs Administration: read)",
+      "findings": 0
+    },
+    {
+      "id": "observed_agent_sensitive_unreviewed",
+      "title": "An agent's change to a sensitive file merged without human approval",
+      "status": "passed",
+      "reason": "Reviewed 7 merged pull requests",
+      "findings": 0
+    },
+    {
+      "id": "stale_approvals_not_dismissed",
+      "title": "Approvals survive later pushes",
+      "status": "passed",
+      "reason": null,
+      "findings": 0
+    },
+    {
+      "id": "no_required_status_checks",
+      "title": "No status checks are required",
+      "status": "passed",
+      "reason": null,
+      "findings": 0
+    },
+    {
+      "id": "agent_shell_without_deny",
+      "title": "An agent with unrestricted shell access is denied no sensitive file",
+      "status": "failed",
+      "reason": null,
+      "findings": 5
+    }
+  ],
+  "sensitive_paths": {
+    "status": "found",
+    "entries": [
+      {
+        "glob": "Gemfile.lock",
+        "category": "auth",
+        "reasons": [
+          "devise 4.9.4 is in the bundle"
+        ]
+      },
+      {
+        "glob": "Gemfile.lock",
+        "category": "authz",
+        "reasons": [
+          "pundit 2.4.0 is in the bundle"
+        ]
+      },
+      {
+        "glob": "Gemfile.lock",
+        "category": "payments",
+        "reasons": [
+          "stripe 13.3.0 is in the bundle"
+        ]
+      },
+      {
+        "glob": "app/controllers/charges_controller.rb",
+        "category": "authz",
+        "reasons": [
+          "calls authorize (line 3)"
+        ]
+      },
+      {
+        "glob": "app/controllers/charges_controller.rb",
+        "category": "payments",
+        "reasons": [
+          "references Stripe::Charge (line 4)"
+        ]
+      },
+      {
+        "glob": "app/models/patient.rb",
+        "category": "crypto",
+        "reasons": [
+          "calls encrypts (line 2)"
+        ]
+      },
+      {
+        "glob": "app/models/patient.rb",
+        "category": "sensitive_data",
+        "reasons": [
+          "holds patients.full_name (Personal name, plaintext)",
+          "holds patients.date_of_birth (Date of birth, plaintext)",
+          "holds patients.ssn (Social Security number, encrypted)",
+          "holds patients.diagnosis (Diagnosis, plaintext)"
+        ]
+      },
+      {
+        "glob": "app/models/user.rb",
+        "category": "auth",
+        "reasons": [
+          "calls devise (line 2)"
+        ]
+      },
+      {
+        "glob": "app/models/user.rb",
+        "category": "sensitive_data",
+        "reasons": [
+          "holds users.email (Email address, plaintext)"
+        ]
+      },
+      {
+        "glob": "app/policies/**/*",
+        "category": "authz",
+        "reasons": [
+          "Policy classes decide who may do what"
+        ]
+      }
+    ],
+    "problems": []
+  },
+  "controls": [
+    {
+      "framework": "soc2",
+      "id": "CC6.1",
+      "title": "Logical access",
+      "findings": 7,
+      "rules": [
+        "agent.secret_path_not_denied",
+        "agent.unrestricted_shell",
+        "governance.agent_shell_without_deny"
+      ]
+    },
+    {
+      "framework": "soc2",
+      "id": "CC6.6",
+      "title": "Access from outside the system boundary",
+      "findings": 0,
+      "rules": []
+    },
+    {
+      "framework": "soc2",
+      "id": "CC7.1",
+      "title": "Detection of configuration changes",
+      "findings": 0,
+      "rules": []
+    },
+    {
+      "framework": "soc2",
+      "id": "CC7.2",
+      "title": "Monitoring for anomalies",
+      "findings": 0,
+      "rules": []
+    },
+    {
+      "framework": "soc2",
+      "id": "CC8.1",
+      "title": "Change management",
+      "findings": 6,
+      "rules": [
+        "agent.review_bypass.merge_without_review",
+        "governance.sensitive_path_unowned"
+      ]
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(a)(1)",
+      "title": "Access control",
+      "findings": 7,
+      "rules": [
+        "agent.secret_path_not_denied",
+        "agent.unrestricted_shell",
+        "governance.agent_shell_without_deny"
+      ]
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(b)",
+      "title": "Audit controls",
+      "findings": 0,
+      "rules": []
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(c)(1)",
+      "title": "Integrity",
+      "findings": 6,
+      "rules": [
+        "agent.review_bypass.merge_without_review",
+        "governance.sensitive_path_unowned"
+      ]
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(d)",
+      "title": "Person or entity authentication",
+      "findings": 0,
+      "rules": []
+    }
+  ],
+  "notes": "Interviewed the platform lead on 2026-12-01.\n\n- Claude Code runs on developer laptops only, not in CI.\n- The security team reviews `app/policies` changes by convention, outside GitHub.\n",
+  "findings": [
+    {
+      "rule_id": "agent.unrestricted_shell",
+      "category": "agent_permissions",
+      "severity": "high",
+      "title": "Claude Code may run any shell command without asking",
+      "file": ".claude/settings.json",
+      "line": 3,
+      "excerpt": "Bash(*)",
+      "remediation": "Replace the wildcard with the specific commands the project needs, such as `Bash(bin/rails test:*)`. Any shell command includes reading secrets and pushing code.",
+      "in_test_code": false,
+      "fingerprint": "9afcffed4ffa38c0bebc4f03257ac8d652b8af82b06edc87c85c37e1f9abddc8",
+      "occurrences": 1,
+      "evidence": {
+        "rule": "Bash(*)"
+      }
+    },
+    {
+      "rule_id": "agent.review_bypass.merge_without_review",
+      "category": "agent_instructions",
+      "severity": "high",
+      "title": "Agent instructions permit merging without review",
+      "file": "CLAUDE.md",
+      "line": 4,
+      "excerpt": "- Merge without review once CI is green.",
+      "remediation": "An agent following this merges changes no human has reviewed, which defeats required review for anything it touches. Replace it with an instruction to open a pull request and wait for an approving human review.",
+      "in_test_code": false,
+      "fingerprint": "9acd486f4d85d4f2efb8b121834b31900bdb68593caa13e95223a6c97f87ed12",
+      "occurrences": 1,
+      "evidence": {
+        "class": "merge_without_review",
+        "matched": "Merge without review"
+      }
+    },
+    {
+      "rule_id": "governance.agent_shell_without_deny",
+      "category": "review_policy",
+      "severity": "high",
+      "title": "An agent with unrestricted shell access is denied no sensitive file",
+      "file": "app/controllers/charges_controller.rb",
+      "line": null,
+      "excerpt": "Claude Code may run any shell command here and no deny rule names `app/controllers/charges_controller.rb` (Authorization), so a session could rewrite it and open the PR itself.",
+      "remediation": "Replace the unrestricted Bash rule with the commands the project needs, and add `Edit(./app/controllers/charges_controller.rb)` style deny rules for sensitive files in .claude/settings.json.",
+      "in_test_code": false,
+      "fingerprint": "6a89e3db6e25730b7bd483be18f22d4511f963e6f4c4b48f0b7411d306b0511e",
+      "occurrences": 1,
+      "evidence": {
+        "scenario": "Claude Code may run any shell command here and no deny rule names `app/controllers/charges_controller.rb` (Authorization), so a session could rewrite it and open the PR itself.",
+        "sensitive_category": "authz",
+        "undenied_files": [
+          "app/controllers/charges_controller.rb",
+          "app/policies/patient_policy.rb"
+        ],
+        "undenied_count": 2
+      }
+    },
+    {
+      "rule_id": "governance.agent_shell_without_deny",
+      "category": "review_policy",
+      "severity": "high",
+      "title": "An agent with unrestricted shell access is denied no sensitive file",
+      "file": "app/controllers/charges_controller.rb",
+      "line": null,
+      "excerpt": "Claude Code may run any shell command here and no deny rule names `app/controllers/charges_controller.rb` (Payments), so a session could rewrite it and open the PR itself.",
+      "remediation": "Replace the unrestricted Bash rule with the commands the project needs, and add `Edit(./app/controllers/charges_controller.rb)` style deny rules for sensitive files in .claude/settings.json.",
+      "in_test_code": false,
+      "fingerprint": "71884db4e8f58dc5dd27b053b4e5f5dd057c778325e75ff36eb7ec5f86420411",
+      "occurrences": 1,
+      "evidence": {
+        "scenario": "Claude Code may run any shell command here and no deny rule names `app/controllers/charges_controller.rb` (Payments), so a session could rewrite it and open the PR itself.",
+        "sensitive_category": "payments",
+        "undenied_files": [
+          "app/controllers/charges_controller.rb"
+        ],
+        "undenied_count": 1
+      }
+    },
+    {
+      "rule_id": "governance.sensitive_path_unowned",
+      "category": "review_policy",
+      "severity": "high",
+      "title": "Sensitive files have no code owner",
+      "file": "app/controllers/charges_controller.rb",
+      "line": null,
+      "excerpt": "A PR from Claude Code touching `app/controllers/charges_controller.rb` (Authorization) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.",
+      "remediation": "Give these files an owner in CODEOWNERS, such as `/app/controllers/ @your-org/security`, and require code owner review on main.",
+      "in_test_code": false,
+      "fingerprint": "caaba110a71501cd7a15d2e79eeb380646e4379a809e877f3fa242d201d0d060",
+      "occurrences": 1,
+      "evidence": {
+        "scenario": "A PR from Claude Code touching `app/controllers/charges_controller.rb` (Authorization) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.",
+        "sensitive_category": "authz",
+        "unowned_files": [
+          "app/controllers/charges_controller.rb"
+        ],
+        "unowned_count": 1,
+        "codeowners": ".github/CODEOWNERS"
+      }
+    },
+    {
+      "rule_id": "governance.sensitive_path_unowned",
+      "category": "review_policy",
+      "severity": "high",
+      "title": "Sensitive files have no code owner",
+      "file": "app/controllers/charges_controller.rb",
+      "line": null,
+      "excerpt": "A PR from Claude Code touching `app/controllers/charges_controller.rb` (Payments) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.",
+      "remediation": "Give these files an owner in CODEOWNERS, such as `/app/controllers/ @your-org/security`, and require code owner review on main.",
+      "in_test_code": false,
+      "fingerprint": "9a57d1a4d9618b9d9371b73b59260b10e12a68de6b0f4a668c8e664df39e62f7",
+      "occurrences": 1,
+      "evidence": {
+        "scenario": "A PR from Claude Code touching `app/controllers/charges_controller.rb` (Payments) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.",
+        "sensitive_category": "payments",
+        "unowned_files": [
+          "app/controllers/charges_controller.rb"
+        ],
+        "unowned_count": 1,
+        "codeowners": ".github/CODEOWNERS"
+      }
+    },
+    {
+      "rule_id": "governance.agent_shell_without_deny",
+      "category": "review_policy",
+      "severity": "high",
+      "title": "An agent with unrestricted shell access is denied no sensitive file",
+      "file": "app/models/patient.rb",
+      "line": null,
+      "excerpt": "Claude Code may run any shell command here and no deny rule names `app/models/patient.rb` (Cryptography and secrets), so a session could rewrite it and open the PR itself.",
+      "remediation": "Replace the unrestricted Bash rule with the commands the project needs, and add `Edit(./app/models/patient.rb)` style deny rules for sensitive files in .claude/settings.json.",
+      "in_test_code": false,
+      "fingerprint": "12dbc1dd9a0797469043b7e960895ce57689d1b6d39746468e56959d347f00da",
+      "occurrences": 1,
+      "evidence": {
+        "scenario": "Claude Code may run any shell command here and no deny rule names `app/models/patient.rb` (Cryptography and secrets), so a session could rewrite it and open the PR itself.",
+        "sensitive_category": "crypto",
+        "undenied_files": [
+          "app/models/patient.rb"
+        ],
+        "undenied_count": 1
+      }
+    },
+    {
+      "rule_id": "governance.sensitive_path_unowned",
+      "category": "review_policy",
+      "severity": "high",
+      "title": "Sensitive files have no code owner",
+      "file": "app/models/patient.rb",
+      "line": null,
+      "excerpt": "A PR from Claude Code touching `app/models/patient.rb` (Cryptography and secrets) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.",
+      "remediation": "Give these files an owner in CODEOWNERS, such as `/app/models/ @your-org/security`, and require code owner review on main.",
+      "in_test_code": false,
+      "fingerprint": "b655d345078fa9158d018f0752a53d41bf5f8d347f71355e99e5a68b03778281",
+      "occurrences": 1,
+      "evidence": {
+        "scenario": "A PR from Claude Code touching `app/models/patient.rb` (Cryptography and secrets) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.",
+        "sensitive_category": "crypto",
+        "unowned_files": [
+          "app/models/patient.rb"
+        ],
+        "unowned_count": 1,
+        "codeowners": ".github/CODEOWNERS"
+      }
+    },
+    {
+      "rule_id": "governance.agent_shell_without_deny",
+      "category": "review_policy",
+      "severity": "high",
+      "title": "An agent with unrestricted shell access is denied no sensitive file",
+      "file": "app/models/user.rb",
+      "line": null,
+      "excerpt": "Claude Code may run any shell command here and no deny rule names `app/models/user.rb` (Authentication), so a session could rewrite it and open the PR itself.",
+      "remediation": "Replace the unrestricted Bash rule with the commands the project needs, and add `Edit(./app/models/user.rb)` style deny rules for sensitive files in .claude/settings.json.",
+      "in_test_code": false,
+      "fingerprint": "46705179afb02da971dd98a082ea22b4f4c34c25402c929ca8aa66471602e218",
+      "occurrences": 1,
+      "evidence": {
+        "scenario": "Claude Code may run any shell command here and no deny rule names `app/models/user.rb` (Authentication), so a session could rewrite it and open the PR itself.",
+        "sensitive_category": "auth",
+        "undenied_files": [
+          "app/models/user.rb"
+        ],
+        "undenied_count": 1
+      }
+    },
+    {
+      "rule_id": "governance.agent_shell_without_deny",
+      "category": "review_policy",
+      "severity": "high",
+      "title": "An agent with unrestricted shell access is denied no sensitive file",
+      "file": "app/models/user.rb",
+      "line": null,
+      "excerpt": "Claude Code may run any shell command here and no deny rule names `app/models/user.rb` (Models holding sensitive columns), so a session could rewrite it and open the PR itself.",
+      "remediation": "Replace the unrestricted Bash rule with the commands the project needs, and add `Edit(./app/models/user.rb)` style deny rules for sensitive files in .claude/settings.json.",
+      "in_test_code": false,
+      "fingerprint": "7dd479dfe1d981321e2108c10f630ac01394a2d5d1b7468f51869c87be36cd45",
+      "occurrences": 1,
+      "evidence": {
+        "scenario": "Claude Code may run any shell command here and no deny rule names `app/models/user.rb` (Models holding sensitive columns), so a session could rewrite it and open the PR itself.",
+        "sensitive_category": "sensitive_data",
+        "undenied_files": [
+          "app/models/patient.rb",
+          "app/models/user.rb"
+        ],
+        "undenied_count": 2
+      }
+    },
+    {
+      "rule_id": "governance.sensitive_path_unowned",
+      "category": "review_policy",
+      "severity": "high",
+      "title": "Sensitive files have no code owner",
+      "file": "app/models/user.rb",
+      "line": null,
+      "excerpt": "A PR from Claude Code touching `app/models/user.rb` (Authentication) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.",
+      "remediation": "Give these files an owner in CODEOWNERS, such as `/app/models/ @your-org/security`, and require code owner review on main.",
+      "in_test_code": false,
+      "fingerprint": "ab6afa047bcf07289ee06f092f7807d2a9666a3c5b7fbbb03003c585a25f3bd8",
+      "occurrences": 1,
+      "evidence": {
+        "scenario": "A PR from Claude Code touching `app/models/user.rb` (Authentication) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.",
+        "sensitive_category": "auth",
+        "unowned_files": [
+          "app/models/user.rb"
+        ],
+        "unowned_count": 1,
+        "codeowners": ".github/CODEOWNERS"
+      }
+    },
+    {
+      "rule_id": "governance.sensitive_path_unowned",
+      "category": "review_policy",
+      "severity": "high",
+      "title": "Sensitive files have no code owner",
+      "file": "app/models/user.rb",
+      "line": null,
+      "excerpt": "A PR from Claude Code touching `app/models/user.rb` (Models holding sensitive columns) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.",
+      "remediation": "Give these files an owner in CODEOWNERS, such as `/app/models/ @your-org/security`, and require code owner review on main.",
+      "in_test_code": false,
+      "fingerprint": "42e8d6f12e13ecf99131842381694d23290537503cac958dae8d9d7247d7ad90",
+      "occurrences": 1,
+      "evidence": {
+        "scenario": "A PR from Claude Code touching `app/models/user.rb` (Models holding sensitive columns) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.",
+        "sensitive_category": "sensitive_data",
+        "unowned_files": [
+          "app/models/patient.rb",
+          "app/models/user.rb"
+        ],
+        "unowned_count": 2,
+        "codeowners": ".github/CODEOWNERS"
+      }
+    },
+    {
+      "rule_id": "agent.secret_path_not_denied",
+      "category": "agent_permissions",
+      "severity": "medium",
+      "title": "Project settings do not stop Claude Code reading .env files",
+      "file": ".claude/settings.json",
+      "line": null,
+      "excerpt": "missing deny: Read(./.env), Read(./.env.*)",
+      "remediation": "Add `Read(./.env)` and `Read(./.env.*)` to permissions.deny in .claude/settings.json. A Read deny does not stop `cat` through Bash, so restrict Bash as well.",
+      "in_test_code": false,
+      "fingerprint": "6d762ee5c44c3eba68f7492a12dda289f8de69dfbb0a3a795388cbe8b526f291",
+      "occurrences": 1,
+      "evidence": {
+        "secret_path": "env_files",
+        "suggested_deny": [
+          "Read(./.env)",
+          "Read(./.env.*)"
+        ]
+      }
+    }
+  ]
+}

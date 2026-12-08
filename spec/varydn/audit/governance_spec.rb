@@ -63,10 +63,24 @@ RSpec.describe Varydn::Audit::Governance do
       expect(result.status).to eq("failed")
       expect(sole(result.findings)).to have_attributes(
         rule_id: "governance.sensitive_path_unowned", severity: "high", file: policy,
-        excerpt: "A PR from an AI coding agent touching `#{policy}` would request no owner's review, " \
-                 "because the repository has no CODEOWNERS file."
+        excerpt: "A PR from an AI coding agent touching `#{policy}` (Authorization) would request no owner's " \
+                 "review, because the repository has no CODEOWNERS file."
       )
       expect(sole(result.findings).evidence).to include("sensitive_category" => "authz", "unowned_count" => 1)
+    end
+
+    it "names a different example file for each category where it can" do
+      write_file("Gemfile.lock", "GEM\n  remote: https://rubygems.org/\n  specs:\n    pundit (2.4.0)\n    " \
+                                 "stripe (13.3.0)\n\nPLATFORMS\n  ruby\n\nDEPENDENCIES\n  pundit\n  stripe\n")
+      write_file("app/controllers/charges_controller.rb", "authorize :charge\nStripe::Charge.create\n")
+      write_file("app/services/refund.rb", "Stripe::Refund.create\n")
+
+      findings = governance_result(check, not_read).findings
+
+      expect(findings.to_h { |finding| [ finding.evidence["sensitive_category"], finding.file ] }).to eq(
+        "authz" => "app/controllers/charges_controller.rb", "payments" => "app/services/refund.rb"
+      )
+      expect(findings.map(&:excerpt)).to all(match(/\((Authorization|Payments)\)/))
     end
 
     it "fails when the last matching rule leaves the file without owners" do

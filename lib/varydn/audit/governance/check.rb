@@ -54,9 +54,22 @@ module Varydn
           failed(Array(yield))
         end
 
+        Exposure = Data.define(:category, :label, :files, :example)
+
         # Sensitive files the block keeps, by category, leaving out
-        # categories with none.
-        def sensitive_files_by_category(&keep)
+        # categories with none. Each category names an example file, one no
+        # earlier category named where it can, so a file sensitive in two
+        # ways does not stand for both.
+        def exposures(&keep)
+          named = []
+          exposed_files(&keep).map do |category, files|
+            example = files.find { |file| !named.include?(file) } || files.first
+            named << example
+            Exposure.new(category:, label: SensitivePaths::Rules.default.categories.fetch(category), files:, example:)
+          end
+        end
+
+        def exposed_files(&keep)
           grouped = Hash.new { |hash, category| hash[category] = [] }
           context.sensitive_files.each { |entry, files| grouped[entry.category].concat(files.select(&keep)) }
           grouped.transform_values(&:uniq).reject { |_category, files| files.empty? }
