@@ -85,7 +85,7 @@ module Varydn
       end
 
       def to_json(*)
-        "#{JSON.pretty_generate(as_json)}\n"
+        "#{PrettyJson.generate(as_json)}\n"
       end
 
       private
