@@ -1,6 +1,6 @@
 RSpec.describe Varydn::Audit::Severity do
   describe ".at_least?" do
-    it "orders levels from info to critical" do
+    it "orders levels from low to critical" do
       described_class::LEVELS.each_cons(2) do |lower, higher|
         expect(described_class.at_least?(higher, lower)).to be(true)
         expect(described_class.at_least?(lower, higher)).to be(false)
@@ -26,5 +26,11 @@ RSpec.describe Varydn::Audit::Severity do
       expect(described_class.valid?("severe")).to be(false)
       expect(described_class.valid?(nil)).to be(false)
     end
+  end
+end
+
+RSpec.describe "Varydn::Audit::Severity compatibility" do
+  it "uses exactly the console's closed severity vocabulary" do
+    expect(Varydn::Audit::Severity::LEVELS).to eq(%w[low medium high critical])
   end
 end

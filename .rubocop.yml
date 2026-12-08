@@ -34,3 +34,7 @@ Metrics/MethodLength:
 
 Naming/RescuedExceptionsVariableName:
   PreferredName: error
+
+# Keyword arguments on value objects are self-documenting at the call site.
+Metrics/ParameterLists:
+  CountKeywordArgs: false
