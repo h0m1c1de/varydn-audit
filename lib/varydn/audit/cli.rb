@@ -13,13 +13,15 @@ module Varydn
       USAGE = <<~USAGE.freeze
         Usage: varydn-audit assess PATH [--output DIR] [--notes FILE] [--fail-on LEVEL]
                                         [--github OWNER/NAME | --no-github]
+               varydn-audit diff OLD.json NEW.json [--json] [--fail-on LEVEL]
                varydn-audit --version
                varydn-audit --help
 
         Commands:
             assess PATH    Assess the repository checked out at PATH
+            diff OLD NEW   Compare two report.json files from assessments of one repository
 
-        Run `varydn-audit assess --help` for assess options.
+        Run `varydn-audit assess --help` or `varydn-audit diff --help` for options.
       USAGE
 
       def initialize(argv, stdout: $stdout, stderr: $stderr, checks: Audit.checks, github_client: nil)
@@ -38,8 +40,7 @@ module Varydn
         when :version then print_and_exit(@stdout, "varydn-audit #{VERSION}", EXIT_CLEAN)
         when :help then print_and_exit(@stdout, USAGE, EXIT_CLEAN)
         when nil then print_and_exit(@stderr, USAGE, EXIT_ERROR)
-        when "assess" then assess(arguments)
-        else raise Error, "unknown command #{command}. Run varydn-audit --help"
+        else run(command, arguments)
         end
       rescue OptionParser::ParseError, Error => error
         print_and_exit(@stderr, "varydn-audit: #{error.message}", EXIT_ERROR)
@@ -48,6 +49,13 @@ module Varydn
       end
 
       private
+
+      def run(command, arguments)
+        return assess(arguments) if command == "assess"
+        return Diff.new(stdout: @stdout, stderr: @stderr).call(arguments) if command == "diff"
+
+        raise Error, "unknown command #{command}. Run varydn-audit --help"
+      end
 
       def parse_global_flags(arguments)
         flag = nil

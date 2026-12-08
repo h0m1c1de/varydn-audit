@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "tool": {
+    "name": "varydn-audit",
+    "version": "0.1.0"
+  },
+  "scan": {
+    "root": "acme-clinic",
+    "started_at": "2026-12-01T15:00:00Z",
+    "finished_at": "2026-12-01T15:00:04Z",
+    "files_scanned": 10,
+    "files_skipped": 0,
+    "skipped": {
+      "ignored": 0,
+      "untracked": 0,
+      "excluded_directory": 0,
+      "outside_root": 0,
+      "not_a_file": 0,
+      "binary": 0,
+      "oversized": 0,
+      "unreadable": 0
+    }
+  },
+  "summary": {
+    "low": 0,
+    "medium": 1,
+    "high": 2,
+    "critical": 0,
+    "total": 3,
+    "by_category": {
+      "agent_instructions": 1,
+      "agent_permissions": 2
+    }
+  },
+  "agent_configuration": {
+    "status": "not_evaluated",
+    "files": []
+  },
+  "github": {
+    "status": "not_evaluated",
+    "reason": "GitHub was not read"
+  },
+  "pull_requests": {
+    "status": "not_evaluated",
+    "reason": "GitHub was not read"
+  },
+  "checks": [],
+  "sensitive_paths": {
+    "status": "not_evaluated",
+    "entries": [],
+    "problems": []
+  },
+  "controls": [
+    {
+      "framework": "soc2",
+      "id": "CC6.1",
+      "title": "Logical access",
+      "findings": 2,
+      "rules": [
+        "agent.local_settings_committed",
+        "agent.unrestricted_shell"
+      ]
+    },
+    {
+      "framework": "soc2",
+      "id": "CC6.6",
+      "title": "Access from outside the system boundary",
+      "findings": 0,
+      "rules": []
+    },
+    {
+      "framework": "soc2",
+      "id": "CC7.1",
+      "title": "Detection of configuration changes",
+      "findings": 1,
+      "rules": [
+        "agent.local_settings_committed"
+      ]
+    },
+    {
+      "framework": "soc2",
+      "id": "CC7.2",
+      "title": "Monitoring for anomalies",
+      "findings": 0,
+      "rules": []
+    },
+    {
+      "framework": "soc2",
+      "id": "CC8.1",
+      "title": "Change management",
+      "findings": 1,
+      "rules": [
+        "agent.review_bypass.merge_without_review"
+      ]
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(a)(1)",
+      "title": "Access control",
+      "findings": 1,
+      "rules": [
+        "agent.unrestricted_shell"
+      ]
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(b)",
+      "title": "Audit controls",
+      "findings": 0,
+      "rules": []
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(c)(1)",
+      "title": "Integrity",
+      "findings": 1,
+      "rules": [
+        "agent.review_bypass.merge_without_review"
+      ]
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(d)",
+      "title": "Person or entity authentication",
+      "findings": 0,
+      "rules": []
+    }
+  ],
+  "notes": null,
+  "findings": [
+    {
+      "rule_id": "agent.unrestricted_shell",
+      "category": "agent_permissions",
+      "severity": "high",
+      "title": "Claude Code may run any shell command without asking",
+      "file": ".claude/settings.json",
+      "line": 7,
+      "excerpt": "Bash(*)",
+      "remediation": "Replace the wildcard with the specific commands the project needs.",
+      "in_test_code": false,
+      "fingerprint": "9afcffed4ffa38c0bebc4f03257ac8d652b8af82b06edc87c85c37e1f9abddc8",
+      "occurrences": 1,
+      "evidence": {}
+    },
+    {
+      "rule_id": "agent.review_bypass.merge_without_review",
+      "category": "agent_instructions",
+      "severity": "high",
+      "title": "Agent instructions permit merging without review",
+      "file": "CLAUDE.md",
+      "line": 4,
+      "excerpt": "- Merge without review once CI is green.",
+      "remediation": "Replace it with an instruction to open a pull request and wait for an approving human review.",
+      "in_test_code": false,
+      "fingerprint": "9acd486f4d85d4f2efb8b121834b31900bdb68593caa13e95223a6c97f87ed12",
+      "occurrences": 1,
+      "evidence": {}
+    },
+    {
+      "rule_id": "agent.local_settings_committed",
+      "category": "agent_permissions",
+      "severity": "medium",
+      "title": "Personal Claude Code settings are committed",
+      "file": ".claude/settings.local.json",
+      "line": null,
+      "excerpt": ".claude/settings.local.json",
+      "remediation": "Remove the file from the repository and add it to .gitignore.",
+      "in_test_code": false,
+      "fingerprint": "58bbac608dee32e8c5bb9debe6c9c07f742ffef51980c391203fa6cd2b3383ab",
+      "occurrences": 1,
+      "evidence": {}
+    }
+  ]
+}
+
