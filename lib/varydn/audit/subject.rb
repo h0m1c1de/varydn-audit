@@ -29,7 +29,7 @@ module Varydn
       end
 
       def pull_request_review
-        @pull_request_review ||= PullRequestReview.new(github)
+        @pull_request_review ||= PullRequestReview.new(github, sensitive_paths:)
       end
 
       def sensitive_paths

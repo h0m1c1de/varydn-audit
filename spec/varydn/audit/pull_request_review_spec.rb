@@ -1,6 +1,19 @@
 RSpec.describe Varydn::Audit::PullRequestReview do
+  let(:entry) { Varydn::Audit::SensitivePaths::Entry }
+  let(:sensitive_paths) do
+    instance_double(Varydn::Audit::SensitivePaths, entries: [
+                      entry.new(glob: "app/models/patient.rb", category: "sensitive_data", reasons: []),
+                      entry.new(glob: "app/policies/**/*", category: "authz", reasons: []),
+                      entry.new(glob: "config/credentials/*.yml.enc", category: "crypto", reasons: [])
+                    ])
+  end
+
+  def review_of(github)
+    described_class.new(github, sensitive_paths:)
+  end
+
   it "is not evaluated, with the reason, when GitHub was not read" do
-    review = described_class.new(Varydn::Audit::Github::Collection.skipped("--no-github was given"))
+    review = review_of(Varydn::Audit::Github::Collection.skipped("--no-github was given"))
 
     expect(review.as_json).to eq("status" => "not_evaluated", "reason" => "--no-github was given")
     expect(review).not_to be_evaluated
@@ -11,15 +24,57 @@ RSpec.describe Varydn::Audit::PullRequestReview do
                              as_json: { "status" => "evaluated",
                                         "merged_pulls" => { "status" => "not_evaluated", "reason" => "403" } })
 
-    expect(described_class.new(github).as_json).to eq("status" => "not_evaluated", "reason" => "403")
+    expect(review_of(github).as_json).to eq("status" => "not_evaluated", "reason" => "403")
   end
 
-  it "lists each merged pull request with its agent involvement" do
+  it "lists each merged pull request with its involvement, approvals and sensitive paths" do
     collection, = fixture_collection("merged_pulls_by_date")
-    json = described_class.new(collection).as_json
+    json = review_of(collection).as_json
 
     expect(json["status"]).to eq("evaluated")
     expect(json["pulls"].size).to eq(19)
-    expect(json["pulls"].find { |pull| pull["number"] == 59_180 }["agent_involvement"]["status"]).to eq("detected")
+    pull = json["pulls"].find { |candidate| candidate["number"] == 59_180 }
+    expect(pull["agent_involvement"]["status"]).to eq("detected")
+    expect(pull.keys).to include("approvals", "human_approval", "stale_approvals", "sensitive_paths")
+  end
+
+  describe "#sensitive_touches" do
+    subject(:review) { review_of(Varydn::Audit::Github::Collection.skipped("unused")) }
+
+    def touched(*paths)
+      review.sensitive_touches(build_pull(files: paths)).map { |touch| [ touch.path, touch.glob ] }
+    end
+
+    it "matches files against each glob as File.fnmatch does, ** included" do
+      expect(touched("app/models/patient.rb", "app/policies/admin/user_policy.rb", "app/policies/base.rb",
+                     "config/credentials/production.yml.enc", "app/models/patient_test.rb", "lib/app/policies/x.rb"))
+        .to eq([ [ "app/models/patient.rb", "app/models/patient.rb" ],
+                 [ "app/policies/admin/user_policy.rb", "app/policies/**/*" ],
+                 [ "app/policies/base.rb", "app/policies/**/*" ],
+                 [ "config/credentials/production.yml.enc", "config/credentials/*.yml.enc" ] ])
+    end
+
+    it "agrees with File.fnmatch on every pair" do
+      paths = %w[app/policies/a.rb app/policies/deep/er/b.rb app/policiesx/c.rb app/models/patient.rb
+                 config/credentials/a/b.yml.enc config/credentials/.hidden.yml.enc]
+      flags = File::FNM_PATHNAME | File::FNM_EXTGLOB | File::FNM_DOTMATCH
+      expected = paths.product(sensitive_paths.entries).filter_map do |path, sensitive|
+        [ path, sensitive.glob ] if File.fnmatch(sensitive.glob, path, flags)
+      end
+
+      expect(touched(*paths)).to eq(expected)
+    end
+
+    it "counts a sensitive file renamed away" do
+      pull = build_pull.with(files: [ Varydn::Audit::Github::ChangedFile.new(
+        path: "app/models/person.rb", status: "renamed", previous_path: "app/models/patient.rb"
+      ) ])
+
+      expect(review.sensitive_touches(pull).map(&:path)).to eq([ "app/models/patient.rb" ])
+    end
+
+    it "is empty for a pull request touching nothing sensitive" do
+      expect(touched("README.md", "app/models/post.rb")).to be_empty
+    end
   end
 end
