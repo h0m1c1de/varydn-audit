@@ -1,0 +1,202 @@
+# Column names that hold personal, health or payment data.
+#
+# A column's name is split into tokens on underscores (and camelCase), and a
+# term matches when one of its names appears as consecutive whole tokens, so
+# `assn` never matches `ssn` and `patient_ssn_last4` does. Terms are tried in
+# order and the first match wins, so a specific term (`email_address`, PII
+# email) precedes a general one (`address`).
+#
+# `position: end` restricts a short, ambiguous name to the end of a column
+# name: `billing_zip` matches but `zip_file` does not.
+#
+# A column whose last token is in `fact_suffixes`, outside the matched name,
+# records a fact about the value rather than the value (`email_verified_at`,
+# `allergies_count`) and is not classified. `born_on` is still a date of birth,
+# because `on` is part of the matched name.
+#
+# Categories: pii (personal), phi (health, HIPAA), pci (payment card and bank).
+version: 1
+
+categories:
+  pii: Personal data
+  phi: Health data
+  pci: Payment data
+
+fact_suffixes: [at, on, count, enabled, verified, confirmed, sent, required, changed, updated, present, opted]
+
+terms:
+  ssn:
+    category: pii
+    label: Social Security number
+    names: [ssn, social_security_number, social_security]
+  tax_id:
+    category: pii
+    label: Taxpayer identification number
+    names: [tax_id, tax_identification_number, taxpayer_id, itin]
+  tin:
+    category: pii
+    label: Taxpayer identification number
+    names: [tin]
+    position: end
+  national_id:
+    category: pii
+    label: National identity number
+    names: [national_id, national_identity_number, national_insurance_number]
+  passport:
+    category: pii
+    label: Passport number
+    names: [passport_number, passport_no, passport]
+  drivers_license:
+    category: pii
+    label: Driver's license number
+    names: [drivers_license, driver_license, drivers_licence, driving_licence, driver_license_number]
+  date_of_birth:
+    category: pii
+    label: Date of birth
+    names: [date_of_birth, birth_date, birthdate, birthday, born_on]
+  dob:
+    category: pii
+    label: Date of birth
+    names: [dob]
+    position: end
+  email:
+    category: pii
+    label: Email address
+    names: [email, email_address, e_mail]
+  phone:
+    category: pii
+    label: Phone number
+    names: [phone, phone_number, telephone, mobile_number, cell_phone, fax_number]
+  ip_address:
+    category: pii
+    label: IP address
+    names: [ip_address, remote_ip]
+  ip:
+    category: pii
+    label: IP address
+    names: [ip]
+    position: end
+  postal_code:
+    category: pii
+    label: Postal code
+    names: [postal_code, postcode, zip_code, zipcode]
+  zip:
+    category: pii
+    label: Postal code
+    names: [zip]
+    position: end
+  address:
+    category: pii
+    label: Postal address
+    names: [address, street_address, address_line, address_line1, address_line2, street]
+  person_name:
+    category: pii
+    label: Personal name
+    names: [first_name, last_name, full_name, given_name, family_name, middle_name, maiden_name, legal_name, surname]
+  geolocation:
+    category: pii
+    label: Location
+    names: [latitude, longitude, geolocation, gps_coordinates]
+  coordinates:
+    category: pii
+    label: Location
+    names: [lat, lng, lon]
+    position: end
+  biometric:
+    category: pii
+    label: Biometric data
+    names: [biometric, biometrics, face_template, fingerprint_template, voiceprint]
+  special_category:
+    category: pii
+    label: Special category data
+    names: [ethnicity, religion, sexual_orientation, gender, political_affiliation]
+  race:
+    category: pii
+    label: Special category data
+    names: [race]
+    position: end
+
+  medical_record_number:
+    category: phi
+    label: Medical record number
+    names: [mrn, medical_record_number, medical_record]
+  diagnosis:
+    category: phi
+    label: Diagnosis
+    names: [diagnosis, diagnoses, diagnosis_code, icd_code, icd10, icd_10]
+  medication:
+    category: phi
+    label: Medication
+    names: [medication, medications, prescription, prescriptions, dosage]
+  rx:
+    category: phi
+    label: Medication
+    names: [rx]
+    position: end
+  allergy:
+    category: phi
+    label: Allergy
+    names: [allergy, allergies]
+  medical_history:
+    category: phi
+    label: Medical history
+    names: [medical_history, health_history, medical_condition, health_condition, medical_conditions]
+  treatment:
+    category: phi
+    label: Treatment
+    names: [treatment, treatment_plan, procedure_code, cpt_code]
+  lab_result:
+    category: phi
+    label: Lab result
+    names: [lab_result, lab_results, test_result, test_results]
+  vitals:
+    category: phi
+    label: Vital signs
+    names: [blood_pressure, heart_rate, blood_type, blood_glucose, bmi]
+  health_insurance:
+    category: phi
+    label: Health insurance number
+    names: [insurance_number, insurance_id, insurance_member_id, policy_number, health_plan, medicaid_number,
+            medicare_number, subscriber_id]
+  clinical_notes:
+    category: phi
+    label: Clinical notes
+    names: [clinical_notes, clinical_note, chart_notes, progress_notes, soap_notes]
+  sensitive_condition:
+    category: phi
+    label: Sensitive condition
+    names: [mental_health, psychiatric, substance_use, hiv_status, pregnancy, disability]
+  immunization:
+    category: phi
+    label: Immunization
+    names: [immunization, immunizations, vaccination, vaccinations, vaccine]
+
+  card_number:
+    category: pci
+    label: Card number
+    names: [card_number, credit_card, credit_card_number, cc_number, primary_account_number, card_no]
+  pan:
+    category: pci
+    label: Card number
+    names: [pan]
+    position: end
+  card_security_code:
+    category: pci
+    label: Card security code
+    names: [cvv, cvv2, cvc, cvc2, card_security_code, card_verification_value]
+  card_expiry:
+    category: pci
+    label: Card expiry
+    names: [card_expiry, card_expiration, card_exp_month, card_exp_year]
+  cardholder_name:
+    category: pci
+    label: Cardholder name
+    names: [cardholder_name, cardholder, name_on_card]
+  bank_account:
+    category: pci
+    label: Bank account number
+    names: [bank_account, bank_account_number, account_number, iban, routing_number, sort_code, aba_number]
+  track_data:
+    category: pci
+    label: Card track data
+    names: [track_data, track1, track2, magnetic_stripe, pin_block, card_pin]
