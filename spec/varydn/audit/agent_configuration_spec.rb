@@ -202,6 +202,25 @@ RSpec.describe Varydn::Audit::AgentConfiguration do
   end
 
   describe "unparseable files" do
+    describe "the line of a JSON error" do
+      let(:text) { %({\n  "a": 1,\n  "b": 2 "c"\n}) }
+
+      def line_of(message) = Varydn::Audit::AgentConfiguration::Documents.json_error_line(message, text)
+
+      it "takes the parser's line when its token is there" do
+        expect(line_of(%(expected ',' or '}' after object value, got: '"c"' at line 3 column 10))).to eq(3)
+      end
+
+      it "corrects a parser that names the line before" do
+        expect(line_of(%(expected ',' or '}' after object value, got: '"c"' at line 2 column 10))).to eq(3)
+      end
+
+      it "names no line it cannot confirm" do
+        expect(line_of(%(expected ',' or '}' after object value, got: '"q"' at line 2 column 10))).to be_nil
+        expect(line_of(%(unexpected token at '{\n  "a": 1'))).to be_nil
+      end
+    end
+
     it "reports malformed JSON as a finding without echoing its contents, and keeps going" do
       write(".claude/settings.json", %({\n  "env": { "TOKEN": "ghp_R8zQm2Lx9vTn4Kp7Wd1Yc6Hb3Js5Fg0Ae2Iu" "x" }\n}))
       write("CLAUDE.md", "# Still read\n")
@@ -209,7 +228,8 @@ RSpec.describe Varydn::Audit::AgentConfiguration do
       configuration = inventory
       finding = configuration.findings.find { |candidate| candidate.rule_id == "config.unparseable" }
 
-      expect(finding).to have_attributes(file: ".claude/settings.json", line: 2, severity: "medium")
+      line = 2 if Gem::Version.new(JSON::VERSION) >= Gem::Version.new("2.10")
+      expect(finding).to have_attributes(file: ".claude/settings.json", line:, severity: "medium")
       expect(configuration.entries.map(&:path)).to eq([ ".claude/settings.json", "CLAUDE.md" ])
       expect(JSON.generate([ configuration.as_json, finding.as_json ])).not_to include("ghp_")
     end

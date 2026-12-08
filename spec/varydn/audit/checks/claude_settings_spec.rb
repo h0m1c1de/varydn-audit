@@ -67,10 +67,17 @@ RSpec.describe Varydn::Audit::Checks::ClaudeSettings do
 
   describe "agent.permissions_bypassed" do
     it "fires on bypassPermissions" do
-      settings(mode: "bypassPermissions", deny: all_denied)
+      write(".claude/settings.json", <<~JSON)
+        {
+          "permissions": {
+            "defaultMode": "bypassPermissions",
+            "deny": #{JSON.generate(all_denied)}
+          }
+        }
+      JSON
 
       expect(findings.map { |finding| [ finding.rule_id, finding.line ] })
-        .to eq([ [ "agent.permissions_bypassed", 8 ] ])
+        .to eq([ [ "agent.permissions_bypassed", 3 ] ])
     end
 
     it "does not fire on other modes" do

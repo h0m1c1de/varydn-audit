@@ -26,9 +26,9 @@ module Varydn
         end
 
         def declare(node, namespace)
-          name = [ *namespace, constant(node.constant_path) ].join("::")
+          name = [ *namespace, declared_name(node.constant_path) ].join("::")
           statements = node.body&.body || []
-          superclass = constant(node.superclass) if node.is_a?(Prism::ClassNode)
+          superclass = Syntax.constant_name(node.superclass) if node.is_a?(Prism::ClassNode)
           @declarations << Declaration.new(name:, superclass:, path: @path, **macros(statements))
           statements.each { |statement| visit(statement, name.split("::")) }
         end
@@ -41,12 +41,8 @@ module Varydn
           }
         end
 
-        def constant(node)
-          case node
-          when Prism::ConstantReadNode then node.name.to_s
-          when Prism::ConstantPathNode then [ constant(node.parent), node.name.to_s ].compact.join("::")
-          end
-        end
+        # `class klass::Name` cannot be resolved, so it is taken by its last part.
+        def declared_name(path) = Syntax.constant_name(path) || Syntax.last_part(path)
 
         def calls(statements, name)
           statements.select { |statement| statement in Prism::CallNode[receiver: nil, name: ^name] }
@@ -81,7 +77,8 @@ module Varydn
         end
 
         def includes(statements)
-          calls(statements, :include).flat_map { |call| arguments(call).filter_map { |node| constant(node) } }
+          included = calls(statements, :include).flat_map { |call| arguments(call) }
+          included.filter_map { |node| Syntax.constant_name(node) }
         end
 
         def arguments(call) = call&.arguments&.arguments || []

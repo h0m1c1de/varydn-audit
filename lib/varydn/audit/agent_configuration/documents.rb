@@ -18,7 +18,20 @@ module Varydn
 
           parsed
         rescue JSON::ParserError => error
-          raise ParseError.new(AgentConfiguration.scrub(error.message), line: error.message[/line (\d+)/, 1]&.to_i)
+          raise ParseError.new(AgentConfiguration.scrub(error.message), line: json_error_line(error.message, text))
+        end
+
+        # The line a JSON error is on, only where the token the parser quotes
+        # is found there. json before 2.10 (Ruby 3.3 and 3.4) names no line,
+        # and 2.18.3 (Ruby 4.0) names the line before the error.
+        def json_error_line(message, text)
+          token, line, column = message.match(/got: '(.*)' at line (\d+) column (\d+)\z/m)&.captures
+          return unless token
+
+          lines = text.lines
+          [ line.to_i, line.to_i + 1 ].find do |candidate|
+            lines[candidate - 1]&.[]((column.to_i - 1)..)&.start_with?(token.delete_suffix("..."))
+          end
         end
 
         def yaml_mapping(text)
