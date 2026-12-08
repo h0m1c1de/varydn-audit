@@ -2,7 +2,8 @@ module Varydn
   module Audit
     # Every file in the repository that instructs, permits or constrains an AI
     # coding agent, each with a parsed summary. A file that does not parse is
-    # still inventoried and becomes a finding, and the run carries on.
+    # still inventoried and becomes a finding, and the run carries on. Secrets
+    # in these files are findings too, and are masked out of the inventory.
     class AgentConfiguration
       class ParseError < StandardError
         attr_reader :line
@@ -32,16 +33,6 @@ module Varydn
         "codeowners" => [ CODEOWNERS_PRECEDENCE, :codeowners ]
       }.freeze
 
-      Entry = Data.define(:kind, :path, :summary, :error, :error_line) do
-        def parsed?
-          error.nil?
-        end
-
-        def as_json
-          { "kind" => kind, "path" => path, "parsed" => parsed?, "summary" => summary, "error" => error }
-        end
-      end
-
       def self.kind_of(path)
         KINDS.find { |_kind, (patterns, _summarizer)| patterns.any? { |glob| File.fnmatch(glob, path, MATCH_FLAGS) } }
              &.first
@@ -70,7 +61,8 @@ module Varydn
       end
 
       def findings
-        entries.reject(&:parsed?).map { |entry| unparseable(entry) } + committed_local_settings
+        entries.reject(&:parsed?).map { |entry| unparseable(entry) } +
+          committed_local_settings + entries.flat_map(&:secret_findings)
       end
 
       def as_json
@@ -82,15 +74,8 @@ module Varydn
       def build_entries
         @repository.files.filter_map do |file|
           kind = self.class.kind_of(file.path)
-          entry(kind, file) if kind
+          Entry.build(kind, file) if kind
         end
-      end
-
-      def entry(kind, file)
-        summary = Summaries.public_send(KINDS.fetch(kind).last, file.read.scrub)
-        Entry.new(kind:, path: file.path, summary:, error: nil, error_line: nil)
-      rescue ParseError => error
-        Entry.new(kind:, path: file.path, summary: nil, error: error.message, error_line: error.line)
       end
 
       def mark_effective_codeowners(entries)
