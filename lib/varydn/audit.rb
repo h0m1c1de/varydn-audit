@@ -6,7 +6,7 @@ module Varydn
 
     # Checks run by `assess`. Each responds to #call(subject) and returns findings.
     def self.checks
-      [ ->(subject) { subject.agent_configuration.findings } ]
+      [ ->(subject) { subject.agent_configuration.findings }, Checks::ClaudeSettings ]
     end
   end
 end
@@ -26,6 +26,8 @@ require_relative "audit/agent_configuration/entry"
 require_relative "audit/agent_configuration/documents"
 require_relative "audit/agent_configuration/front_matter"
 require_relative "audit/agent_configuration/summaries"
+require_relative "audit/agent_configuration/claude_summaries"
 require_relative "audit/subject"
+require_relative "audit/checks/claude_settings"
 require_relative "audit/assessment"
 require_relative "audit/cli"

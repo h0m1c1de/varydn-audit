@@ -1,10 +1,9 @@
 module Varydn
   module Audit
     class AgentConfiguration
-      # One summarizer per kind of file. A summary records structure, never
-      # values: env and hook commands are reduced to their names, MCP servers
-      # to name and transport, because those values are where tokens live and
-      # the summary lands in a report handed to an auditor.
+      # One summarizer per kind of file. Summaries record structure rather than
+      # values wherever a value could hold a credential, because the summary
+      # lands in a report handed to an auditor.
       module Summaries
         LIST_LIMIT = 50
         BYTE_ORDER_MARK = "﻿".freeze
@@ -27,32 +26,11 @@ module Varydn
         end
 
         def claude_settings(text)
-          settings = Documents.json_object(text)
-
-          {
-            "permissions" => permissions(hash(settings["permissions"])),
-            "hook_events" => hash(settings["hooks"]).keys.sort,
-            "env_keys" => hash(settings["env"]).keys.sort,
-            "enabled_mcp_servers" => strings(settings["enabledMcpjsonServers"]),
-            "enable_all_project_mcp_servers" => settings["enableAllProjectMcpServers"] == true
-          }
-        end
-
-        def permissions(permissions)
-          {
-            "allow" => strings(permissions["allow"]),
-            "deny" => strings(permissions["deny"]),
-            "ask" => strings(permissions["ask"]),
-            "default_mode" => string(permissions["defaultMode"]),
-            "additional_directories" => strings(permissions["additionalDirectories"])
-          }
+          ClaudeSummaries.settings(text)
         end
 
         def mcp_config(text)
-          servers = Documents.json_object(text).fetch("mcpServers", {})
-          raise ParseError, "mcpServers must be an object" unless servers.is_a?(Hash)
-
-          { "servers" => servers.sort.map { |name, config| { "name" => name, "transport" => transport(config) } } }
+          ClaudeSummaries.mcp(text)
         end
 
         def cursor_rule(text)
@@ -96,14 +74,6 @@ module Varydn
             fenced = !fenced if fence
             fence || fenced
           end
-        end
-
-        def transport(config)
-          return "unknown" unless config.is_a?(Hash)
-          return config["type"] if MCP_TRANSPORTS.include?(config["type"])
-          return "http" if config["url"]
-
-          config["command"] ? "stdio" : "unknown"
         end
 
         def globs(value)

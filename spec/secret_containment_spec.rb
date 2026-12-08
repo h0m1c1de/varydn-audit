@@ -10,7 +10,8 @@ RSpec.describe "Secret containment across agent configuration" do
     generic: "kR8zQm2LxV9pW4tY7bN3cF6h",
     env: "rk_prod_Xq9rT2vLm8KpR4wZ3n",
     header: "Bearer Pq7Wd1Yc6Hb3Js5Fg0Ae",
-    url: "Xq9rT2vLm8Kp"
+    url: "Xq9rT2vLm8Kp",
+    hook: "ghs_Wd1Yc6Hb3Js5Fg0Ae2IuR8zQm2Lx9vTn4Kp7"
   }
 
   around do |example|
@@ -28,7 +29,9 @@ RSpec.describe "Secret containment across agent configuration" do
     write("CLAUDE.md", "# Rules\nUse token #{secrets[:github]} for the API.\n")
     write("AGENTS.md", "aws key #{secrets[:aws]}\n")
     curl = "Bash(curl -H 'Authorization: #{secrets[:stripe]}')"
+    hook = { "hooks" => [ { "type" => "command", "command" => "GH_TOKEN=#{secrets[:hook]} bin/notify" } ] }
     write(".claude/settings.json", JSON.pretty_generate("permissions" => { "allow" => [ curl ] },
+                                                        "hooks" => { "Stop" => [ hook ] },
                                                         "env" => { "PAYMENTS_SECRET_KEY" => secrets[:env] }))
     database_url = "postgres://app:#{secrets[:url]}@db.internal/app"
     write(".mcp.json", JSON.pretty_generate("mcpServers" => {

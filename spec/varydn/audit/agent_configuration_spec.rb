@@ -46,11 +46,17 @@ RSpec.describe Varydn::Audit::AgentConfiguration do
       expect(entry("AGENTS.md").kind).to eq("agents_instructions")
     end
 
-    it "summarizes Claude settings without recording any value" do
+    it "summarizes Claude settings with hook commands but no env values" do
       write(".claude/settings.json", JSON.generate(
                                        "permissions" => { "allow" => [ "Bash(*)", 7 ], "deny" => [ "Read(.env)" ],
                                                           "defaultMode" => "acceptEdits" },
-                                       "hooks" => { "PreToolUse" => [ { "hooks" => [ { "command" => "x" } ] } ] },
+                                       "hooks" => {
+                                         "PreToolUse" => [ { "matcher" => "Bash",
+                                                             "hooks" => [ { "type" => "command",
+                                                                            "command" => "bin/guard" } ] } ],
+                                         "Notification" => [ { "hooks" => [ { "command" => "say done" }, "odd" ] } ],
+                                         "Stop" => "not a list"
+                                       },
                                        "env" => { "STRIPE_KEY" => "sk_live_51HxQm2Lx9vTn4Kp7Wd1Yc6Hb" },
                                        "enableAllProjectMcpServers" => true
                                      ))
@@ -60,8 +66,11 @@ RSpec.describe Varydn::Audit::AgentConfiguration do
       expect(summary).to eq(
         "permissions" => { "allow" => [ "Bash(*)" ], "deny" => [ "Read(.env)" ], "ask" => [],
                            "default_mode" => "acceptEdits", "additional_directories" => [] },
-        "hook_events" => [ "PreToolUse" ], "env_keys" => [ "STRIPE_KEY" ],
-        "enabled_mcp_servers" => [], "enable_all_project_mcp_servers" => true
+        "hooks" => [
+          { "event" => "Notification", "matcher" => nil, "type" => nil, "command" => "say done" },
+          { "event" => "PreToolUse", "matcher" => "Bash", "type" => "command", "command" => "bin/guard" }
+        ],
+        "env_keys" => [ "STRIPE_KEY" ], "enabled_mcp_servers" => [], "enable_all_project_mcp_servers" => true
       )
       expect(JSON.generate(inventory.as_json)).not_to include("sk_live")
     end
@@ -72,22 +81,32 @@ RSpec.describe Varydn::Audit::AgentConfiguration do
       expect(entry(".claude/settings.local.json").kind).to eq("claude_local_settings")
     end
 
-    it "summarizes MCP servers by name and transport only" do
+    it "summarizes MCP servers by executable and endpoint, never arguments or credentials" do
       write(".mcp.json", JSON.generate("mcpServers" => {
-                                         "sentry" => { "type" => "http",
-                                                       "url" => "https://mcp.sentry.test/?token=abc" },
-                                         "db" => { "command" => "npx", "args" => [ "--password", "hunter2pw" ] },
-                                         "legacy" => { "url" => "https://legacy.test" },
+                                         "sentry" => {
+                                           "type" => "http", "url" => "https://bot:pw@mcp.sentry.test/v1/mcp?token=abc#frag"
+                                         },
+                                         "db" => { "command" => "npx -y server-postgres",
+                                                   "args" => [ "--password", "hunter2pw" ] },
+                                         "legacy" => { "url" => "http://legacy.test:8080/sse" },
+                                         "broken" => { "url" => "http://exa mple" },
+                                         "pathless" => { "url" => "mailto:ops@acme.test" },
                                          "odd" => "not an object"
                                        }))
 
-      expect(entry(".mcp.json").summary).to eq("servers" => [
-                                                 { "name" => "db", "transport" => "stdio" },
-                                                 { "name" => "legacy", "transport" => "http" },
-                                                 { "name" => "odd", "transport" => "unknown" },
-                                                 { "name" => "sentry", "transport" => "http" }
-                                               ])
-      expect(JSON.generate(inventory.as_json)).not_to include("hunter2pw", "token=abc")
+      servers = entry(".mcp.json").summary["servers"].map do |server|
+        server.values_at("name", "transport", "command", "url")
+      end
+
+      expect(servers).to eq([
+                              [ "broken", "http", nil, nil ],
+                              [ "db", "stdio", "npx", nil ],
+                              [ "legacy", "http", nil, "http://legacy.test:8080/sse" ],
+                              [ "odd", "unknown", nil, nil ],
+                              [ "pathless", "http", nil, nil ],
+                              [ "sentry", "http", nil, "https://mcp.sentry.test/v1/mcp" ]
+                            ])
+      expect(JSON.generate(inventory.as_json)).not_to include("hunter2pw", "token=abc", "bot:pw", "frag")
     end
 
     it "parses Cursor rule front matter, including unquoted globs YAML would reject" do
