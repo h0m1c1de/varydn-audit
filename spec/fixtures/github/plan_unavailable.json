@@ -1,6 +1,11 @@
 {
   "repository": "h0m1c1de/varydn-audit",
-  "recorded_at": "2026-12-08T14:40:08Z",
+  "recorded_at": "2026-12-08T14:51:27Z",
+  "per_page": 5,
+  "window": {
+    "since": "2026-09-09T14:51:27Z",
+    "max_pulls": 2
+  },
   "responses": {
     "https://api.github.com/repos/h0m1c1de/varydn-audit": {
       "status": 200,
@@ -12,20 +17,14 @@
         "private": true,
         "owner": {
           "login": "h0m1c1de",
-          "id": 169002108,
-          "node_id": "O_kgDOChLEfA",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/h0m1c1de",
-          "type": "Organization",
-          "user_view_type": "public",
-          "site_admin": false
+          "type": "Organization"
         },
         "description": "Local evidence report on AI coding agent governance for Rails repositories",
         "fork": false,
         "url": "https://api.github.com/repos/h0m1c1de/varydn-audit",
         "created_at": "2026-11-28T08:36:56Z",
         "updated_at": "2026-11-28T08:37:03Z",
-        "pushed_at": "2026-12-08T14:37:33Z",
+        "pushed_at": "2026-12-08T14:46:39Z",
         "homepage": null,
         "size": 153,
         "stargazers_count": 0,
@@ -60,7 +59,7 @@
           "triage": true,
           "pull": true
         },
-        "temp_clone_token": "ABKQNXZ6KYHBJCNVQEIBY53LDAL7I",
+        "temp_clone_token": "ABKQNX2CLIYVB5OHRTWH2FLLDANJY",
         "allow_squash_merge": true,
         "allow_merge_commit": true,
         "allow_rebase_merge": true,
@@ -75,13 +74,7 @@
         "custom_properties": {},
         "organization": {
           "login": "h0m1c1de",
-          "id": 169002108,
-          "node_id": "O_kgDOChLEfA",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/h0m1c1de",
-          "type": "Organization",
-          "user_view_type": "public",
-          "site_admin": false
+          "type": "Organization"
         },
         "network_count": 0,
         "subscribers_count": 0
@@ -94,12 +87,789 @@
         "status": "403"
       }
     },
-    "https://api.github.com/repos/h0m1c1de/varydn-audit/rules/branches/main?per_page=100": {
+    "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls/12/commits?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "73a794f8aad84fea8b5e6be16e91816df7466869",
+          "node_id": "C_kwDOV_Bl8NoAKDczYTc5NGY4YWFkODRmZWE4YjVlNmJlMTZlOTE4MTZkZjc0NjY4Njk",
+          "commit": {
+            "author": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-08T14:36:31Z"
+            },
+            "committer": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-08T14:36:31Z"
+            },
+            "message": "Add the GitHub client, token handling and response cache\n\nRequests go only to https://api.github.com, checked before a socket opens\nfor every URL, pagination link and redirect. The token comes from\nGITHUB_TOKEN or gh auth token, is held by a Credential that never prints\nit, and is scrubbed from every error. Rate limits wait and retry a bounded\nnumber of times. Responses are cached under the output directory, 0700\nand 0600.",
+            "tree": {
+              "sha": "cda2f3cd7e64171aff61e43ab3f4d256e017180b",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/git/trees/cda2f3cd7e64171aff61e43ab3f4d256e017180b"
+            },
+            "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/git/commits/73a794f8aad84fea8b5e6be16e91816df7466869",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niQJPBAABCAA5FiEEQA3lFgFsHSmx/m6dOh6uEkuFB0EFAmsYFe8bFIAAAAAABAAO\nbWFudTIsMi41KzEuMTIsMCwzAAoJEDoerhJLhQdBhqgP/2Gvwbbv2zB68XZpjg8T\npU16AHLNRgPQTzktufHvUxfZrTpim9B+V2IdmLTdS3/B3ryVBdZUIbYdPtT6SHw/\n0O4AsxsEIvj21yuZvKsKi65V/H0CoAeMbfqUwOHCFGL5wEq7rX6Y3fqnDNe++B+4\nFzgJH0JmhqTIcnhZd9Q4W6giN+rpa6V2j+tkZJWJns8ZGICnc8LhvuFALrWhz7Ix\nywq8X+BrPvFY3sy8wkow6I+xeEOjPyBuyiOKEaSnnLHl3utbuS0D8y3z0KRExuon\nlvQUWdvI8asp1IeFhE8vaqRvTuJItwu92UPdinA+7vd6NLMGLPpZYB9iI42nyENO\nO64HacJoS8rdTb/6s0CD1EiZUNhMfH9M133ay5JPKySElDNmrrRRzca8+dx6TOWS\nPoRUJ6ZMs2p4pOsdFceatJl/IMBs5+QnRU0AptnXDQ1Bgn90ODWB5PRY347R6QFS\nvSHJUTunZFNxwi/GfGEDrVSVWEq5MEAY3fIZZ0nbGta8okkx+oby+8bs5fO0hElv\niiFnN3/UoM596A8qusZA+en5Dt3C8/TDmN4rm4uUQnr8CvOZmDrbs12Ydj1vNSX9\np8/S4ONmeqcP/nAR2zmrTbrR22tAs/FXu1X+4zS6B8qBCjteULVX8XafPjKa+rTp\nXFOehC7LOwCjxX+hiJ/s8e/c\n=RjSh\n-----END PGP SIGNATURE-----",
+              "payload": "tree cda2f3cd7e64171aff61e43ab3f4d256e017180b\nparent 2bda39b8f524accf0a2846a0827fa37692fb42a1\nauthor samuel-murphy <samuel-murphy@users.noreply.github.com> 1796740591 -0500\ncommitter samuel-murphy <samuel-murphy@users.noreply.github.com> 1796740591 -0500\n\nAdd the GitHub client, token handling and response cache\n\nRequests go only to https://api.github.com, checked before a socket opens\nfor every URL, pagination link and redirect. The token comes from\nGITHUB_TOKEN or gh auth token, is held by a Credential that never prints\nit, and is scrubbed from every error. Rate limits wait and retry a bounded\nnumber of times. Responses are cached under the output directory, 0700\nand 0600.\n",
+              "verified_at": "2026-12-08T14:36:34Z"
+            }
+          },
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/commits/73a794f8aad84fea8b5e6be16e91816df7466869",
+          "author": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "committer": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "2bda39b8f524accf0a2846a0827fa37692fb42a1",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/commits/2bda39b8f524accf0a2846a0827fa37692fb42a1"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls/12/files?per_page=5": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/1475372528/pulls/12/files?per_page=5&page=2",
+      "body": [
+        {
+          "sha": "ebcc8df9d24425da4b3a378477253192851560df",
+          "filename": "Gemfile",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1
+        },
+        {
+          "sha": "88b9b83bb40bb26c35f9631077f86380dacb373b",
+          "filename": "Gemfile.lock",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 1,
+          "changes": 20
+        },
+        {
+          "sha": "4348edf83f2893834b6b264d8eccbdd8638ca05e",
+          "filename": "lib/varydn/audit.rb",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6
+        },
+        {
+          "sha": "c72b0777733ccb0a9d8ba040741adb68a730d5c0",
+          "filename": "lib/varydn/audit/github.rb",
+          "status": "added",
+          "additions": 56,
+          "deletions": 0,
+          "changes": 56
+        },
+        {
+          "sha": "48afc01534c77eea481418659749a5d156ae4900",
+          "filename": "lib/varydn/audit/github/cache.rb",
+          "status": "added",
+          "additions": 73,
+          "deletions": 0,
+          "changes": 73
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls/12/reviews?per_page=5": {
+      "status": 200,
+      "body": []
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls/13/commits?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "7138e76f4b6657eccc45b6b34d4a607688922d2d",
+          "node_id": "C_kwDOV_Bl8NoAKDcxMzhlNzZmNGI2NjU3ZWNjYzQ1YjZiMzRkNGE2MDc2ODg5MjJkMmQ",
+          "commit": {
+            "author": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-08T14:45:38Z"
+            },
+            "committer": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-08T14:45:38Z"
+            },
+            "message": "Read branch protection and rulesets for the default branch\n\nassess now reads the repository named by --github, or the origin remote,\nand records its default branch protection in report.json: classic\nprotection and the rulesets in force, merged into the effective view\nGitHub enforces, plus what still binds admins and who may bypass. A part\nthe token cannot read is listed with the permission it needs and is never\ntaken as absent. A free plan that cannot enforce protection is reported as\nsuch. Any GitHub failure leaves the section not evaluated rather than\naborting the assessment.\n\nFixtures are recorded from real repositories by script/record-github-fixture,\nexcept classic protection, which no repository this token can read has.",
+            "tree": {
+              "sha": "0894f70516be2e9f4d3de72026752911c1b6e0c7",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/git/trees/0894f70516be2e9f4d3de72026752911c1b6e0c7"
+            },
+            "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/git/commits/7138e76f4b6657eccc45b6b34d4a607688922d2d",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niQJPBAABCAA5FiEEQA3lFgFsHSmx/m6dOh6uEkuFB0EFAmsYGBMbFIAAAAAABAAO\nbWFudTIsMi41KzEuMTIsMCwzAAoJEDoerhJLhQdB+jQQAKinYrMjLN6boiAK7lKo\n4Bga7kCYfnw3olt+IHl9TpXYtNd3hDGcCNKMTfcdLpBQSnEw1twKDSNF+d2adiLn\n/ZHekoBynJUhjc7PolRXnhh2uXD9hpJtl0b9bnOoharOSMWSFLa36JBhFKSCfle4\n4O7R+WjJPDXdtnQYKtl/mnHAkXq37eoLy9xsiylE8kjuvQ9V6NCkl8SR4YdQOomO\n40fkK//vQjZXy4VOY3KrVFMCbrJMGlYrc90QwyCq94cl0WbWbQYOZz5pXZNR4IWv\n0I9vvbiY5nScWbFWSI8UC8uPO/fcurZcXVdkX/khRZoWXE+40vob8KncPZREwCzT\nUBWCf24wqUlpgC0oza1BhlMJqADY7AEh/GCHldijD9DiS/5lQGmxG08OXP0AO1af\nZC/17nnfVmWXlJpJtDo6nYZsZRdS0tDrvE0s5m8mRCmQ/6H2eRf5Ntsxk8YkEqQh\n2UlNHNDHW6WJeglXv74mAJD1IVFScOJWhRuNf/yqOb4Z5+Zx3PBdVFJ8ey7L8F7p\nzET2NY7hsRhHgN4YHcGuURaNVHfjU/f/r/CN5401pJOce3GKtl9njuxsB85LEal8\nhnSPGX7+TR11LV9zzXh6REJ0cq56mlWTKddp0VyzIOimUBdK82T4FpuEwZvaDIUj\nkmXsbXjEXuOKtqwVNs2aOx+O\n=7/w1\n-----END PGP SIGNATURE-----",
+              "payload": "tree 0894f70516be2e9f4d3de72026752911c1b6e0c7\nparent eb35db40b084b6bca7d3a24b1892a13fbff2d856\nauthor samuel-murphy <samuel-murphy@users.noreply.github.com> 1796741138 -0500\ncommitter samuel-murphy <samuel-murphy@users.noreply.github.com> 1796741138 -0500\n\nRead branch protection and rulesets for the default branch\n\nassess now reads the repository named by --github, or the origin remote,\nand records its default branch protection in report.json: classic\nprotection and the rulesets in force, merged into the effective view\nGitHub enforces, plus what still binds admins and who may bypass. A part\nthe token cannot read is listed with the permission it needs and is never\ntaken as absent. A free plan that cannot enforce protection is reported as\nsuch. Any GitHub failure leaves the section not evaluated rather than\naborting the assessment.\n\nFixtures are recorded from real repositories by script/record-github-fixture,\nexcept classic protection, which no repository this token can read has.\n",
+              "verified_at": "2026-12-08T14:45:41Z"
+            }
+          },
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/commits/7138e76f4b6657eccc45b6b34d4a607688922d2d",
+          "author": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "committer": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "eb35db40b084b6bca7d3a24b1892a13fbff2d856",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/commits/eb35db40b084b6bca7d3a24b1892a13fbff2d856"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls/13/files?per_page=5": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/1475372528/pulls/13/files?per_page=5&page=2",
+      "body": [
+        {
+          "sha": "ed77f69518aa9c1a50f5e1ef64cd3b941e14fed4",
+          "filename": "data/report.schema.json",
+          "status": "modified",
+          "additions": 108,
+          "deletions": 1,
+          "changes": 109
+        },
+        {
+          "sha": "3e606070df2595649ee4a8796fe137260e42d249",
+          "filename": "lib/varydn/audit.rb",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7
+        },
+        {
+          "sha": "a1d16f97a55927a5cc9157ee31c675d5e61618e5",
+          "filename": "lib/varydn/audit/assessment.rb",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 3,
+          "changes": 7
+        },
+        {
+          "sha": "746e7e6f916876998eb5949ad509131305a5f9de",
+          "filename": "lib/varydn/audit/cli.rb",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 4,
+          "changes": 27
+        },
+        {
+          "sha": "7b0367720cb7dfa413129fd9df8ccd82b163f72c",
+          "filename": "lib/varydn/audit/cli/github_step.rb",
+          "status": "added",
+          "additions": 59,
+          "deletions": 0,
+          "changes": 59
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls/13/reviews?per_page=5": {
+      "status": 200,
+      "body": []
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls?base=main&direction=desc&per_page=5&sort=updated&state=closed": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/1475372528/pulls?base=main&direction=desc&per_page=5&sort=updated&state=closed&page=2",
+      "body": [
+        {
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls/13",
+          "id": 5714947840,
+          "node_id": "PR_kwDOV_Bl8M8AAAABVKMvAA",
+          "number": 13,
+          "state": "closed",
+          "locked": false,
+          "title": "T12: branch protection and rulesets",
+          "user": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "body": "## What\n\n`assess` now reads GitHub. The repository comes from `--github OWNER/NAME` or the origin remote. `--no-github` skips GitHub entirely, and `--refresh` bypasses the response cache. Results go into a new `github` section of `report.json`, which is in the schema.\n\n**Branch protection** (`Github::BranchProtection`) reads the default branch:\n- **Classic protection** (`ClassicProtection`): required reviews, code owners, stale review dismissal, last-push approval, required checks (both `checks` and the deprecated `contexts`), `enforce_admins`, and the bypass allowances.\n- **Rulesets in force** (`Ruleset`), from `/rules/branches/{branch}`, with each ruleset's detail for its name, enforcement and bypass actors. An `evaluate`-mode ruleset is listed but does not count toward enforcement.\n- **Effective view:** the strictest value of each requirement across the sources that apply. `effective_for_admins` is the same view without the sources admins can bypass. It is `null` when bypass actors are hidden, since the answer is then unknown.\n\n**What it reports when it cannot read something:**\n- Only GitHub's own \"Branch not protected\" means classic protection is absent.\n- Any other 401, 403 or 404 lands in `not_readable` with the permission needed. The permission comes from `X-Accepted-GitHub-Permissions` when GitHub sends it, otherwise from the documented requirement. It is never reported as unprotected.\n- GitHub omits bypass actors from a token without admin rights. That is recorded as not readable too.\n- \"Upgrade to GitHub Pro\" (a private repository on a free plan) is `unavailable_on_plan`, and the CLI line says so.\n- Any GitHub or network failure leaves the section `not_evaluated` with the reason. The local findings are still reported.\n\n**CLI:** prints one line per run, for example `GitHub mastodon/mastodon: main is protected, 2 parts not readable with this token`. The token is resolved only once a repository is identified.\n\n## Fixtures\n\n- `script/record-github-fixture NAME OWNER/REPO` records exactly the requests a collection makes. It drops `*_url` fields.\n- Recorded from real repositories:\n  - `rulesets_only` (rails/rails, read without admin rights)\n  - `unprotected` (varydn-cipher-releases)\n  - `plan_unavailable` (this repository)\n- Built by hand from GitHub's documented schemas: `protected` (classic protection plus rulesets on the same branch), `insufficient_permission` (a fine-grained token without Administration) and `repository_hidden`. No repository this token can administer has classic protection.\n\n## T11 acceptance, now testable end to end\n\n`spec/github_token_containment_spec.rb` runs a full collection through the CLI. It checks every written file (the report and the cache), stdout and stderr for the token, in three cases: success, a 500 that echoes the token, and an exception whose message holds it.\n\n## Verified\n\n- 415 examples on Ruby 4.0 and on 3.3.5 with default gems. Line coverage 99.8 percent, branch coverage 93.5 percent. Rubocop is clean.\n- Live runs:\n  - varydn-app: unprotected, because the plan does not enforce protection.\n  - mastodon/mastodon: protected by ruleset 22013126 (1 approval, stale review dismissal, last-push approval, 4 strict checks). Classic protection and bypass actors are not readable.\n  - A warm second run takes 0.26 s.",
+          "created_at": "2026-12-08T14:45:41Z",
+          "updated_at": "2026-12-08T14:46:40Z",
+          "closed_at": "2026-12-08T14:46:38Z",
+          "merged_at": "2026-12-08T14:46:38Z",
+          "merge_commit_sha": "d1fc75b92a2ed45dcbfec3a03b4c9ff336bf43c4",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "h0m1c1de:t12-branch-protection",
+            "ref": "t12-branch-protection",
+            "sha": "7138e76f4b6657eccc45b6b34d4a607688922d2d",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-audit",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "h0m1c1de:main",
+            "ref": "main",
+            "sha": "eb35db40b084b6bca7d3a24b1892a13fbff2d856",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-audit",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls/12",
+          "id": 5714774884,
+          "node_id": "PR_kwDOV_Bl8M8AAAABVKCLZA",
+          "number": 12,
+          "state": "closed",
+          "locked": false,
+          "title": "T11: GitHub client, token handling and cache",
+          "user": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "body": "## What\n\nThe GitHub REST client the collector (T12, T13) builds on. It is not called from `assess` yet; T12 wires it into the CLI.\n\n- **Host allowlist.** `Github.api_uri` refuses anything other than `https://api.github.com:443` without userinfo, before `Net::HTTP` is created. The check also covers pagination links and redirects, so a hostile `Link` or `Location` header cannot send the token elsewhere.\n- **Token.** `Credential.resolve` reads `GITHUB_TOKEN` and falls back to `gh auth token`. The token is read from gh's stdout, so it never appears in argv.\n  - `inspect` and `to_s` are redacted.\n  - Every error leaving the client is scrubbed and raised with `cause: nil`, so the original exception's message cannot surface through `full_message`.\n- **Pagination.** Follows `Link rel=\"next\"` lazily, so a caller that stops early (a date window or `--max-prs`) fetches no further pages. Uses one kept-alive connection.\n- **Rate limits** (`RetryPolicy`):\n  - Waits for `Retry-After`, for a spent primary limit's reset, or 60 seconds on a secondary limit that names no wait.\n  - Retries 500 to 504 with backoff.\n  - Stops after 4 attempts.\n  - A wait over 5 minutes stops the run immediately and names the reset time, since cached responses make resuming cheap.\n- **Cache.** Stored in `<output>/.varydn-audit/cache`, with the directory at 0700 and each file at 0600, written atomically.\n  - Holds successes and the 403 and 404 that mean \"not readable\". Never stores server errors, rate-limit answers or headers other than Link, accepted permissions and limit counts.\n  - `refresh: true` bypasses it.\n\nWebMock is a new test-only dependency. The test bundle still loads no prism or json, so CI keeps running each Ruby's own default gems.\n\n## Verified\n\n- 368 examples. Line coverage 99.76 percent, branch coverage 93.0 percent. Rubocop is clean.\n- Ran against the live API on this repository:\n  - Pagination followed the Link headers.\n  - A warm second run made 0 requests.\n  - Branch protection answered `403 Upgrade to GitHub Pro`, which T12 must report as unavailable, not unprotected.",
+          "created_at": "2026-12-08T14:36:42Z",
+          "updated_at": "2026-12-08T14:37:34Z",
+          "closed_at": "2026-12-08T14:37:31Z",
+          "merged_at": "2026-12-08T14:37:31Z",
+          "merge_commit_sha": "eb35db40b084b6bca7d3a24b1892a13fbff2d856",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "h0m1c1de:t11-github-client",
+            "ref": "t11-github-client",
+            "sha": "73a794f8aad84fea8b5e6be16e91816df7466869",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-audit",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "h0m1c1de:main",
+            "ref": "main",
+            "sha": "2bda39b8f524accf0a2846a0827fa37692fb42a1",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-audit",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls/11",
+          "id": 5710450290,
+          "node_id": "PR_kwDOV_Bl8M8AAAABVF6Ocg",
+          "number": 11,
+          "state": "closed",
+          "locked": false,
+          "title": "T10: sensitive code path map, and test against default gems",
+          "user": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "body": "Builds the sensitive path map from `data/sensitive_paths.yml`.\n\n- `Bundle`: every committed `Gemfile.lock` or `gems.locked`, read with `Bundler::LockfileParser`; a lockfile Bundler refuses is a problem, not a crash\n- `CodeScan`: Prism walk for the constants and calls each rule names, so comments and strings are not evidence; files naming none of them are not parsed\n- Gem rules count only when the gem is locked (an app's own `Pay` or `authorize` is not a gem's); with no lockfile they all count\n- Locations: `app/policies` (engines too), sign in and password controllers, encrypted credentials, committed credentials keys\n- Models from T9 holding sensitive columns, category `sensitive_data`\n- A locked gem nothing references marks only its lockfile\n\nOn varydn-app: 82 entries across auth, authz, crypto and sensitive_data in 0.4 s.\n\nAlso fixes a crash on stock Ruby 3.3: Prism 0.19 has no `ConstantPathNode#name`, hidden because rubocop put prism 2.1 in the test bundle. CI now runs the specs with `BUNDLE_WITHOUT=lint`, so each Ruby uses its default prism and json, and lints in its own job.",
+          "created_at": "2026-12-08T10:20:46Z",
+          "updated_at": "2026-12-08T10:24:02Z",
+          "closed_at": "2026-12-08T10:24:02Z",
+          "merged_at": "2026-12-08T10:24:02Z",
+          "merge_commit_sha": "2bda39b8f524accf0a2846a0827fa37692fb42a1",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "h0m1c1de:t10-sensitive-paths",
+            "ref": "t10-sensitive-paths",
+            "sha": "a0d2fcea517ab8e09dee73a5264a38d5cdf6a971",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-audit",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "h0m1c1de:main",
+            "ref": "main",
+            "sha": "0e2c1b6277d99a9b43420ffd3aef76bce9a93698",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-audit",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls/10",
+          "id": 5710283437,
+          "node_id": "PR_kwDOV_Bl8M8AAAABVFwCrQ",
+          "number": 10,
+          "state": "closed",
+          "locked": false,
+          "title": "T9: sensitive column classification",
+          "user": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "body": "Classifies schema columns as PII, PHI or PCI using `data/vocabulary.yml`, maps tables to models, and reports each column's protection.\n\n- `Vocabulary`: whole token matching, ordered terms, trailing fact suffixes (`email_verified_at` is not an email)\n- `Inflector`: Rails table name guessing with no ActiveSupport\n- `Models`: Prism visitor over `app/models`, STI base class, `table_name`, `connects_to`, `encrypts`, Lockbox and attr_encrypted, concerns\n- `SensitiveColumns`: encrypted, hashed, unverified (an encrypted storage column with no declaration found) or plaintext\n\nChecked against varydn-app (48 models, all mapped) and Mastodon (118 models, two unmapped database views).",
+          "created_at": "2026-12-08T10:09:44Z",
+          "updated_at": "2026-12-08T10:10:29Z",
+          "closed_at": "2026-12-08T10:10:29Z",
+          "merged_at": "2026-12-08T10:10:29Z",
+          "merge_commit_sha": "0e2c1b6277d99a9b43420ffd3aef76bce9a93698",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "h0m1c1de:t9-sensitive-columns",
+            "ref": "t9-sensitive-columns",
+            "sha": "8217bc895fefb0bb3f0e329891cd03437f6abca3",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-audit",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "h0m1c1de:main",
+            "ref": "main",
+            "sha": "6c4d9b0b8e75f9ffffe9b0f8690a32bfad54768c",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-audit",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-audit/pulls/9",
+          "id": 5710170957,
+          "node_id": "PR_kwDOV_Bl8M8AAAABVFpLTQ",
+          "number": 9,
+          "state": "closed",
+          "locked": false,
+          "title": "T8: Read tables and columns from schema.rb and structure.sql",
+          "user": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "body": "T8 from `docs/eval/varydn_audit_mvp_tasks.md`. Adds `Varydn::Audit::Schema`, available to checks as `subject.schema`. T9 classifies its columns.\n\n**What it reads**\n- `db/schema.rb`, `db/structure.sql`, and each further database's `db/<name>_schema.rb` or `db/<name>_structure.sql`.\n- Tables are keyed by database (`primary`, `animals`, `queue`).\n- When an app keeps both formats for one database, their columns are united, and each table names the dumps it came from.\n- Rails' `schema_migrations` and `ar_internal_metadata` are left out, since `schema.rb` never lists them.\n\n**schema.rb**\n- Parsed with Prism and never evaluated. A spec shows that `File.write`, `system` and backticks in the file do not run.\n- Reads `create_table` with its block's calls on the block parameter: `references`/`belongs_to` (including polymorphic), `timestamps`, `t.column` and multi-name calls.\n- Handles the implicit primary key with its `id:` and `primary_key:` options, including composite keys, plus `add_column`.\n- Syntax errors become `problems`, and what parsed is still used.\n\n**structure.sql**\n- A lexer for strings, `E''` escapes, quoted and backticked identifiers, comments and dollar quoting. Semicolons inside function bodies, defaults and comments do not split statements.\n- Reads `CREATE TABLE` column lists and `ALTER TABLE ... ADD [COLUMN]` in Postgres, MySQL and SQLite dumps.\n- Unquoted identifiers fold to lower case, and `public.` is dropped from qualified names.\n- `KEY` and `INDEX` count as MySQL index clauses only in mysqldump's shape, because `key` is an ordinary Postgres column name. An earlier draft got that wrong on a real dump.\n\n**Checked against real dumps, beyond the specs**\n- varydn-app's development database, dumped as both `structure.sql` (RLS policies, plpgsql functions) and `schema.rb`: identical in both formats, 44 tables and 495 columns.\n- Mastodon's 1,786-line `db/schema.rb`: all 123 tables and 1,077 columns, no problems.\n- A real `mysqldump --routines` of a table with:\n  - a `key` column;\n  - `UNIQUE KEY`, `KEY` and `FULLTEXT KEY` clauses;\n  - `CHARACTER SET` inside a type;\n  - a generated column;\n  - a trigger with `DELIMITER ;;`;\n  - an `ALTER TABLE`.\n\n  Every column was read with a clean type.\n\n277 examples pass, with 99.9 percent line and 92 percent branch coverage. Rubocop is clean and `gem build --strict` passes. The gem still has no runtime dependencies (`prism` and `strscan` are default gems).\n",
+          "created_at": "2026-12-08T10:02:31Z",
+          "updated_at": "2026-12-08T10:02:58Z",
+          "closed_at": "2026-12-08T10:02:58Z",
+          "merged_at": "2026-12-08T10:02:58Z",
+          "merge_commit_sha": "6c4d9b0b8e75f9ffffe9b0f8690a32bfad54768c",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "h0m1c1de:t8-schema-parsing",
+            "ref": "t8-schema-parsing",
+            "sha": "b04189290d0667d8d56e67d2ba8c0497fb1bd29f",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-audit",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "h0m1c1de:main",
+            "ref": "main",
+            "sha": "3e6d9653010f24e34686802b2417195aa2383fce",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-audit",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-audit/rules/branches/main?per_page=5": {
       "status": 403,
       "body": {
         "message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
         "status": "403"
       }
+    },
+    "https://api.github.com/repositories/1475372528/pulls/12/files?per_page=5&page=2": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/1475372528/pulls/12/files?per_page=5&page=3",
+      "body": [
+        {
+          "sha": "a5f43f5b367f804152a3634c160c3d5a6e8c3974",
+          "filename": "lib/varydn/audit/github/client.rb",
+          "status": "added",
+          "additions": 145,
+          "deletions": 0,
+          "changes": 145
+        },
+        {
+          "sha": "cef1cbebe3d9b1240269620807f8993044ef829f",
+          "filename": "lib/varydn/audit/github/credential.rb",
+          "status": "added",
+          "additions": 53,
+          "deletions": 0,
+          "changes": 53
+        },
+        {
+          "sha": "a4042a61c0960e61f450f549530886836fbd1d69",
+          "filename": "lib/varydn/audit/github/response.rb",
+          "status": "added",
+          "additions": 54,
+          "deletions": 0,
+          "changes": 54
+        },
+        {
+          "sha": "bb44df5659277ded4f0676d9e3e4c34bf34b7feb",
+          "filename": "lib/varydn/audit/github/retry_policy.rb",
+          "status": "added",
+          "additions": 59,
+          "deletions": 0,
+          "changes": 59
+        },
+        {
+          "sha": "838ef8bfe20cdaa7e79401e72e3cbdff81bde872",
+          "filename": "spec/spec_helper.rb",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4
+        }
+      ]
+    },
+    "https://api.github.com/repositories/1475372528/pulls/12/files?per_page=5&page=3": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "024064261ed9b7afa4e8d1937c45d5ac730de712",
+          "filename": "spec/support/github.rb",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25
+        },
+        {
+          "sha": "83d08d5cb7078d18505ba470a03aeef70bba3ddd",
+          "filename": "spec/varydn/audit/github/cache_spec.rb",
+          "status": "added",
+          "additions": 90,
+          "deletions": 0,
+          "changes": 90
+        },
+        {
+          "sha": "be90ab2a995b1626f19d18c961e494fe3c43cfa0",
+          "filename": "spec/varydn/audit/github/client_spec.rb",
+          "status": "added",
+          "additions": 208,
+          "deletions": 0,
+          "changes": 208
+        },
+        {
+          "sha": "9e8e9cb8033648d9f4b805b771a7678a526c9ff6",
+          "filename": "spec/varydn/audit/github/credential_spec.rb",
+          "status": "added",
+          "additions": 59,
+          "deletions": 0,
+          "changes": 59
+        }
+      ]
+    },
+    "https://api.github.com/repositories/1475372528/pulls/13/files?per_page=5&page=2": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/1475372528/pulls/13/files?per_page=5&page=3",
+      "body": [
+        {
+          "sha": "d469507dd7d7a976850ef2562e406ee4f5145009",
+          "filename": "lib/varydn/audit/github.rb",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12
+        },
+        {
+          "sha": "d1a62b679a1938aa53f191f4e2e9085d154e8a7b",
+          "filename": "lib/varydn/audit/github/branch_protection.rb",
+          "status": "added",
+          "additions": 105,
+          "deletions": 0,
+          "changes": 105
+        },
+        {
+          "sha": "2ea8e350224c4a0638858f576c37d3e149312176",
+          "filename": "lib/varydn/audit/github/classic_protection.rb",
+          "status": "added",
+          "additions": 51,
+          "deletions": 0,
+          "changes": 51
+        },
+        {
+          "sha": "902115ffc858a35b1eab747437dae6886d57f339",
+          "filename": "lib/varydn/audit/github/collection.rb",
+          "status": "added",
+          "additions": 75,
+          "deletions": 0,
+          "changes": 75
+        },
+        {
+          "sha": "b6d5074954b925ed5df101890119c2d0a44aa3c3",
+          "filename": "lib/varydn/audit/github/remote.rb",
+          "status": "added",
+          "additions": 39,
+          "deletions": 0,
+          "changes": 39
+        }
+      ]
+    },
+    "https://api.github.com/repositories/1475372528/pulls/13/files?per_page=5&page=3": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/1475372528/pulls/13/files?per_page=5&page=4",
+      "body": [
+        {
+          "sha": "32e23a66c80e6a6d9ac9c101efaa9911875a5ae8",
+          "filename": "lib/varydn/audit/github/requirements.rb",
+          "status": "added",
+          "additions": 48,
+          "deletions": 0,
+          "changes": 48
+        },
+        {
+          "sha": "15a6d7fee2cc7196a38b63765fc5db19f964d2e7",
+          "filename": "lib/varydn/audit/github/ruleset.rb",
+          "status": "added",
+          "additions": 100,
+          "deletions": 0,
+          "changes": 100
+        },
+        {
+          "sha": "e7e47810ed2a66445b81b8b7d95405c292560df5",
+          "filename": "lib/varydn/audit/report.rb",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 2,
+          "changes": 8
+        },
+        {
+          "sha": "240ed43d1a74d5dbe88a635c00d144b3ae274e28",
+          "filename": "lib/varydn/audit/subject.rb",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 2,
+          "changes": 7
+        },
+        {
+          "sha": "fbf3aa7f4b62b0909e1d4bf3bbeb62b3d0b24a59",
+          "filename": "script/record-github-fixture",
+          "status": "added",
+          "additions": 59,
+          "deletions": 0,
+          "changes": 59
+        }
+      ]
+    },
+    "https://api.github.com/repositories/1475372528/pulls/13/files?per_page=5&page=4": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/1475372528/pulls/13/files?per_page=5&page=5",
+      "body": [
+        {
+          "sha": "fcbf7c026d0c416e9ada63ce469cdba84536b673",
+          "filename": "spec/fixtures/github/insufficient_permission.json",
+          "status": "added",
+          "additions": 28,
+          "deletions": 0,
+          "changes": 28
+        },
+        {
+          "sha": "881489c8a3db16bc71fa9bdfb3cfdb8e38e98b44",
+          "filename": "spec/fixtures/github/plan_unavailable.json",
+          "status": "added",
+          "additions": 105,
+          "deletions": 0,
+          "changes": 105
+        },
+        {
+          "sha": "f3fa218a75aa9f8da38823605490a7d5b90cd1ac",
+          "filename": "spec/fixtures/github/protected.json",
+          "status": "added",
+          "additions": 152,
+          "deletions": 0,
+          "changes": 152
+        },
+        {
+          "sha": "f76f4dcb52a1711a6d63df400a24b16df8070b9b",
+          "filename": "spec/fixtures/github/repository_hidden.json",
+          "status": "added",
+          "additions": 14,
+          "deletions": 0,
+          "changes": 14
+        },
+        {
+          "sha": "1182b7d05e1a16a754059f8df4d18ec91528ed81",
+          "filename": "spec/fixtures/github/rulesets_only.json",
+          "status": "added",
+          "additions": 251,
+          "deletions": 0,
+          "changes": 251
+        }
+      ]
+    },
+    "https://api.github.com/repositories/1475372528/pulls/13/files?per_page=5&page=5": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/1475372528/pulls/13/files?per_page=5&page=6",
+      "body": [
+        {
+          "sha": "7bbf6917ce1a91824f0ccd89ab39da82a13f53cf",
+          "filename": "spec/fixtures/github/unprotected.json",
+          "status": "added",
+          "additions": 119,
+          "deletions": 0,
+          "changes": 119
+        },
+        {
+          "sha": "380087a5796a2118295cd2b35ce7fc7e80dca5fb",
+          "filename": "spec/github_token_containment_spec.rb",
+          "status": "added",
+          "additions": 68,
+          "deletions": 0,
+          "changes": 68
+        },
+        {
+          "sha": "2d4e62839f3ecfe6ec95238d39217526d36a1684",
+          "filename": "spec/support/github.rb",
+          "status": "modified",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25
+        },
+        {
+          "sha": "b5a09e1dcf31744631ab998aba763307ec389c5f",
+          "filename": "spec/varydn/audit/cli/github_step_spec.rb",
+          "status": "added",
+          "additions": 117,
+          "deletions": 0,
+          "changes": 117
+        },
+        {
+          "sha": "027da986da35bead4c77b953790fc081f0cad092",
+          "filename": "spec/varydn/audit/cli_spec.rb",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1
+        }
+      ]
+    },
+    "https://api.github.com/repositories/1475372528/pulls/13/files?per_page=5&page=6": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "0b6c6decad581df8b93cc99b415975ef28b1407f",
+          "filename": "spec/varydn/audit/github/branch_protection_spec.rb",
+          "status": "added",
+          "additions": 119,
+          "deletions": 0,
+          "changes": 119
+        },
+        {
+          "sha": "74d7e06f4f193ad9e5302ce1f6a94d896bd5880b",
+          "filename": "spec/varydn/audit/github/collection_spec.rb",
+          "status": "added",
+          "additions": 56,
+          "deletions": 0,
+          "changes": 56
+        },
+        {
+          "sha": "c45e1c35e0b817ea163047b69103581a5a0c803d",
+          "filename": "spec/varydn/audit/github/remote_spec.rb",
+          "status": "added",
+          "additions": 60,
+          "deletions": 0,
+          "changes": 60
+        }
+      ]
     }
   }
 }

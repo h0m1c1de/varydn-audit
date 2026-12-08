@@ -69,6 +69,26 @@ RSpec.describe Varydn::Audit::Github::Cache do
     expect(files.first.read).not_to include(GithubHelpers::GITHUB_TOKEN)
   end
 
+  it "stores a body that arrives as bytes with non-ASCII text in it" do
+    stub_request(:get, github_url("repos/acme/shop")).to_return(body: JSON.generate("title" => "Café ✓").b)
+
+    expect(client.get("repos/acme/shop")).to eq("title" => "Café ✓")
+    expect(client.get("repos/acme/shop")).to eq("title" => "Café ✓")
+  end
+
+  it "reads stored text as UTF-8 whatever the locale" do
+    stub_github("repos/acme/shop", body: { "description" => "Café ünïcode ✓" })
+    client.get("repos/acme/shop")
+
+    previous = Encoding.default_external
+    Encoding.default_external = Encoding::US_ASCII
+    warm = client
+    expect(warm.get("repos/acme/shop")).to eq("description" => "Café ünïcode ✓")
+    expect(warm.requests).to eq(0)
+  ensure
+    Encoding.default_external = previous
+  end
+
   it "asks again when a stored answer is unreadable" do
     stub_github("repos/acme/shop", body: { "default_branch" => "main" })
     client.get("repos/acme/shop")

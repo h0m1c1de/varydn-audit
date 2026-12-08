@@ -85,11 +85,112 @@
         "repository": { "type": "string" },
         "visibility": { "type": ["string", "null"] },
         "default_branch": { "type": "string" },
-        "branch_protection": { "$ref": "#/$defs/branch_protection" }
+        "branch_protection": { "$ref": "#/$defs/branch_protection" },
+        "merged_pulls": { "$ref": "#/$defs/merged_pulls" }
       },
       "if": { "properties": { "status": { "const": "evaluated" } } },
-      "then": { "required": ["repository", "visibility", "default_branch", "branch_protection"] },
+      "then": { "required": ["repository", "visibility", "default_branch", "branch_protection", "merged_pulls"] },
       "else": { "required": ["reason"] }
+    },
+    "merged_pulls": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["evaluated", "not_evaluated"] },
+        "reason": { "type": "string" },
+        "since": { "type": "string", "format": "date-time" },
+        "max_pulls": { "type": "integer", "minimum": 1 },
+        "reached_max_pulls": { "type": "boolean" },
+        "count": { "type": "integer", "minimum": 0 },
+        "pulls": { "type": "array", "items": { "$ref": "#/$defs/pull_request" } }
+      },
+      "if": { "properties": { "status": { "const": "evaluated" } } },
+      "then": { "required": ["since", "max_pulls", "reached_max_pulls", "count", "pulls"] },
+      "else": { "required": ["reason"] }
+    },
+    "pull_request": {
+      "type": "object",
+      "required": [
+        "number", "title", "author", "author_type", "head_ref", "head_repository", "from_fork", "head_sha",
+        "created_at", "merged_at", "reviews", "commits", "commits_truncated", "files", "files_truncated"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "number": { "type": "integer" },
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "author_type": { "type": ["string", "null"] },
+        "head_ref": { "type": ["string", "null"] },
+        "head_repository": { "type": ["string", "null"] },
+        "from_fork": { "type": "boolean" },
+        "head_sha": { "type": ["string", "null"] },
+        "created_at": { "type": ["string", "null"] },
+        "merged_at": { "type": "string" },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "reviewer", "reviewer_type", "state", "commit_id", "submitted_at"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": ["integer", "null"] },
+              "reviewer": { "type": "string" },
+              "reviewer_type": { "type": ["string", "null"] },
+              "state": { "type": ["string", "null"] },
+              "commit_id": { "type": ["string", "null"] },
+              "submitted_at": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "commits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sha", "author", "author_type", "author_name", "committer", "committer_type", "committer_name",
+              "authored_at", "committed_at", "verified", "trailers"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "sha": { "type": "string" },
+              "author": { "type": ["string", "null"] },
+              "author_type": { "type": ["string", "null"] },
+              "author_name": { "type": ["string", "null"] },
+              "committer": { "type": ["string", "null"] },
+              "committer_type": { "type": ["string", "null"] },
+              "committer_name": { "type": ["string", "null"] },
+              "authored_at": { "type": ["string", "null"] },
+              "committed_at": { "type": ["string", "null"] },
+              "verified": { "type": "boolean" },
+              "trailers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["key", "value"],
+                  "additionalProperties": false,
+                  "properties": { "key": { "type": "string" }, "value": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "commits_truncated": { "type": "boolean" },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string" },
+              "status": { "type": ["string", "null"] },
+              "previous_path": { "type": "string" }
+            }
+          }
+        },
+        "files_truncated": { "type": "boolean" }
+      }
     },
     "branch_protection": {
       "type": "object",

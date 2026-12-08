@@ -58,6 +58,11 @@ module Varydn
         end.join(", ")
       end
 
+      # A GitHub account's login. A deleted account comes back as null.
+      def login(user)
+        user ? user["login"] : "ghost"
+      end
+
       def path_of(url)
         URI(url).path
       rescue URI::InvalidURIError

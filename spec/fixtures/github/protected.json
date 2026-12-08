@@ -69,6 +69,10 @@
         }
       }
     },
+    "https://api.github.com/repos/acme/clinic/pulls?base=main&direction=desc&per_page=100&sort=updated&state=closed": {
+      "status": 200,
+      "body": []
+    },
     "https://api.github.com/repos/acme/clinic/rules/branches/main?per_page=100": {
       "status": 200,
       "body": [

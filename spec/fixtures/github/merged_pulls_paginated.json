@@ -1,0 +1,1831 @@
+{
+  "repository": "mastodon/mastodon",
+  "recorded_at": "2026-12-08T14:51:32Z",
+  "per_page": 1,
+  "window": {
+    "since": "2026-09-09T14:51:32Z",
+    "max_pulls": 7
+  },
+  "responses": {
+    "https://api.github.com/repos/mastodon/mastodon": {
+      "status": 200,
+      "body": {
+        "id": 52281283,
+        "node_id": "MDEwOlJlcG9zaXRvcnk1MjI4MTI4Mw==",
+        "name": "mastodon",
+        "full_name": "mastodon/mastodon",
+        "private": false,
+        "owner": {
+          "login": "mastodon",
+          "type": "Organization"
+        },
+        "description": "Your self-hosted, globally interconnected microblogging community",
+        "fork": false,
+        "url": "https://api.github.com/repos/mastodon/mastodon",
+        "created_at": "2016-02-22T15:01:25Z",
+        "updated_at": "2026-12-08T14:15:16Z",
+        "pushed_at": "2026-12-08T14:51:20Z",
+        "homepage": "https://joinmastodon.org",
+        "size": 478514,
+        "stargazers_count": 50701,
+        "watchers_count": 50701,
+        "language": "Ruby",
+        "has_issues": true,
+        "has_projects": true,
+        "has_downloads": false,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_discussions": true,
+        "forks_count": 7564,
+        "archived": false,
+        "disabled": false,
+        "open_issues_count": 4694,
+        "license": {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0",
+          "node_id": "MDc6TGljZW5zZTE="
+        },
+        "allow_forking": true,
+        "is_template": false,
+        "web_commit_signoff_required": false,
+        "has_pull_requests": true,
+        "pull_request_creation_policy": "all",
+        "topics": [
+          "activity-stream",
+          "activitypub",
+          "docker",
+          "fediverse",
+          "mastodon",
+          "microblog",
+          "social-network",
+          "social-web",
+          "webfinger"
+        ],
+        "visibility": "public",
+        "forks": 7564,
+        "open_issues": 4694,
+        "watchers": 50701,
+        "default_branch": "main",
+        "permissions": {
+          "admin": false,
+          "maintain": false,
+          "push": false,
+          "triage": false,
+          "pull": true
+        },
+        "temp_clone_token": "",
+        "custom_properties": {},
+        "organization": {
+          "login": "mastodon",
+          "type": "Organization"
+        },
+        "network_count": 7564,
+        "subscribers_count": 743
+      }
+    },
+    "https://api.github.com/repos/mastodon/mastodon/branches/main/protection": {
+      "status": 404,
+      "body": {
+        "message": "Not Found",
+        "status": "404"
+      }
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42073/commits?per_page=1": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42073/commits?per_page=1&page=2",
+      "body": [
+        {
+          "sha": "5cd02afb5b87df63821b229651bb4bfbeeb642bf",
+          "node_id": "C_kwDOAx2_w9oAKDVjZDAyYWZiNWI4N2RmNjM4MjFiMjI5NjUxYmI0YmZiZWViNjQyYmY",
+          "commit": {
+            "author": {
+              "name": "ChaosExAnima",
+              "email": "ChaosExAnima@users.noreply.github.com",
+              "date": "2026-12-02T10:59:31Z"
+            },
+            "committer": {
+              "name": "ChaosExAnima",
+              "email": "ChaosExAnima@users.noreply.github.com",
+              "date": "2026-12-02T10:59:31Z"
+            },
+            "message": "remove conversations that don't have a status associated with them",
+            "tree": {
+              "sha": "5bac62727499a6dd0daed7d16cb40296d9af2fa6",
+              "url": "https://api.github.com/repos/mastodon/mastodon/git/trees/5bac62727499a6dd0daed7d16cb40296d9af2fa6"
+            },
+            "url": "https://api.github.com/repos/mastodon/mastodon/git/commits/5cd02afb5b87df63821b229651bb4bfbeeb642bf",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQYuRgWHeuKk0onjCuPKzMxAPthFwUCaw/6FxsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQjyszMQD7YRe7oAD9EP2CoxDfTwq+kHQJb3tV\ngTRlvUSmZS8JxJDgf0XkEBYBANBnwWNor47qy8j00JN4zfrD1feAT3/3PXJkK42W\nUIsM\n=sKql\n-----END PGP SIGNATURE-----",
+              "payload": "tree 5bac62727499a6dd0daed7d16cb40296d9af2fa6\nparent 4bc804df9ef76e5777c97849ff6c4adf5244138d\nauthor ChaosExAnima <ChaosExAnima@users.noreply.github.com> 1796209171 +0100\ncommitter ChaosExAnima <ChaosExAnima@users.noreply.github.com> 1796209171 +0100\n\nremove conversations that don't have a status associated with them\n",
+              "verified_at": "2026-12-02T12:42:20Z"
+            }
+          },
+          "url": "https://api.github.com/repos/mastodon/mastodon/commits/5cd02afb5b87df63821b229651bb4bfbeeb642bf",
+          "author": {
+            "login": "ChaosExAnima",
+            "type": "User"
+          },
+          "committer": {
+            "login": "ChaosExAnima",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "4bc804df9ef76e5777c97849ff6c4adf5244138d",
+              "url": "https://api.github.com/repos/mastodon/mastodon/commits/4bc804df9ef76e5777c97849ff6c4adf5244138d"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42073/files?per_page=1": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42073/files?per_page=1&page=2",
+      "body": [
+        {
+          "sha": "eebc5154a6cc6ca0aa29101cdc99e07eb642fd95",
+          "filename": "app/javascript/mastodon/compare_id.ts",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 1,
+          "changes": 8
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42073/reviews?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "id": 6151072533,
+          "node_id": "PRR_kwDOAx2_w88AAAABbqHrFQ",
+          "user": {
+            "login": "diondiondion",
+            "type": "User"
+          },
+          "body": "",
+          "state": "APPROVED",
+          "author_association": "CONTRIBUTOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-02T12:51:32Z",
+          "commit_id": "d323f9446d0c92c729a83531e2b96f64fd35911f"
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42120/commits?per_page=1": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42120/commits?per_page=1&page=2",
+      "body": [
+        {
+          "sha": "b8cfa0f3e0f246ec74f1199be06316e390322770",
+          "node_id": "C_kwDOBTarxdoAKGI4Y2ZhMGYzZTBmMjQ2ZWM3NGYxMTk5YmUwNjMxNmUzOTAzMjI3NzA",
+          "commit": {
+            "author": {
+              "name": "Matt Jankowski",
+              "email": "matt@jankowski.online",
+              "date": "2026-12-03T11:45:10Z"
+            },
+            "committer": {
+              "name": "Matt Jankowski",
+              "email": "matt@jankowski.online",
+              "date": "2026-12-04T12:54:45Z"
+            },
+            "message": "Correct missing usage of `recommended` form component",
+            "tree": {
+              "sha": "864bae209ba369554033fde77acf69d66f7c17ea",
+              "url": "https://api.github.com/repos/mastodon/mastodon/git/trees/864bae209ba369554033fde77acf69d66f7c17ea"
+            },
+            "url": "https://api.github.com/repos/mastodon/mastodon/git/commits/b8cfa0f3e0f246ec74f1199be06316e390322770",
+            "comment_count": 0,
+            "verification": {
+              "verified": false,
+              "reason": "unsigned",
+              "signature": null,
+              "payload": null,
+              "verified_at": null
+            }
+          },
+          "url": "https://api.github.com/repos/mastodon/mastodon/commits/b8cfa0f3e0f246ec74f1199be06316e390322770",
+          "author": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "committer": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "3725556da9e2601c9e7a569940b064be9c526581",
+              "url": "https://api.github.com/repos/mastodon/mastodon/commits/3725556da9e2601c9e7a569940b064be9c526581"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42120/files?per_page=1": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42120/files?per_page=1&page=2",
+      "body": [
+        {
+          "sha": "17dc33a7667fed4bbeefa0283073ddfdadf54f78",
+          "filename": "app/views/settings/preferences/appearance/show.html.haml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42120/reviews?per_page=1": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42120/reviews?per_page=1&page=2",
+      "body": [
+        {
+          "id": 6186988311,
+          "node_id": "PRR_kwDOAx2_w88AAAABcMXzFw",
+          "user": {
+            "login": "ClearlyClaire",
+            "type": "User"
+          },
+          "body": "Looks ok, though the reordering is a bit unnecessary and noisy?",
+          "state": "DISMISSED",
+          "author_association": "CONTRIBUTOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-04T10:00:56Z",
+          "commit_id": "b059d8856491d7641378a0dfefb4e0f2e9d4f35e"
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42182/commits?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "08458079fae1c03e9c6463627738755e80e970fa",
+          "node_id": "C_kwDOIZLtv9oAKDA4NDU4MDc5ZmFlMWMwM2U5YzY0NjM2Mjc3Mzg3NTVlODBlOTcwZmE",
+          "commit": {
+            "author": {
+              "name": "Rolle Laukkarinen",
+              "email": "roni@dude.fi",
+              "date": "2026-12-06T18:03:45Z"
+            },
+            "committer": {
+              "name": "Rolle Laukkarinen",
+              "email": "roni@dude.fi",
+              "date": "2026-12-06T18:05:17Z"
+            },
+            "message": "Fix lost focus after mobile menu actions",
+            "tree": {
+              "sha": "bbe2d68c6f220271e5ea5f800d3dcf3a0617d284",
+              "url": "https://api.github.com/repos/mastodon/mastodon/git/trees/bbe2d68c6f220271e5ea5f800d3dcf3a0617d284"
+            },
+            "url": "https://api.github.com/repos/mastodon/mastodon/git/commits/08458079fae1c03e9c6463627738755e80e970fa",
+            "comment_count": 0,
+            "verification": {
+              "verified": false,
+              "reason": "unsigned",
+              "signature": null,
+              "payload": null,
+              "verified_at": null
+            }
+          },
+          "url": "https://api.github.com/repos/mastodon/mastodon/commits/08458079fae1c03e9c6463627738755e80e970fa",
+          "author": {
+            "login": "rollecode",
+            "type": "User"
+          },
+          "committer": {
+            "login": "rollecode",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "ab887225484f536d617f6bce2fb209a550853a94",
+              "url": "https://api.github.com/repos/mastodon/mastodon/commits/ab887225484f536d617f6bce2fb209a550853a94"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42182/files?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "d42d9ea8d647723fd768fd665d9ccc56bed63c92",
+          "filename": "app/javascript/mastodon/components/menu/items.tsx",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 2,
+          "changes": 9
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42182/reviews?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "id": 6218274032,
+          "node_id": "PRR_kwDOAx2_w88AAAABcqNU8A",
+          "user": {
+            "login": "diondiondion",
+            "type": "User"
+          },
+          "body": "Thanks for the fix!\n\nFocus handing is so tricky once timing comes into play (I was planning to animate the bottom sheet in/out of view on open/close, will need to be careful not to break this again…)",
+          "state": "APPROVED",
+          "author_association": "CONTRIBUTOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-07T09:02:05Z",
+          "commit_id": "08458079fae1c03e9c6463627738755e80e970fa"
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42199/commits?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "610ae6f122ff0eefc195d047cd336130c3e42d82",
+          "node_id": "C_kwDOBTarxdoAKDYxMGFlNmYxMjJmZjBlZWZjMTk1ZDA0N2NkMzM2MTMwYzNlNDJkODI",
+          "commit": {
+            "author": {
+              "name": "Matt Jankowski",
+              "email": "matt@jankowski.online",
+              "date": "2026-12-07T19:57:40Z"
+            },
+            "committer": {
+              "name": "Matt Jankowski",
+              "email": "matt@jankowski.online",
+              "date": "2026-12-07T19:57:40Z"
+            },
+            "message": "Restore account fields value limit to suggestion",
+            "tree": {
+              "sha": "8ad4263adb3a674aaef75c17ec6434928c6c8015",
+              "url": "https://api.github.com/repos/mastodon/mastodon/git/trees/8ad4263adb3a674aaef75c17ec6434928c6c8015"
+            },
+            "url": "https://api.github.com/repos/mastodon/mastodon/git/commits/610ae6f122ff0eefc195d047cd336130c3e42d82",
+            "comment_count": 0,
+            "verification": {
+              "verified": false,
+              "reason": "unsigned",
+              "signature": null,
+              "payload": null,
+              "verified_at": null
+            }
+          },
+          "url": "https://api.github.com/repos/mastodon/mastodon/commits/610ae6f122ff0eefc195d047cd336130c3e42d82",
+          "author": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "committer": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "25c64f9019aede1496190876888687068b530624",
+              "url": "https://api.github.com/repos/mastodon/mastodon/commits/25c64f9019aede1496190876888687068b530624"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42199/files?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "b2320bf12986c181bc1c6975d356c493603092a4",
+          "filename": "app/javascript/mastodon/features/account_edit/modals/fields_modals.tsx",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42199/reviews?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "id": 6238659360,
+          "node_id": "PRR_kwDOAx2_w88AAAABc9pjIA",
+          "user": {
+            "login": "ChaosExAnima",
+            "type": "User"
+          },
+          "body": "thanks for the fix Matt!",
+          "state": "APPROVED",
+          "author_association": "CONTRIBUTOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-08T10:35:15Z",
+          "commit_id": "610ae6f122ff0eefc195d047cd336130c3e42d82"
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42204/commits?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "94af859d6d1d91dca477ea30adcc0e7455202416",
+          "node_id": "C_kwDOAx2_w9oAKDk0YWY4NTlkNmQxZDkxZGNhNDc3ZWEzMGFkY2MwZTc0NTUyMDI0MTY",
+          "commit": {
+            "author": {
+              "name": "renovate[bot]",
+              "email": "29139614+renovate[bot]@users.noreply.github.com",
+              "date": "2026-12-08T09:08:57Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-12-08T09:08:57Z"
+            },
+            "message": "Update dependency test-prof to v1.7.0",
+            "tree": {
+              "sha": "d1ef02d84308cf433baa80b2a553594519bc04eb",
+              "url": "https://api.github.com/repos/mastodon/mastodon/git/trees/d1ef02d84308cf433baa80b2a553594519bc04eb"
+            },
+            "url": "https://api.github.com/repos/mastodon/mastodon/git/commits/94af859d6d1d91dca477ea30adcc0e7455202416",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrF8kpCRC1aQ7uu5UhlAAASBkQAJP85MMdw5KD10r4WKAad0us\nRGjhFYobwAlxXKGBMOQlnNsx0grMj7FDIXlFS0LpvnfGEvTyXDTJ/0hirPGRiHJ5\nOze1XnLH6RvLSwfMlgtxkU3qumXRi0z5rzb5zJbQDEsfOjhe8iizeIoILTDZiGxc\nSpKEep/njWHL7Cj7SGoFUTKHqmomWkauq+iVfqn5smpElo7fQQReA+ZSLu5X2GcT\ntaAOCr71ieR1D5RvSQUjgFgQDWr9yVxnZ/vj46txLm6rcT4uQ/BbD2dtBlg9MiGw\nvE9sRxk7WZSV4BC+llLEz81cZk+IQZCPh/42mMh/oYSQTfLLE8vLlznkRXzo9uxL\n17dK+ejLbrNDAPTLlSWWwky21TPF2UyT+QAn9/tHodXxmQ/vrEwuiQhV+dQg6HYa\neXu/EBVexUS6CgwlAAskYA3mqB9fFWrrMmRZ4LeBylUIY0939gzCjBJcDXrdm0oQ\nsPM9FdmwH90R0UR9boSoAQOdMSaIYcNZPkX4pCEqzWtTobnoToYTBoQTyJqUCiXF\nfVRt7NWbBI4D4wiPPbYQiBQoUdcvYf5+wq1OZ+l4Z9AGrvj42ammXOLibxERvsgJ\nlV/9MHYQsrfNcW3N7vcagJONaET7WyA88ls1Oz0/Sl+BAUQV83U7V58abQ1ovpd/\nwMl4qTzBKOVIadBQTWp0\n=O9fh\n-----END PGP SIGNATURE-----\n",
+              "payload": "tree d1ef02d84308cf433baa80b2a553594519bc04eb\nparent 25c64f9019aede1496190876888687068b530624\nauthor renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> 1796720937 +0000\ncommitter GitHub <noreply@github.com> 1796720937 +0000\n\nUpdate dependency test-prof to v1.7.0",
+              "verified_at": "2026-12-08T09:08:58Z"
+            }
+          },
+          "url": "https://api.github.com/repos/mastodon/mastodon/commits/94af859d6d1d91dca477ea30adcc0e7455202416",
+          "author": {
+            "login": "renovate[bot]",
+            "type": "Bot"
+          },
+          "committer": {
+            "login": "web-flow",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "25c64f9019aede1496190876888687068b530624",
+              "url": "https://api.github.com/repos/mastodon/mastodon/commits/25c64f9019aede1496190876888687068b530624"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42204/files?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "be2de680612b6091045830a15b4eefee55a77c3e",
+          "filename": "Gemfile.lock",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42204/reviews?per_page=1": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42204/reviews?per_page=1&page=2",
+      "body": [
+        {
+          "id": 6238187508,
+          "node_id": "PRR_kwDOAx2_w88AAAABc9Mv9A",
+          "user": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "body": "",
+          "state": "APPROVED",
+          "author_association": "CONTRIBUTOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-08T10:05:28Z",
+          "commit_id": "94af859d6d1d91dca477ea30adcc0e7455202416"
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42207/commits?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "a9d1545501f654cfefe4f3ed33120b76266bb749",
+          "node_id": "C_kwDOAx2_w9oAKGE5ZDE1NDU1MDFmNjU0Y2ZlZmU0ZjNlZDMzMTIwYjc2MjY2YmI3NDk",
+          "commit": {
+            "author": {
+              "name": "ChaosExAnima",
+              "email": "ChaosExAnima@users.noreply.github.com",
+              "date": "2026-12-08T12:07:43Z"
+            },
+            "committer": {
+              "name": "ChaosExAnima",
+              "email": "ChaosExAnima@users.noreply.github.com",
+              "date": "2026-12-08T12:07:43Z"
+            },
+            "message": "fixes bug where empty text fields cannot insert emojis",
+            "tree": {
+              "sha": "89fed47425702a04e95d1b36f08b9b6e4464a1fc",
+              "url": "https://api.github.com/repos/mastodon/mastodon/git/trees/89fed47425702a04e95d1b36f08b9b6e4464a1fc"
+            },
+            "url": "https://api.github.com/repos/mastodon/mastodon/git/commits/a9d1545501f654cfefe4f3ed33120b76266bb749",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQYuRgWHeuKk0onjCuPKzMxAPthFwUCaxfzFRsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQjyszMQD7YRcryQEAin2Vapvj+bi67ntuRhK0\nLWlV6kkIw/ZMzHMF1LHR/vcBAMGztaRhDUQk/tnb+chLC6wNr6wsjhduSt5m6CO1\nrkgL\n=/1lB\n-----END PGP SIGNATURE-----",
+              "payload": "tree 89fed47425702a04e95d1b36f08b9b6e4464a1fc\nparent d6dd637a1cfaa795d3b1a443578455b4c903af3f\nauthor ChaosExAnima <ChaosExAnima@users.noreply.github.com> 1796731663 +0100\ncommitter ChaosExAnima <ChaosExAnima@users.noreply.github.com> 1796731663 +0100\n\nfixes bug where empty text fields cannot insert emojis\n",
+              "verified_at": "2026-12-08T12:07:59Z"
+            }
+          },
+          "url": "https://api.github.com/repos/mastodon/mastodon/commits/a9d1545501f654cfefe4f3ed33120b76266bb749",
+          "author": {
+            "login": "ChaosExAnima",
+            "type": "User"
+          },
+          "committer": {
+            "login": "ChaosExAnima",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "d6dd637a1cfaa795d3b1a443578455b4c903af3f",
+              "url": "https://api.github.com/repos/mastodon/mastodon/commits/d6dd637a1cfaa795d3b1a443578455b4c903af3f"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42207/files?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "61ac897a302bdc33387e326d41aeb1ec936c4280",
+          "filename": "app/javascript/mastodon/components/form_fields/emoji_text_field.tsx",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 6,
+          "changes": 8
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42207/reviews?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "id": 6240747645,
+          "node_id": "PRR_kwDOAx2_w88AAAABc_pAfQ",
+          "user": {
+            "login": "ClearlyClaire",
+            "type": "User"
+          },
+          "body": "",
+          "state": "APPROVED",
+          "author_association": "CONTRIBUTOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-08T12:43:43Z",
+          "commit_id": "a9d1545501f654cfefe4f3ed33120b76266bb749"
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42209/commits?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "1d0be8a956c86df3b631ecf295eae213d97eb7ce",
+          "node_id": "C_kwDOBTarxdoAKDFkMGJlOGE5NTZjODZkZjNiNjMxZWNmMjk1ZWFlMjEzZDk3ZWI3Y2U",
+          "commit": {
+            "author": {
+              "name": "Matt Jankowski",
+              "email": "matt@jankowski.online",
+              "date": "2026-12-08T13:51:49Z"
+            },
+            "committer": {
+              "name": "Matt Jankowski",
+              "email": "matt@jankowski.online",
+              "date": "2026-12-08T13:51:49Z"
+            },
+            "message": "Update linzer to version 0.8.2",
+            "tree": {
+              "sha": "1661c55688eef44a275905df2cbb000f7edafe10",
+              "url": "https://api.github.com/repos/mastodon/mastodon/git/trees/1661c55688eef44a275905df2cbb000f7edafe10"
+            },
+            "url": "https://api.github.com/repos/mastodon/mastodon/git/commits/1d0be8a956c86df3b631ecf295eae213d97eb7ce",
+            "comment_count": 0,
+            "verification": {
+              "verified": false,
+              "reason": "unsigned",
+              "signature": null,
+              "payload": null,
+              "verified_at": null
+            }
+          },
+          "url": "https://api.github.com/repos/mastodon/mastodon/commits/1d0be8a956c86df3b631ecf295eae213d97eb7ce",
+          "author": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "committer": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "8dd9c7455680c9299655c8821ec1196142a020dc",
+              "url": "https://api.github.com/repos/mastodon/mastodon/commits/8dd9c7455680c9299655c8821ec1196142a020dc"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42209/files?per_page=1": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42209/files?per_page=1&page=2",
+      "body": [
+        {
+          "sha": "533c9fdbdf98892aba91491e32e199ba34614880",
+          "filename": "Gemfile",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls/42209/reviews?per_page=1": {
+      "status": 200,
+      "body": [
+        {
+          "id": 6242144466,
+          "node_id": "PRR_kwDOAx2_w88AAAABdA-Q0g",
+          "user": {
+            "login": "ClearlyClaire",
+            "type": "User"
+          },
+          "body": "",
+          "state": "APPROVED",
+          "author_association": "CONTRIBUTOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-08T14:06:06Z",
+          "commit_id": "1d0be8a956c86df3b631ecf295eae213d97eb7ce"
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=2",
+      "body": [
+        {
+          "url": "https://api.github.com/repos/mastodon/mastodon/pulls/42209",
+          "id": 5714019406,
+          "node_id": "PR_kwDOAx2_w88AAAABVJUETg",
+          "number": 42209,
+          "state": "closed",
+          "locked": false,
+          "title": "Update linzer to version 0.8.2",
+          "user": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "body": "Replaces https://github.com/mastodon/mastodon/pull/41008 which was blocked on linzer version restriction.",
+          "created_at": "2026-12-08T13:55:01Z",
+          "updated_at": "2026-12-08T14:29:55Z",
+          "closed_at": "2026-12-08T14:26:09Z",
+          "merged_at": "2026-12-08T14:26:09Z",
+          "merge_commit_sha": "a7cc16d2098c2c164296c9bba2411e3df233e1a2",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 1069092277,
+              "node_id": "MDU6TGFiZWwxMDY5MDkyMjc3",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/dependencies",
+              "name": "dependencies",
+              "color": "0025ff",
+              "default": false,
+              "description": "Pull requests that update a dependency file",
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "mjankowski:linzer-update",
+            "ref": "linzer-update",
+            "sha": "1d0be8a956c86df3b631ecf295eae213d97eb7ce",
+            "user": {
+              "login": "mjankowski",
+              "type": "User"
+            },
+            "repo": {
+              "full_name": "mjankowski/mastodon",
+              "fork": true
+            }
+          },
+          "base": {
+            "label": "mastodon:main",
+            "ref": "main",
+            "sha": "8dd9c7455680c9299655c8821ec1196142a020dc",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "author_association": "CONTRIBUTOR",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/rules/branches/main?per_page=1": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/rules/branches/main?per_page=1&page=2",
+      "body": [
+        {
+          "type": "merge_queue",
+          "parameters": {
+            "merge_method": "SQUASH",
+            "max_entries_to_build": 5,
+            "min_entries_to_merge": 1,
+            "max_entries_to_merge": 10,
+            "min_entries_to_merge_wait_minutes": 5,
+            "grouping_strategy": "ALLGREEN",
+            "check_response_timeout_minutes": 60
+          },
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "mastodon/mastodon",
+          "ruleset_id": 22013126
+        }
+      ]
+    },
+    "https://api.github.com/repos/mastodon/mastodon/rulesets/22013126?includes_parents=true": {
+      "status": 200,
+      "body": {
+        "id": 22013126,
+        "name": "main",
+        "target": "branch",
+        "source_type": "Repository",
+        "source": "mastodon/mastodon",
+        "enforcement": "active",
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "refs/heads/main"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "merge_queue",
+            "parameters": {
+              "merge_method": "SQUASH",
+              "max_entries_to_build": 5,
+              "min_entries_to_merge": 1,
+              "max_entries_to_merge": 10,
+              "min_entries_to_merge_wait_minutes": 5,
+              "grouping_strategy": "ALLGREEN",
+              "check_response_timeout_minutes": 60
+            }
+          },
+          {
+            "type": "required_status_checks",
+            "parameters": {
+              "strict_required_status_checks_policy": true,
+              "do_not_enforce_on_create": false,
+              "required_status_checks": [
+                {
+                  "context": "End to End testing (.ruby-version)",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "build (production)",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "lint",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "test (.ruby-version)",
+                  "integration_id": 15368
+                }
+              ]
+            }
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 1,
+              "dismiss_stale_reviews_on_push": true,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "dismissal_restriction": {
+                "enabled": false,
+                "allowed_actors": []
+              },
+              "require_last_push_approval": true,
+              "required_review_thread_resolution": true,
+              "require_extra_approval_for_unattributed_changes": true,
+              "allowed_merge_methods": [
+                "merge",
+                "squash",
+                "rebase"
+              ]
+            }
+          },
+          {
+            "type": "deletion"
+          }
+        ],
+        "node_id": "RRS_lACqUmVwb3NpdG9yec4DHb_DzgFP5MY",
+        "created_at": "2026-09-01T08:41:09.009-04:00",
+        "updated_at": "2026-12-02T09:28:39.324-05:00",
+        "current_user_can_bypass": "never"
+      }
+    },
+    "https://api.github.com/repositories/52281283/pulls/42073/commits?per_page=1&page=2": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42073/commits?per_page=1&page=3",
+      "body": [
+        {
+          "sha": "8cfaff3b3cb73292b16955ebd962e03054d2b035",
+          "node_id": "C_kwDOAx2_w9oAKDhjZmFmZjNiM2NiNzMyOTJiMTY5NTVlYmQ5NjJlMDMwNTRkMmIwMzU",
+          "commit": {
+            "author": {
+              "name": "ChaosExAnima",
+              "email": "ChaosExAnima@users.noreply.github.com",
+              "date": "2026-12-02T12:42:08Z"
+            },
+            "committer": {
+              "name": "ChaosExAnima",
+              "email": "ChaosExAnima@users.noreply.github.com",
+              "date": "2026-12-02T12:42:08Z"
+            },
+            "message": "sort last status if it is null",
+            "tree": {
+              "sha": "50319acfc8113cda78f7a8b2f920b841749c6df9",
+              "url": "https://api.github.com/repos/mastodon/mastodon/git/trees/50319acfc8113cda78f7a8b2f920b841749c6df9"
+            },
+            "url": "https://api.github.com/repos/mastodon/mastodon/git/commits/8cfaff3b3cb73292b16955ebd962e03054d2b035",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQYuRgWHeuKk0onjCuPKzMxAPthFwUCaxASJBsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQjyszMQD7YRdnuQEA02BDcEaUjD03iADejCMH\nKzc5aGwChBM0zxQJHFGQpv8A+wWTJPPihxrBZphAhFMs0cCPVQjZx78ibh4JCB/4\nJo8F\n=lUff\n-----END PGP SIGNATURE-----",
+              "payload": "tree 50319acfc8113cda78f7a8b2f920b841749c6df9\nparent 5cd02afb5b87df63821b229651bb4bfbeeb642bf\nauthor ChaosExAnima <ChaosExAnima@users.noreply.github.com> 1796215328 +0100\ncommitter ChaosExAnima <ChaosExAnima@users.noreply.github.com> 1796215328 +0100\n\nsort last status if it is null\n",
+              "verified_at": "2026-12-02T12:42:20Z"
+            }
+          },
+          "url": "https://api.github.com/repos/mastodon/mastodon/commits/8cfaff3b3cb73292b16955ebd962e03054d2b035",
+          "author": {
+            "login": "ChaosExAnima",
+            "type": "User"
+          },
+          "committer": {
+            "login": "ChaosExAnima",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "5cd02afb5b87df63821b229651bb4bfbeeb642bf",
+              "url": "https://api.github.com/repos/mastodon/mastodon/commits/5cd02afb5b87df63821b229651bb4bfbeeb642bf"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42073/commits?per_page=1&page=3": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "d323f9446d0c92c729a83531e2b96f64fd35911f",
+          "node_id": "C_kwDOAx2_w9oAKGQzMjNmOTQ0NmQwYzkyYzcyOWE4MzUzMWUyYjk2ZjY0ZmQzNTkxMWY",
+          "commit": {
+            "author": {
+              "name": "ChaosExAnima",
+              "email": "ChaosExAnima@users.noreply.github.com",
+              "date": "2026-12-02T12:48:01Z"
+            },
+            "committer": {
+              "name": "ChaosExAnima",
+              "email": "ChaosExAnima@users.noreply.github.com",
+              "date": "2026-12-02T12:48:01Z"
+            },
+            "message": "update compare_id instead of conversations",
+            "tree": {
+              "sha": "0ebfa25f4efd6c6e7c685caf83f8500916054262",
+              "url": "https://api.github.com/repos/mastodon/mastodon/git/trees/0ebfa25f4efd6c6e7c685caf83f8500916054262"
+            },
+            "url": "https://api.github.com/repos/mastodon/mastodon/git/commits/d323f9446d0c92c729a83531e2b96f64fd35911f",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQYuRgWHeuKk0onjCuPKzMxAPthFwUCaxAThhsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQjyszMQD7YRey5wD7Bmx4VkEQNp1cytDUjlyC\ne7UFNTTR12j7XUBN5W6RFpYBANOuI1En5ggDu9K7aZzZPHxzh+1+exmIFd/w99o8\nfzkL\n=szEr\n-----END PGP SIGNATURE-----",
+              "payload": "tree 0ebfa25f4efd6c6e7c685caf83f8500916054262\nparent 8cfaff3b3cb73292b16955ebd962e03054d2b035\nauthor ChaosExAnima <ChaosExAnima@users.noreply.github.com> 1796215681 +0100\ncommitter ChaosExAnima <ChaosExAnima@users.noreply.github.com> 1796215681 +0100\n\nupdate compare_id instead of conversations\n",
+              "verified_at": "2026-12-02T12:48:15Z"
+            }
+          },
+          "url": "https://api.github.com/repos/mastodon/mastodon/commits/d323f9446d0c92c729a83531e2b96f64fd35911f",
+          "author": {
+            "login": "ChaosExAnima",
+            "type": "User"
+          },
+          "committer": {
+            "login": "ChaosExAnima",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "8cfaff3b3cb73292b16955ebd962e03054d2b035",
+              "url": "https://api.github.com/repos/mastodon/mastodon/commits/8cfaff3b3cb73292b16955ebd962e03054d2b035"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42073/files?per_page=1&page=2": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "1c5dfadf42388a11f220f725e432adcb9425e63b",
+          "filename": "app/javascript/mastodon/reducers/conversations.js",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 4,
+          "changes": 4
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42120/commits?per_page=1&page=2": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42120/commits?per_page=1&page=3",
+      "body": [
+        {
+          "sha": "c2d8659ff718ef65029d4e5125b4f0196644843c",
+          "node_id": "C_kwDOBTarxdoAKGMyZDg2NTlmZjcxOGVmNjUwMjlkNGU1MTI1YjRmMDE5NjY0NDg0M2M",
+          "commit": {
+            "author": {
+              "name": "Matt Jankowski",
+              "email": "matt@jankowski.online",
+              "date": "2026-12-04T13:03:57Z"
+            },
+            "committer": {
+              "name": "Matt Jankowski",
+              "email": "matt@jankowski.online",
+              "date": "2026-12-04T13:03:57Z"
+            },
+            "message": "Diff reduction",
+            "tree": {
+              "sha": "04fd755a2ca16fdfe66b7ac12e77fe19f5bc74b1",
+              "url": "https://api.github.com/repos/mastodon/mastodon/git/trees/04fd755a2ca16fdfe66b7ac12e77fe19f5bc74b1"
+            },
+            "url": "https://api.github.com/repos/mastodon/mastodon/git/commits/c2d8659ff718ef65029d4e5125b4f0196644843c",
+            "comment_count": 0,
+            "verification": {
+              "verified": false,
+              "reason": "unsigned",
+              "signature": null,
+              "payload": null,
+              "verified_at": null
+            }
+          },
+          "url": "https://api.github.com/repos/mastodon/mastodon/commits/c2d8659ff718ef65029d4e5125b4f0196644843c",
+          "author": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "committer": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "b8cfa0f3e0f246ec74f1199be06316e390322770",
+              "url": "https://api.github.com/repos/mastodon/mastodon/commits/b8cfa0f3e0f246ec74f1199be06316e390322770"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42120/commits?per_page=1&page=3": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "44085a92c69c461b1ccc141d52098b90b842f6e0",
+          "node_id": "C_kwDOBTarxdoAKDQ0MDg1YTkyYzY5YzQ2MWIxY2NjMTQxZDUyMDk4YjkwYjg0MmY2ZTA",
+          "commit": {
+            "author": {
+              "name": "Matt Jankowski",
+              "email": "matt@jankowski.online",
+              "date": "2026-12-04T13:05:05Z"
+            },
+            "committer": {
+              "name": "Matt Jankowski",
+              "email": "matt@jankowski.online",
+              "date": "2026-12-04T13:05:05Z"
+            },
+            "message": "Diff reduction",
+            "tree": {
+              "sha": "612897a6bf0278206fa0a7c609d04df7a15e1e14",
+              "url": "https://api.github.com/repos/mastodon/mastodon/git/trees/612897a6bf0278206fa0a7c609d04df7a15e1e14"
+            },
+            "url": "https://api.github.com/repos/mastodon/mastodon/git/commits/44085a92c69c461b1ccc141d52098b90b842f6e0",
+            "comment_count": 0,
+            "verification": {
+              "verified": false,
+              "reason": "unsigned",
+              "signature": null,
+              "payload": null,
+              "verified_at": null
+            }
+          },
+          "url": "https://api.github.com/repos/mastodon/mastodon/commits/44085a92c69c461b1ccc141d52098b90b842f6e0",
+          "author": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "committer": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "c2d8659ff718ef65029d4e5125b4f0196644843c",
+              "url": "https://api.github.com/repos/mastodon/mastodon/commits/c2d8659ff718ef65029d4e5125b4f0196644843c"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42120/files?per_page=1&page=2": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42120/files?per_page=1&page=3",
+      "body": [
+        {
+          "sha": "86a3caf6e3d9ad68f8e4b915cd2ab06318803e58",
+          "filename": "app/views/settings/preferences/notifications/show.html.haml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42120/files?per_page=1&page=3": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42120/files?per_page=1&page=4",
+      "body": [
+        {
+          "sha": "1f2bc1186d5a46fe7695ab3e3473b6869fc99cf9",
+          "filename": "app/views/settings/preferences/other/show.html.haml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42120/files?per_page=1&page=4": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42120/files?per_page=1&page=5",
+      "body": [
+        {
+          "sha": "a07e5f531958555e883804cb810ed9219dca0ab9",
+          "filename": "app/views/settings/privacy/show.html.haml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42120/files?per_page=1&page=5": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls/42120/files?per_page=1&page=6",
+      "body": [
+        {
+          "sha": "07b23f6e75310f6700b68d386786b9598aa113c9",
+          "filename": "config/i18n-tasks.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42120/files?per_page=1&page=6": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "8c08dba06abfa111088988ad40023dd2caf4bd5e",
+          "filename": "config/initializers/simple_form.rb",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 5,
+          "changes": 14
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42120/reviews?per_page=1&page=2": {
+      "status": 200,
+      "body": [
+        {
+          "id": 6189768573,
+          "node_id": "PRR_kwDOAx2_w88AAAABcPBffQ",
+          "user": {
+            "login": "ClearlyClaire",
+            "type": "User"
+          },
+          "body": "",
+          "state": "APPROVED",
+          "author_association": "CONTRIBUTOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-04T13:24:25Z",
+          "commit_id": "44085a92c69c461b1ccc141d52098b90b842f6e0"
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42204/reviews?per_page=1&page=2": {
+      "status": 200,
+      "body": [
+        {
+          "id": 6241186989,
+          "node_id": "PRR_kwDOAx2_w88AAAABdAD0rQ",
+          "user": {
+            "login": "ClearlyClaire",
+            "type": "User"
+          },
+          "body": "",
+          "state": "APPROVED",
+          "author_association": "CONTRIBUTOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-08T13:08:36Z",
+          "commit_id": "94af859d6d1d91dca477ea30adcc0e7455202416"
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls/42209/files?per_page=1&page=2": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "d06890197f9b68812c4ff923d4064fcad822b065",
+          "filename": "Gemfile.lock",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 4,
+          "changes": 9
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=2": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=3",
+      "body": [
+        {
+          "url": "https://api.github.com/repos/mastodon/mastodon/pulls/41008",
+          "id": 4816552824,
+          "node_id": "PR_kwDOAx2_w88AAAABHxbDeA",
+          "number": 41008,
+          "state": "closed",
+          "locked": false,
+          "title": "Update dependency net-http to '~> 0.10.0'",
+          "user": {
+            "login": "renovate[bot]",
+            "type": "Bot"
+          },
+          "body": "This PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [net-http](https://redirect.github.com/ruby/net-http) ([changelog](https://redirect.github.com/ruby/net-http/releases)) | `'~> 0.9.0'` → `'~> 0.10.0'` | ![age](https://developer.mend.io/api/mc/badges/age/rubygems/net-http/0.10.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/rubygems/net-http/0.9.1/0.10.0?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>ruby/net-http (net-http)</summary>\n\n### [`v0.10.0`](https://redirect.github.com/ruby/net-http/releases/tag/v0.10.0)\n\n[Compare Source](https://redirect.github.com/ruby/net-http/compare/v0.9.1...v0.10.0)\n\n<!-- Release notes generated using configuration in .github/release.yml at v0.10.0 -->\n\n#### What's Changed\n\n- \\[DOC] Fix links by [@&#8203;peterzhu2118](https://redirect.github.com/peterzhu2118) in [#&#8203;270](https://redirect.github.com/ruby/net-http/pull/270)\n- \\[DOC] Fix links in requests.rb by [@&#8203;BurdetteLamar](https://redirect.github.com/BurdetteLamar) in [#&#8203;261](https://redirect.github.com/ruby/net-http/pull/261)\n- \\[DOC] Fix links in module Net by [@&#8203;BurdetteLamar](https://redirect.github.com/BurdetteLamar) in [#&#8203;273](https://redirect.github.com/ruby/net-http/pull/273)\n- Add link to detailed Net::HTTP documentation in README Usage section by [@&#8203;tkf0029](https://redirect.github.com/tkf0029) in [#&#8203;276](https://redirect.github.com/ruby/net-http/pull/276)\n- Add RBS signatures from ruby/rbs repo by [@&#8203;sferik](https://redirect.github.com/sferik) in [#&#8203;279](https://redirect.github.com/ruby/net-http/pull/279)\n- Reject CR/LF in remaining request-generation paths by [@&#8203;hsbt](https://redirect.github.com/hsbt) in [#&#8203;301](https://redirect.github.com/ruby/net-http/pull/301)\n- Added extra header validation for total size of headers by [@&#8203;hsbt](https://redirect.github.com/hsbt) in [#&#8203;219](https://redirect.github.com/ruby/net-http/pull/219)\n- Fix broken documentation links in Net::HTTP by [@&#8203;hsbt](https://redirect.github.com/hsbt) in [#&#8203;304](https://redirect.github.com/ruby/net-http/pull/304)\n- Fix FD leaks by [@&#8203;nobu](https://redirect.github.com/nobu) in [#&#8203;306](https://redirect.github.com/ruby/net-http/pull/306)\n- Add support for HTTP `QUERY` method by [@&#8203;seanpdoyle](https://redirect.github.com/seanpdoyle) in [#&#8203;309](https://redirect.github.com/ruby/net-http/pull/309)\n- Limit read length of a single response line by [@&#8203;hsbt](https://redirect.github.com/hsbt) in [#&#8203;325](https://redirect.github.com/ruby/net-http/pull/325)\n- Limit the number of informational responses per request by [@&#8203;hsbt](https://redirect.github.com/hsbt) in [#&#8203;319](https://redirect.github.com/ruby/net-http/pull/319)\n- Make Content-Length handling strict by [@&#8203;kou](https://redirect.github.com/kou) in [#&#8203;324](https://redirect.github.com/ruby/net-http/pull/324)\n- Frame a response as chunked only when chunked is the final transfer coding by [@&#8203;hsbt](https://redirect.github.com/hsbt) in [#&#8203;347](https://redirect.github.com/ruby/net-http/pull/347)\n- test: refactor assert to pass with nil as well by [@&#8203;kares](https://redirect.github.com/kares) in [#&#8203;307](https://redirect.github.com/ruby/net-http/pull/307)\n- Treat a whitespace-only header line as obs-fold by [@&#8203;kou](https://redirect.github.com/kou) in [#&#8203;348](https://redirect.github.com/ruby/net-http/pull/348)\n- Don't use trailing spaces in test by [@&#8203;kou](https://redirect.github.com/kou) in [#&#8203;350](https://redirect.github.com/ruby/net-http/pull/350)\n\n#### New Contributors\n\n- [@&#8203;tkf0029](https://redirect.github.com/tkf0029) made their first contribution in [#&#8203;276](https://redirect.github.com/ruby/net-http/pull/276)\n- [@&#8203;sferik](https://redirect.github.com/sferik) made their first contribution in [#&#8203;279](https://redirect.github.com/ruby/net-http/pull/279)\n- [@&#8203;seanpdoyle](https://redirect.github.com/seanpdoyle) made their first contribution in [#&#8203;309](https://redirect.github.com/ruby/net-http/pull/309)\n- [@&#8203;kou](https://redirect.github.com/kou) made their first contribution in [#&#8203;324](https://redirect.github.com/ruby/net-http/pull/324)\n\n**Full Changelog**: <https://github.com/ruby/net-http/compare/v0.9.1...v0.10.0>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - At any time (no schedule defined)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/mastodon/mastodon).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4xMzQuMSIsInVwZGF0ZWRJblZlciI6IjQ0LjIwMi4xIiwidGFyZ2V0QnJhbmNoIjoibWFpbiIsImxhYmVscyI6WyJkZXBlbmRlbmNpZXMiLCJydWJ5Il19-->\n",
+          "created_at": "2026-10-11T04:24:44Z",
+          "updated_at": "2026-12-08T13:57:43Z",
+          "closed_at": "2026-12-08T13:55:11Z",
+          "merged_at": null,
+          "merge_commit_sha": "cb2c6ae88bd32915419838ba6054df8d256762f3",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 1069092277,
+              "node_id": "MDU6TGFiZWwxMDY5MDkyMjc3",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/dependencies",
+              "name": "dependencies",
+              "color": "0025ff",
+              "default": false,
+              "description": "Pull requests that update a dependency file",
+              "archived_at": null,
+              "archived_by": null
+            },
+            {
+              "id": 1381581961,
+              "node_id": "MDU6TGFiZWwxMzgxNTgxOTYx",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/ruby",
+              "name": "ruby",
+              "color": "ce2d2d",
+              "default": false,
+              "description": "Pull requests that update Ruby code",
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "mastodon:renovate/net-http-0.x",
+            "ref": "renovate/net-http-0.x",
+            "sha": "e774451e6865a9bafecae1e84df83a10ed6f630c",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "mastodon:main",
+            "ref": "main",
+            "sha": "2499914bc346a760d7b2d32c337a25a7db673570",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "author_association": "CONTRIBUTOR",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=3": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=4",
+      "body": [
+        {
+          "url": "https://api.github.com/repos/mastodon/mastodon/pulls/42199",
+          "id": 5699290384,
+          "node_id": "PR_kwDOAx2_w88AAAABU7RFEA",
+          "number": 42199,
+          "state": "closed",
+          "locked": false,
+          "title": "Restore account fields value limit to suggestion",
+          "user": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "body": "Background: https://community.joinmastodon.org/t/links-in-personal-profile-restricted-to-40-chars-hard-limit/701\n\nSoft limit introduced: https://github.com/mastodon/mastodon/pull/38083/changes#diff-3f081d54c889d050606d5d4010dd6f4089c1aa31e066bda76b37338a51c73a75R78\n\nWarning copy update: https://github.com/mastodon/mastodon/pull/38442/changes#diff-3f081d54c889d050606d5d4010dd6f4089c1aa31e066bda76b37338a51c73a75R75\n\nDrop warning replace with error: https://github.com/mastodon/mastodon/pull/41533/changes#diff-3f081d54c889d050606d5d4010dd6f4089c1aa31e066bda76b37338a51c73a75R157\n\nIn 4.7.x this was a \"soft error\" that would give an inline warning but not prevent submission:\n\n<img width=\"585\" height=\"415\" alt=\"Screenshot 2026-12-07 at 14 48 23\" src=\"https://github.com/user-attachments/assets/7ed81d9a-a93b-49c5-86cf-e080b3aac082\" />\n\nIn 5.x its now prevents submission. Change here is to restore it as suggestion-only. There's a check in `handleSave` which returns early if any `error` variants are found on label/value fields when checks are run.\n\n|1|2|\n|-|-|\n|<img width=\"585\" height=\"400\" alt=\"Screenshot 2026-12-07 at 14 49 26\" src=\"https://github.com/user-attachments/assets/217445eb-f0fb-4b99-b0d9-99af30bc9ed2\" />|<img width=\"580\" height=\"396\" alt=\"Screenshot 2026-12-07 at 14 54 27\" src=\"https://github.com/user-attachments/assets/b04e10eb-5088-445c-be6e-47e799212d8f\" />|\n\nNotes:\n\n- I'm using `info` because `warning` was removed ... let me know if better approach\n- I'm assuming the other two (not just limit) should also change, please confirm that as well",
+          "created_at": "2026-12-07T20:12:51Z",
+          "updated_at": "2026-12-08T13:32:37Z",
+          "closed_at": "2026-12-08T10:48:07Z",
+          "merged_at": "2026-12-08T10:48:07Z",
+          "merge_commit_sha": "d6dd637a1cfaa795d3b1a443578455b4c903af3f",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 5509336569,
+              "node_id": "LA_kwDOAx2_w88AAAABSGHN-Q",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/to%20backport",
+              "name": "to backport",
+              "color": "bfdadc",
+              "default": false,
+              "description": "PR needed to be backported",
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "mjankowski:restore-modal-limit-to-suggestion",
+            "ref": "restore-modal-limit-to-suggestion",
+            "sha": "610ae6f122ff0eefc195d047cd336130c3e42d82",
+            "user": {
+              "login": "mjankowski",
+              "type": "User"
+            },
+            "repo": {
+              "full_name": "mjankowski/mastodon",
+              "fork": true
+            }
+          },
+          "base": {
+            "label": "mastodon:main",
+            "ref": "main",
+            "sha": "25c64f9019aede1496190876888687068b530624",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "author_association": "CONTRIBUTOR",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=4": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=5",
+      "body": [
+        {
+          "url": "https://api.github.com/repos/mastodon/mastodon/pulls/42204",
+          "id": 5709337444,
+          "node_id": "PR_kwDOAx2_w88AAAABVE2TZA",
+          "number": 42204,
+          "state": "closed",
+          "locked": false,
+          "title": "Update dependency test-prof to v1.7.0",
+          "user": {
+            "login": "renovate[bot]",
+            "type": "Bot"
+          },
+          "body": "This PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [test-prof](https://test-prof.evilmartians.io/) ([source](https://redirect.github.com/test-prof/test-prof), [changelog](https://redirect.github.com/test-prof/test-prof/blob/master/CHANGELOG.md)) | `1.6.4` → `1.7.0` | ![age](https://developer.mend.io/api/mc/badges/age/rubygems/test-prof/1.7.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/rubygems/test-prof/1.6.4/1.7.0?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>test-prof/test-prof (test-prof)</summary>\n\n### [`v1.7.0`](https://redirect.github.com/test-prof/test-prof/blob/HEAD/CHANGELOG.md#170-2026-12-04)\n\n[Compare Source](https://redirect.github.com/test-prof/test-prof/compare/v1.6.4...v1.7.0)\n\n- Add `TEST_PROF_OUTPUT_DIR` environment variable to configure the artifacts directory (equivalent to the `output_dir` configuration option). (\\[[@&#8203;viralpraxis](https://redirect.github.com/viralpraxis)]\\[])\n\n- Add unified structured (JSON) output activated by the `TEST_PROF_FORMAT=json` environment variable. All profilers (FactoryProf, EventProf, RSpecDissect, TagProf, FactoryDoctor, MemoryProf, TPSProf) can now emit their reports as JSON documents sharing a uniform envelope (`profiler`, `schema_version`, `test_prof_version`, `data`) with raw numeric values and deterministic (timestamp-free) artifact paths. (\\[[@&#8203;viralpraxis](https://redirect.github.com/viralpraxis)]\\[])\n\n- **Breaking**: EventProf and FactoryProf JSON reports format has changed to match other profilers. (\\[[@&#8203;viralpraxis](https://redirect.github.com/viralpraxis)]\\[])\n\n- Make `FactoryProf` thread-safe. (\\[[@&#8203;viralpraxis](https://redirect.github.com/viralpraxis)]\\[])\n\n- Fix `EventProf` crashing with `undefined method '+' for nil` when a top-level monitored event (such as `factory.create` or `sidekiq.inline`) runs on a thread or fiber other than the one that initialized the monitor.\n\n- Add Vernier report compression via `TEST_VERNIER_GZIP=1` (or `TestProf::Vernier.configure { config.gzip = true }`), producing `.json.gz` reports. Requires `vernier` >= 1.0.0. (\\[[@&#8203;vitallium](https://redirect.github.com/vitallium)]\\[])\n\n- Fix Vernier report export failing on macOS with `Errno::EINVAL` when the report is 2 GiB or larger. (\\[[@&#8203;vitallium](https://redirect.github.com/vitallium)]\\[])\n\n- Use `#lease_connection` instead of the deprecated `#connection` for checking out Active Record connections in `before_all` and `any_fixture` (with a fallback to `#connection` for older Rails versions). (\\[[@&#8203;viralpraxis](https://redirect.github.com/viralpraxis)]\\[])\n\n- Fix `before_all` global hooks with metadata filters raising `ArgumentError` on RSpec 4. (\\[[@&#8203;andrewfader](https://redirect.github.com/andrewfader)]\\[])\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - At any time (no schedule defined)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/mastodon/mastodon).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4yMC4xIiwibGFiZWxzIjpbImRlcGVuZGVuY2llcyIsInJ1YnkiXSwidGFyZ2V0QnJhbmNoIjoibWFpbiIsInVwZGF0ZWRJblZlciI6IjQ1LjIwLjEifQ==-->\n",
+          "created_at": "2026-12-08T09:09:04Z",
+          "updated_at": "2026-12-08T13:22:47Z",
+          "closed_at": "2026-12-08T13:22:46Z",
+          "merged_at": "2026-12-08T13:22:45Z",
+          "merge_commit_sha": "8dd9c7455680c9299655c8821ec1196142a020dc",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 1069092277,
+              "node_id": "MDU6TGFiZWwxMDY5MDkyMjc3",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/dependencies",
+              "name": "dependencies",
+              "color": "0025ff",
+              "default": false,
+              "description": "Pull requests that update a dependency file",
+              "archived_at": null,
+              "archived_by": null
+            },
+            {
+              "id": 1381581961,
+              "node_id": "MDU6TGFiZWwxMzgxNTgxOTYx",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/ruby",
+              "name": "ruby",
+              "color": "ce2d2d",
+              "default": false,
+              "description": "Pull requests that update Ruby code",
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "mastodon:renovate/test-prof-1.x-lockfile",
+            "ref": "renovate/test-prof-1.x-lockfile",
+            "sha": "94af859d6d1d91dca477ea30adcc0e7455202416",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "mastodon:main",
+            "ref": "main",
+            "sha": "25c64f9019aede1496190876888687068b530624",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "author_association": "CONTRIBUTOR",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=5": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=6",
+      "body": [
+        {
+          "url": "https://api.github.com/repos/mastodon/mastodon/pulls/42207",
+          "id": 5712209685,
+          "node_id": "PR_kwDOAx2_w88AAAABVHlnFQ",
+          "number": 42207,
+          "state": "closed",
+          "locked": false,
+          "title": "Account editing: Insert emoji on empty fields",
+          "user": {
+            "login": "ChaosExAnima",
+            "type": "User"
+          },
+          "body": "Fixes #42184.\n\nRemoves a conditional that was preventing inserting emojis when the emoji text field is blank.",
+          "created_at": "2026-12-08T12:09:34Z",
+          "updated_at": "2026-12-08T12:57:21Z",
+          "closed_at": "2026-12-08T12:57:19Z",
+          "merged_at": "2026-12-08T12:57:19Z",
+          "merge_commit_sha": "2acfddcc4d955887b2b7a3a59247e094be549bc9",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 5509336569,
+              "node_id": "LA_kwDOAx2_w88AAAABSGHN-Q",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/to%20backport",
+              "name": "to backport",
+              "color": "bfdadc",
+              "default": false,
+              "description": "PR needed to be backported",
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "mastodon:fix/empty-emoji-picker",
+            "ref": "fix/empty-emoji-picker",
+            "sha": "a9d1545501f654cfefe4f3ed33120b76266bb749",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "mastodon:main",
+            "ref": "main",
+            "sha": "d6dd637a1cfaa795d3b1a443578455b4c903af3f",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "author_association": "CONTRIBUTOR",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=6": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=7",
+      "body": [
+        {
+          "url": "https://api.github.com/repos/mastodon/mastodon/pulls/42073",
+          "id": 5606644518,
+          "node_id": "PR_kwDOAx2_w88AAAABTi6bJg",
+          "number": 42073,
+          "state": "closed",
+          "locked": false,
+          "title": "Ensure conversations are sorted consistently",
+          "user": {
+            "login": "ChaosExAnima",
+            "type": "User"
+          },
+          "body": "Fixes #41211.\n\nThis replaces a bad sort operator with one that consistently sorts conversations in the rare case a conversation doesn't have a status.",
+          "created_at": "2026-12-02T12:44:31Z",
+          "updated_at": "2026-12-08T10:56:49Z",
+          "closed_at": "2026-12-02T13:30:17Z",
+          "merged_at": "2026-12-02T13:30:17Z",
+          "merge_commit_sha": "ba7dca8a374f30279e9ba03f19ac5e9ab517d2b1",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 13390697222,
+              "node_id": "LA_kwDOAx2_w88AAAADHiXTBg",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/already%20backported",
+              "name": "already backported",
+              "color": "e760c0",
+              "default": false,
+              "description": "This PR has already been backported and does not need to be marked as backported anymore.",
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "mastodon:fix/remove-empty-conversations",
+            "ref": "fix/remove-empty-conversations",
+            "sha": "d323f9446d0c92c729a83531e2b96f64fd35911f",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "mastodon:main",
+            "ref": "main",
+            "sha": "e8feea12ad0ac790b410016604fbfd3254028c9d",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "author_association": "CONTRIBUTOR",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=7": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=8",
+      "body": [
+        {
+          "url": "https://api.github.com/repos/mastodon/mastodon/pulls/42182",
+          "id": 5678644522,
+          "node_id": "PR_kwDOAx2_w88AAAABUnk9Kg",
+          "number": 42182,
+          "state": "closed",
+          "locked": false,
+          "title": "Fix lost focus after mobile menu actions",
+          "user": {
+            "login": "rollecode",
+            "type": "User"
+          },
+          "body": "One of our users reported that editing a post doesn't work at all on mobile Safari on iOS: the keyboard never comes up and the view jumps away and back. Another user confirmed this behaviour in Firefox on Android, too.\r\n\r\nOn narrow screens the post menu opens as a `BottomSheet`, which is a `<dialog>` opened with `showModal()`. While a modal dialog is open, the rest of the page is inert. `MenuItem` runs the item's `onClick` straight away but closes the menu 100 ms later:\r\n\r\nhttps://github.com/mastodon/mastodon/blob/ab887225484f536d617f6bce2fb209a550853a94/app/javascript/mastodon/components/menu/items.tsx#L82-L96\r\n\r\nSo when an item opens the composer (Edit, Mention), the composer mounts while the sheet is still open and the textarea's `focus()` call does nothing, because the textarea is outside the modal dialog. 100 ms later `closeMenu` sees that focus is still inside the menu list and moves it back to the menu trigger, which is the ⋯ button in the post behind the fullscreen composer. On iOS that scrolls the page to the button and the keyboard never opens.\r\n\r\nI traced the focus calls in Chromium and Firefox with mobile emulation:\r\n\r\n- Before: `textarea.focus()` is called but `document.activeElement` stays on the menu item, then focus ends up on the ⋯ trigger.\r\n- After: the sheet is closed before the action runs, the textarea gets focus and keeps it.\r\n\r\n### Changes\r\n\r\nOn the mobile breakpoint (`openable` check `PopoverMenuCard` uses to pick the bottom sheet), `MenuItem` now closes the menu before calling `onClick`, so the modal is gone before the action runs. On desktop, where the menu is a non-modal popover, the 100 ms delay stays as it is.\r\n\r\nI checked that the other items still behave: Copy link closes the sheet and returns focus to the trigger, and Delete opens its confirmation modal with focus on the Delete button.\r\n\r\nThis is running on mementomori.social since today.\r\n\r\nEDIT: Confirmed working on iPhone 14 Pro today.",
+          "created_at": "2026-12-06T18:05:43Z",
+          "updated_at": "2026-12-08T10:56:45Z",
+          "closed_at": "2026-12-07T09:27:01Z",
+          "merged_at": "2026-12-07T09:27:00Z",
+          "merge_commit_sha": "dd040bcc4f1ffcfba85d2582dcc3a1e63c0ad5e0",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 13390697222,
+              "node_id": "LA_kwDOAx2_w88AAAADHiXTBg",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/already%20backported",
+              "name": "already backported",
+              "color": "e760c0",
+              "default": false,
+              "description": "This PR has already been backported and does not need to be marked as backported anymore.",
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "mementomori-social:fix/mobile-menu-focus",
+            "ref": "fix/mobile-menu-focus",
+            "sha": "08458079fae1c03e9c6463627738755e80e970fa",
+            "user": {
+              "login": "mementomori-social",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mementomori-social/mastodon",
+              "fork": true
+            }
+          },
+          "base": {
+            "label": "mastodon:main",
+            "ref": "main",
+            "sha": "ab887225484f536d617f6bce2fb209a550853a94",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "author_association": "CONTRIBUTOR",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=8": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/pulls?base=main&direction=desc&per_page=1&sort=updated&state=closed&page=9",
+      "body": [
+        {
+          "url": "https://api.github.com/repos/mastodon/mastodon/pulls/42120",
+          "id": 5631028368,
+          "node_id": "PR_kwDOAx2_w88AAAABT6KskA",
+          "number": 42120,
+          "state": "closed",
+          "locked": false,
+          "title": "Correct missing usage of `recommended` form component",
+          "user": {
+            "login": "mjankowski",
+            "type": "User"
+          },
+          "body": "Background: https://github.com/mastodon/mastodon/pull/40283/changes#r4784729299\n\nThis change assumes that the removal of the \"overridden\" badge in that PR was not intentional.\n\nChanges:\n\n- Restore the unintentional badge by updating  the `with_block_label` to pull in `recommended`\n- We had a mix of how this component was called -- update to be consistent with passing in desired symbol, and with option order in haml views\n- Configure i18n tasks to look at the components, and remove them from the ignore list\n- Refactor the component to just always expect a symbol naming the i18n string to use, as opposed to previous boolean/symbol mix, in a way that passes the i18n unused check\n\nSort of a side nitpick here ... I did not do this to keep the diff smaller, but I could see renaming this to like \"guidance\" or \"tip\" or \"suggestion\" or something, instead of \"recommended\", so that it would be a more generic \"add a suggestive label badge to my form label text\" sort of concept, with recommended being just one case of that.",
+          "created_at": "2026-12-03T16:55:04Z",
+          "updated_at": "2026-12-08T10:56:36Z",
+          "closed_at": "2026-12-04T13:39:46Z",
+          "merged_at": "2026-12-04T13:39:46Z",
+          "merge_commit_sha": "ff830d1e3bd5ec3944250fa26469a7cb17c533c2",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 721908177,
+              "node_id": "MDU6TGFiZWw3MjE5MDgxNzc=",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/refactoring",
+              "name": "refactoring",
+              "color": "e544bd",
+              "default": false,
+              "description": "Improving code quality",
+              "archived_at": null,
+              "archived_by": null
+            },
+            {
+              "id": 5670187149,
+              "node_id": "LA_kwDOAx2_w88AAAABUfgwjQ",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/area/web%20interface",
+              "name": "area/web interface",
+              "color": "c5def5",
+              "default": false,
+              "description": "Related to the Mastodon web interface",
+              "archived_at": null,
+              "archived_by": null
+            },
+            {
+              "id": 13390697222,
+              "node_id": "LA_kwDOAx2_w88AAAADHiXTBg",
+              "url": "https://api.github.com/repos/mastodon/mastodon/labels/already%20backported",
+              "name": "already backported",
+              "color": "e760c0",
+              "default": false,
+              "description": "This PR has already been backported and does not need to be marked as backported anymore.",
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "mjankowski:i18n-tasks-recommended",
+            "ref": "i18n-tasks-recommended",
+            "sha": "44085a92c69c461b1ccc141d52098b90b842f6e0",
+            "user": {
+              "login": "mjankowski",
+              "type": "User"
+            },
+            "repo": {
+              "full_name": "mjankowski/mastodon",
+              "fork": true
+            }
+          },
+          "base": {
+            "label": "mastodon:main",
+            "ref": "main",
+            "sha": "3725556da9e2601c9e7a569940b064be9c526581",
+            "user": {
+              "login": "mastodon",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "mastodon/mastodon",
+              "fork": false
+            }
+          },
+          "author_association": "CONTRIBUTOR",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/rules/branches/main?per_page=1&page=2": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/rules/branches/main?per_page=1&page=3",
+      "body": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "strict_required_status_checks_policy": true,
+            "do_not_enforce_on_create": false,
+            "required_status_checks": [
+              {
+                "context": "End to End testing (.ruby-version)",
+                "integration_id": 15368
+              },
+              {
+                "context": "build (production)",
+                "integration_id": 15368
+              },
+              {
+                "context": "lint",
+                "integration_id": 15368
+              },
+              {
+                "context": "test (.ruby-version)",
+                "integration_id": 15368
+              }
+            ]
+          },
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "mastodon/mastodon",
+          "ruleset_id": 22013126
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/rules/branches/main?per_page=1&page=3": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/52281283/rules/branches/main?per_page=1&page=4",
+      "body": [
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 1,
+            "dismiss_stale_reviews_on_push": true,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "dismissal_restriction": {
+              "enabled": false,
+              "allowed_actors": []
+            },
+            "require_last_push_approval": true,
+            "required_review_thread_resolution": true,
+            "require_extra_approval_for_unattributed_changes": true,
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ]
+          },
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "mastodon/mastodon",
+          "ruleset_id": 22013126
+        }
+      ]
+    },
+    "https://api.github.com/repositories/52281283/rules/branches/main?per_page=1&page=4": {
+      "status": 200,
+      "body": [
+        {
+          "type": "deletion",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "mastodon/mastodon",
+          "ruleset_id": 22013126
+        }
+      ]
+    }
+  }
+}

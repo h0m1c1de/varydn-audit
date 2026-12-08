@@ -20,12 +20,15 @@ RSpec.describe "assess and GitHub" do
     JSON.parse(@root.join("out/report.json").read)
   end
 
-  let(:client) { Varydn::Audit::Github::Client.new(credential: github_credential, sleeper: ->(_seconds) {}) }
+  def replay(name, *arguments, without_github_flag: false)
+    fixture = stub_github_fixture(name)
+    fixture_flags = fixture_arguments(fixture)
+    fixture_flags = fixture_flags.drop(2) if without_github_flag
+    assess(*fixture_flags, *arguments, github_client: fixture_client(fixture))
+  end
 
   it "reads the repository named by --github and records it in the report" do
-    stub_github_fixture("protected")
-
-    expect(assess("--github", "acme/clinic", "--output", @root.join("out").to_s, github_client: client)).to eq(0)
+    expect(replay("protected", "--output", @root.join("out").to_s)).to eq(0)
 
     expect(stdout.string).to include("GitHub acme/clinic: main is protected\n")
     expect(report["github"]).to include("status" => "evaluated", "repository" => "acme/clinic")
@@ -33,17 +36,13 @@ RSpec.describe "assess and GitHub" do
   end
 
   it "says how much could not be read" do
-    stub_github_fixture("rulesets_only")
-
-    assess("--github", "rails/rails", github_client: client)
+    replay("rulesets_only")
 
     expect(stdout.string).to include("GitHub rails/rails: main is protected, 3 parts not readable with this token")
   end
 
   it "says when the plan is why a branch is unprotected" do
-    stub_github_fixture("plan_unavailable")
-
-    assess("--github", "h0m1c1de/varydn-audit", github_client: client)
+    replay("plan_unavailable")
 
     expect(stdout.string).to include("GitHub h0m1c1de/varydn-audit: main is unprotected " \
                                      "(GitHub's plan for this repository does not enforce protection)")
@@ -53,9 +52,7 @@ RSpec.describe "assess and GitHub" do
     system("git", "-C", @root.to_s, "init", "-q", exception: true)
     system("git", "-C", @root.to_s, "remote", "add", "origin", "https://github.com/h0m1c1de/varydn-cipher-releases",
            exception: true)
-    stub_github_fixture("unprotected")
-
-    assess(github_client: client)
+    replay("unprotected", without_github_flag: true)
 
     expect(stdout.string).to include("GitHub h0m1c1de/varydn-cipher-releases: main is unprotected")
   end
@@ -83,6 +80,21 @@ RSpec.describe "assess and GitHub" do
 
     expect(assess("--github", "acme/clinic")).to eq(0)
     expect(stderr.string).to include("GitHub not evaluated: no GitHub token")
+  end
+
+  it "reads merged pull requests inside --since and --max-prs" do
+    replay("merged_pulls_paginated", "--output", @root.join("out").to_s)
+
+    expect(report["github"]["merged_pulls"]).to include("status" => "evaluated", "count" => 7, "max_pulls" => 7)
+    expect(schema.validate(report).map { |error| error["error"] }).to be_empty
+  end
+
+  it "refuses a --since or --max-prs it cannot use" do
+    expect(assess("--since", "last month")).to eq(2)
+    expect(stderr.string).to include("varydn-audit: --since takes a number of days or a YYYY-MM-DD date")
+
+    expect(assess("--max-prs", "0")).to eq(2)
+    expect(stderr.string).to include("--max-prs must be a whole number of at least 1")
   end
 
   it "refuses a --github value that is not OWNER/NAME" do

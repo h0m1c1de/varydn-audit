@@ -42,7 +42,7 @@ RSpec.describe "GitHub token containment" do
     assess
 
     expect(a_request(:get, /api\.github\.com/).with(headers: { "Authorization" => "Bearer #{token}" }))
-      .to have_been_made.times(5)
+      .to have_been_made.times(6)
     expect(JSON.parse(@root.join("out/report.json").read)["github"]["status"]).to eq("evaluated")
     expect_token_absent
   end
