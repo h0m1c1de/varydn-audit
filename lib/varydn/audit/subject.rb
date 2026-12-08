@@ -28,6 +28,10 @@ module Varydn
         @sensitive_columns ||= SensitiveColumns.new(schema, models)
       end
 
+      def pull_request_review
+        @pull_request_review ||= PullRequestReview.new(github)
+      end
+
       def sensitive_paths
         @sensitive_paths ||= SensitivePaths.new(repository, sensitive_columns:)
       end

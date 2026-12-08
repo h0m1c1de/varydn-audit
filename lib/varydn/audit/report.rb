@@ -11,14 +11,16 @@ module Varydn
 
       NOT_EVALUATED = { "status" => "not_evaluated", "files" => [] }.freeze
       GITHUB_NOT_EVALUATED = { "status" => "not_evaluated", "reason" => "GitHub was not read" }.freeze
+      PULL_REQUESTS_NOT_EVALUATED = GITHUB_NOT_EVALUATED
 
       attr_reader :root_name, :findings, :started_at, :finished_at, :files_scanned, :skipped, :agent_configuration,
-                  :github
+                  :github, :pull_requests
 
       # Only the directory name of the root is kept. The full path names the
       # operator's home directory and differs between machines.
       def initialize(root:, findings:, started_at:, finished_at:, files_scanned: 0, skipped: {},
-                     agent_configuration: NOT_EVALUATED, github: GITHUB_NOT_EVALUATED)
+                     agent_configuration: NOT_EVALUATED, github: GITHUB_NOT_EVALUATED,
+                     pull_requests: PULL_REQUESTS_NOT_EVALUATED)
         raise ArgumentError, "finished_at is before started_at" if finished_at < started_at
 
         @root_name = Pathname(root).basename.to_s
@@ -29,6 +31,7 @@ module Varydn
         @skipped = every_skip_reason(skipped)
         @agent_configuration = agent_configuration
         @github = github
+        @pull_requests = pull_requests
       end
 
       def files_skipped
@@ -63,6 +66,7 @@ module Varydn
           "summary" => summary,
           "agent_configuration" => agent_configuration,
           "github" => github,
+          "pull_requests" => pull_requests,
           "findings" => findings.map(&:as_json)
         }
       end
