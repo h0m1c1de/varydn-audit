@@ -15,6 +15,8 @@ module Varydn
         def unreviewed_sensitive? = !human_approval && sensitive_categories.any?
       end
 
+      include Prose
+
       attr_reader :report
 
       def initialize(report, agent_signals: AgentSignals.default)

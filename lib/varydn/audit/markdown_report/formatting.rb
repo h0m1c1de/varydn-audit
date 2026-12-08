@@ -26,7 +26,7 @@ module Varydn
         end
 
         def count(number, noun)
-          "#{number} #{noun}#{"s" unless number == 1}"
+          view.count(number, noun)
         end
       end
     end

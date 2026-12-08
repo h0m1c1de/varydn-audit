@@ -80,14 +80,7 @@ module Varydn
           rows = view.pull_rows
           return "## Pull request sample\n\nNo pull requests were merged in the window." if rows.empty?
 
-          [ "## Pull request sample", window_sentence, pull_table(rows) ].join("\n\n")
-        end
-
-        def window_sentence
-          window = view.window
-          capped = " The cap was reached, so older merges in the window were not read." if window["reached_max_pulls"]
-          "Pull requests merged into the default branch since #{window["since"][0, 10]}, newest first, " \
-            "at most #{window["max_pulls"]}.#{capped}"
+          [ "## Pull request sample", view.window_sentence, pull_table(rows) ].join("\n\n")
         end
 
         def pull_table(rows)

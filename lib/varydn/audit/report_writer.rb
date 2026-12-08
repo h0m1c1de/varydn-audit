@@ -18,7 +18,10 @@ module Varydn
         FileUtils.mkdir_p(@directory)
         raise Error, "#{@directory} is not a directory" unless @directory.directory?
 
-        [ write_file("report.json", report.to_json), write_file("report.md", MarkdownReport.new(report).render) ]
+        [
+          write_file("report.json", report.to_json), write_file("report.md", MarkdownReport.new(report).render),
+          write_file("report.html", HtmlReport.new(report).render)
+        ]
       rescue SystemCallError => error
         raise Error, "could not write the report to #{@directory}: #{error.message}"
       end
