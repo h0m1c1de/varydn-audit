@@ -75,3 +75,30 @@ module GithubFixtures
 end
 
 RSpec.configure { |config| config.include GithubFixtures }
+
+module PullRequestHelpers
+  def build_commit(sha: "c0ffee1#{"0" * 33}", author: "dev", author_type: "User", committer: "web-flow",
+                   committer_type: "User", trailers: [])
+    Varydn::Audit::Github::Commit.new(
+      sha:, author:, author_type:, author_name: author, committer:, committer_type:, committer_name: committer,
+      authored_at: "2026-12-01T00:00:00Z", committed_at: "2026-12-01T00:00:00Z", verified: false, trailers:
+    )
+  end
+
+  def build_review(reviewer:, state: "APPROVED", reviewer_type: "User", commit_id: "c0ffee1#{"0" * 33}",
+                   submitted_at: "2026-12-01T01:00:00Z", id: 1)
+    Varydn::Audit::Github::Review.new(id:, reviewer:, reviewer_type:, state:, commit_id:, submitted_at:)
+  end
+
+  def build_pull(number: 1, author: "dev", author_type: "User", head_ref: "topic", body: "", commits: [ build_commit ],
+                 reviews: [], files: [], head_sha: nil)
+    Varydn::Audit::Github::PullRequest.new(
+      number:, title: "Change #{number}", body:, author:, author_type:, head_ref:, head_repository: "acme/shop",
+      from_fork: false, head_sha: head_sha || commits.last&.sha, created_at: "2026-12-01T00:00:00Z",
+      merged_at: "2026-12-02T00:00:00Z", reviews:, commits:,
+      files: files.map { |path| Varydn::Audit::Github::ChangedFile.new(path:, status: "modified", previous_path: nil) }
+    )
+  end
+end
+
+RSpec.configure { |config| config.include PullRequestHelpers }

@@ -3,7 +3,7 @@
   "$id": "https://varydn.com/schemas/varydn-audit/report-1.json",
   "title": "varydn-audit report, schema version 1",
   "type": "object",
-  "required": ["schema_version", "tool", "scan", "summary", "agent_configuration", "github", "findings"],
+  "required": ["schema_version", "tool", "scan", "summary", "agent_configuration", "github", "pull_requests", "findings"],
   "additionalProperties": false,
   "properties": {
     "schema_version": { "const": 1 },
@@ -69,12 +69,60 @@
       }
     },
     "github": { "$ref": "#/$defs/github" },
+    "pull_requests": { "$ref": "#/$defs/pull_requests" },
     "findings": {
       "type": "array",
       "items": { "$ref": "#/$defs/finding" }
     }
   },
   "$defs": {
+    "pull_requests": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["evaluated", "not_evaluated"] },
+        "reason": { "type": "string" },
+        "pulls": { "type": "array", "items": { "$ref": "#/$defs/pull_request_review" } }
+      },
+      "if": { "properties": { "status": { "const": "evaluated" } } },
+      "then": { "required": ["pulls"] },
+      "else": { "required": ["reason"] }
+    },
+    "pull_request_review": {
+      "type": "object",
+      "required": ["number", "title", "author", "merged_at", "agent_involvement"],
+      "additionalProperties": false,
+      "properties": {
+        "number": { "type": "integer" },
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "merged_at": { "type": "string" },
+        "agent_involvement": {
+          "type": "object",
+          "required": ["status", "agents", "signals"],
+          "additionalProperties": false,
+          "properties": {
+            "status": { "enum": ["detected", "none_detected"] },
+            "agents": { "type": "array", "items": { "type": "string" } },
+            "signals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["signal", "strength", "agent", "evidence"],
+                "additionalProperties": false,
+                "properties": {
+                  "signal": { "enum": ["bot_actor", "co_author_trailer", "branch_prefix", "body_marker"] },
+                  "strength": { "enum": ["strong", "weak"] },
+                  "agent": { "type": ["string", "null"] },
+                  "evidence": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "github": {
       "type": "object",
       "required": ["status"],

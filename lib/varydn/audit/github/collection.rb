@@ -18,6 +18,10 @@ module Varydn
             false
           end
 
+          def merged_pulls
+            []
+          end
+
           def close; end
         end
 

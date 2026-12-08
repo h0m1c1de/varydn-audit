@@ -26,7 +26,8 @@ module Varydn
         agent_configuration = subject.agent_configuration.as_json
 
         Report.new(root: @root, findings:, started_at:, finished_at: @clock.call, files_scanned: repository.files.size,
-                   skipped: repository.skipped, agent_configuration:, github: subject.github.as_json)
+                   skipped: repository.skipped, agent_configuration:, github: subject.github.as_json,
+                   pull_requests: subject.pull_request_review.as_json)
       end
     end
   end

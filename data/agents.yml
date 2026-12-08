@@ -1,0 +1,63 @@
+# Identifiers of AI coding agents, for agent involvement signals (T14).
+#
+# A match is a signal that an agent was involved in a pull request, never a
+# finding that an agent wrote it. Strength is stated per signal:
+#   strong  an account GitHub itself marks as automated acted on the PR
+#   weak    text anyone can type: a trailer, a branch name, a body marker
+#
+# Matching is case insensitive. Logins are exact; trailer emails are exact;
+# trailer names, branch prefixes and body markers are prefixes or substrings
+# as named below.
+version: 1
+
+agents:
+  claude_code:
+    name: Claude Code
+    logins: [ "claude[bot]", "claude-code[bot]" ]
+    trailer_emails: [ "noreply@anthropic.com" ]
+    branch_prefixes: [ "claude/" ]
+    body_markers: [ "Generated with [Claude Code]", "Generated with Claude Code" ]
+  github_copilot:
+    name: GitHub Copilot coding agent
+    logins: [ "Copilot", "copilot-swe-agent[bot]" ]
+    trailer_emails: [ "198982749+Copilot@users.noreply.github.com" ]
+    branch_prefixes: [ "copilot/" ]
+    body_markers: []
+  openai_codex:
+    name: OpenAI Codex
+    logins: [ "chatgpt-codex-connector[bot]" ]
+    trailer_emails: []
+    branch_prefixes: [ "codex/" ]
+    body_markers: [ "Codex Task" ]
+  cursor:
+    name: Cursor background agent
+    logins: [ "cursor[bot]", "cursoragent" ]
+    trailer_emails: [ "cursoragent@cursor.com" ]
+    branch_prefixes: [ "cursor/" ]
+    body_markers: []
+  devin:
+    name: Devin
+    logins: [ "devin-ai-integration[bot]" ]
+    trailer_emails: []
+    branch_prefixes: [ "devin/" ]
+    body_markers: [ "Devin run" ]
+  google_jules:
+    name: Google Jules
+    logins: [ "google-labs-jules[bot]" ]
+    trailer_emails: []
+    branch_prefixes: []
+    body_markers: []
+  aider:
+    name: Aider
+    logins: []
+    trailer_emails: [ "noreply@aider.chat" ]
+    branch_prefixes: []
+    body_markers: []
+
+# Automated accounts that are not coding agents. Their activity is not an
+# agent signal, though T16 still counts a bot approval as a bot approval.
+automation:
+  - "dependabot[bot]"
+  - "renovate[bot]"
+  - "github-actions[bot]"
+  - "web-flow"
