@@ -4,6 +4,36 @@ module Varydn
       # The GitHub part of `assess`: which repository to read, with what
       # client, and the one line the operator sees about it.
       class GithubStep
+        DEFAULTS = {
+          github: true, slug: nil, refresh: false,
+          since: Github::Window::DEFAULT_DAYS, max_pulls: Github::Window::DEFAULT_MAX_PULLS
+        }.freeze
+
+        def self.define_options(options, settings)
+          options.on("--github OWNER/NAME", "Read branch protection and merged pull requests of OWNER/NAME. " \
+                                            "Default: the origin remote") do |slug|
+            raise OptionParser::InvalidArgument, "--github #{slug} is not OWNER/NAME" unless Github::Remote.valid?(slug)
+
+            settings[:slug] = slug
+          end
+          options.on("--no-github", "Assess the checkout only, without reading GitHub") { settings[:github] = false }
+          options.on("--refresh", "Ask GitHub again rather than reading responses cached in the output directory") do
+            settings[:refresh] = true
+          end
+          define_history_options(options, settings)
+        end
+
+        def self.define_history_options(options, settings)
+          options.on("--since DAYS|DATE", "Read pull requests merged in the last DAYS days or since DATE. " \
+                                          "Default: #{Github::Window::DEFAULT_DAYS}") do |since|
+            settings[:since] = since
+          end
+          options.on("--max-prs N", Integer, "Read at most N merged pull requests, newest first. " \
+                                             "Default: #{Github::Window::DEFAULT_MAX_PULLS}") do |count|
+            settings[:max_pulls] = count
+          end
+        end
+
         def initialize(settings, stdout:, stderr:, client: nil)
           @settings = settings
           @stdout = stdout
@@ -19,7 +49,7 @@ module Varydn
           slug = @settings[:slug] || Github::Remote.slug(path)
           return Github::Collection.skipped("origin is not a github.com remote; pass --github OWNER/NAME") unless slug
 
-          Github::Collection.new(client: @client || build_client, slug:)
+          Github::Collection.new(client: @client || build_client, slug:, window: @settings[:window])
         rescue Github::Error => error
           Github::Collection.skipped(error.message)
         end

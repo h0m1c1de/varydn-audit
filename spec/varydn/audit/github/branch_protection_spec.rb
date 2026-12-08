@@ -2,8 +2,7 @@ RSpec.describe Varydn::Audit::Github::BranchProtection do
   let(:client) { Varydn::Audit::Github::Client.new(credential: github_credential, sleeper: ->(_seconds) {}) }
 
   def protection(fixture)
-    slug = stub_github_fixture(fixture).fetch("repository")
-    Varydn::Audit::Github::Collection.new(client:, slug:).as_json.fetch("branch_protection")
+    fixture_collection(fixture).first.as_json.fetch("branch_protection")
   end
 
   context "with classic protection and rulesets on the same branch" do

@@ -1,6 +1,11 @@
 {
   "repository": "h0m1c1de/varydn-cipher-releases",
-  "recorded_at": "2026-12-08T14:40:07Z",
+  "recorded_at": "2026-12-08T14:51:19Z",
+  "per_page": 5,
+  "window": {
+    "since": "2026-09-09T14:51:19Z",
+    "max_pulls": 200
+  },
   "responses": {
     "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases": {
       "status": 200,
@@ -12,13 +17,7 @@
         "private": false,
         "owner": {
           "login": "h0m1c1de",
-          "id": 169002108,
-          "node_id": "O_kgDOChLEfA",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/h0m1c1de",
-          "type": "Organization",
-          "user_view_type": "public",
-          "site_admin": false
+          "type": "Organization"
         },
         "description": "Release builds of varydn-cipher, the Varydn scanner",
         "fork": false,
@@ -75,13 +74,7 @@
         "custom_properties": {},
         "organization": {
           "login": "h0m1c1de",
-          "id": 169002108,
-          "node_id": "O_kgDOChLEfA",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/h0m1c1de",
-          "type": "Organization",
-          "user_view_type": "public",
-          "site_admin": false
+          "type": "Organization"
         },
         "security_and_analysis": {
           "secret_scanning": {
@@ -111,9 +104,760 @@
         "status": "404"
       }
     },
-    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/rules/branches/main?per_page=100": {
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/1/commits?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "b7eee57595f2fd377af05a0ff167e5bdd78d402a",
+          "node_id": "C_kwDOWCvbdtoAKGI3ZWVlNTc1OTVmMmZkMzc3YWYwNWEwZmYxNjdlNWJkZDc4ZDQwMmE",
+          "commit": {
+            "author": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-02T09:16:48Z"
+            },
+            "committer": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-02T09:16:48Z"
+            },
+            "message": "Sign SHA256SUMS with minisign and document verification",
+            "tree": {
+              "sha": "fed667e9f027a8ac6edb80d2c734c705531e472f",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/trees/fed667e9f027a8ac6edb80d2c734c705531e472f"
+            },
+            "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/commits/b7eee57595f2fd377af05a0ff167e5bdd78d402a",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niQJPBAABCAA5FiEEQA3lFgFsHSmx/m6dOh6uEkuFB0EFAmsP4gAbFIAAAAAABAAO\nbWFudTIsMi41KzEuMTIsMCwzAAoJEDoerhJLhQdB7BMQAJaCGqBX1O755iq1wX/y\nTcG5J69eeGbF9d2mQ3kV25kx25ets5drYZ9hLk4vBlgfU06tnPs17Zcp9UECn2RM\nhN6oWM4K6hbnWv//EXLNOoJSpCxdUclYGsJAmSVlilQklTeb8WYbcXvHXazVlZZV\nSn9SgQb2chfM7x0kUyLDzNqvl67XFx4vV2rt03COc/xK4PLh2IC4z0KHe8NL2OsP\nyd/AhYDJrATH56TkdeaoAdU9O343UiX/9YQnk9gp5v6/qSajMopttzOf8xncuNPF\norj5MaA0QO4rk45FRsQS3rl7ZsMcz3QQl5rFEQjg6WHettguv+qmFzojJ/H2qp7y\nJIragdpVLSPZBnnEXIGG362pERfaHu3dP7MFuau8HkH6a7aTFO2LvuNmjkroCnQi\nBEJULd9LMzN0Wtj/nKIppXlwTPz5/OqH3ZHobadIxyfOnzC7lRZ6und/8W7h9ch0\nPG0WrPUuxhCrPpx8sTpdyGxwj8YAW7EXfyO3nn+/n4I8epNmjGY6BrnnbxS37+Y7\n+rOaIiSIBVOlu3HQTCnDZ6A9Kc0VAy22ygcudrqdNai8hP6slY4j2iMEqbov1Bqt\nouIHQUO2GtovtjLO/Ylr+cDIut98pWZymV4BJhE1zTFxcYB1eNmv6xNsGRwTWRRY\ndYXHC6XEmkQlL6NlUdLVcd/E\n=geZm\n-----END PGP SIGNATURE-----",
+              "payload": "tree fed667e9f027a8ac6edb80d2c734c705531e472f\nparent 02f3f7f50eb5fc1564b018bb92068470bee1ed9d\nauthor samuel-murphy <samuel-murphy@users.noreply.github.com> 1796203008 -0500\ncommitter samuel-murphy <samuel-murphy@users.noreply.github.com> 1796203008 -0500\n\nSign SHA256SUMS with minisign and document verification\n",
+              "verified_at": "2026-12-02T09:16:50Z"
+            }
+          },
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/b7eee57595f2fd377af05a0ff167e5bdd78d402a",
+          "author": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "committer": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "02f3f7f50eb5fc1564b018bb92068470bee1ed9d",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/02f3f7f50eb5fc1564b018bb92068470bee1ed9d"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/1/files?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "c7138ba5e80809857eb90da8aff9e3734c982584",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15
+        },
+        {
+          "sha": "30abcb73911c635ab83e3d1bb1f91c10ebb3bea0",
+          "filename": "minisign.pub",
+          "status": "added",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/1/reviews?per_page=5": {
       "status": 200,
       "body": []
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/2/commits?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "c8533dbf3b5941e6ee81f93650f79c6a59492dad",
+          "node_id": "C_kwDOWCvbdtoAKGM4NTMzZGJmM2I1OTQxZTZlZTgxZjkzNjUwZjc5YzZhNTk0OTJkYWQ",
+          "commit": {
+            "author": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-02T10:12:42Z"
+            },
+            "committer": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-02T10:12:42Z"
+            },
+            "message": "Note that the macOS builds are notarized",
+            "tree": {
+              "sha": "f9b3126c61f081fbbc319ad9dc7902c7316930b1",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/trees/f9b3126c61f081fbbc319ad9dc7902c7316930b1"
+            },
+            "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/commits/c8533dbf3b5941e6ee81f93650f79c6a59492dad",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niQJPBAABCAA5FiEEQA3lFgFsHSmx/m6dOh6uEkuFB0EFAmsP7xobFIAAAAAABAAO\nbWFudTIsMi41KzEuMTIsMCwzAAoJEDoerhJLhQdBd10P/0cdhMviiBzq/Ww4rAtS\nzwfPWSt823oIPC8Nrlxh4CI2ADi9Fpbew7WnqiMJKRTNb+ls5KxnWZuNLWpWZnXh\n+RocRE1zLGhoLRZANjThUo0NdrDY66HkejCRCAw+1qJ4LCAVPfImHiMWvxPMTtzj\nm87dsCpcriuu85Ak46gwV/hnwIkcYOLHMUVuieoYMu0PwFseRxxBPN1Igpqz6BZk\nF8n1hQZZogjqajb5USih4Jqnrhmw+RRLsA4qdb4WHb56f8KYNXlBaU0oj7XsHEQf\nQxGi6G9BSalfG1rNUHzuq716+CXQ+9roR+MIQDSm/AiWMmbee4BqgEGcW0ro28VP\n1nwPdAch4IL5mcJ0VysdufQbI+AAJBuEw0b03nP6pFXGhdyIHMxg38bmKwr0K5US\nXB49CSDzlCXYz/iKWNk7PYOVCaui7YCshX+o6o8StLvVtl+EzPzsRKa2pbSjkoC4\naCYFxnL19JFECLWkKAup7E45Txw2Hx2mC/ASVFG0VtGzOyDvjzYcfXHVmAQNcPI9\n9czDHU81eTRQtW0HpaSc2+OuD/LMa4SqpIef4fEhsWZ/wQcJvtv3+OEUMudyJpH6\nzC86Cwm+9WcTjofXwp8xvTBYD3u1WTId1ziZJL1bu8/Gd/D2jEPsBs09m9j2nNqt\nWmOPxzpJ/2u/ydgpq+6E4tf9\n=cR23\n-----END PGP SIGNATURE-----",
+              "payload": "tree f9b3126c61f081fbbc319ad9dc7902c7316930b1\nparent e7ba038a229ed7c7764fbf82774845d521ba0f24\nauthor samuel-murphy <samuel-murphy@users.noreply.github.com> 1796206362 -0500\ncommitter samuel-murphy <samuel-murphy@users.noreply.github.com> 1796206362 -0500\n\nNote that the macOS builds are notarized\n",
+              "verified_at": "2026-12-02T10:12:45Z"
+            }
+          },
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/c8533dbf3b5941e6ee81f93650f79c6a59492dad",
+          "author": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "committer": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "e7ba038a229ed7c7764fbf82774845d521ba0f24",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/e7ba038a229ed7c7764fbf82774845d521ba0f24"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/2/files?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "96cc97cce4607f9bda047daae19c8d02f279a470",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/2/reviews?per_page=5": {
+      "status": 200,
+      "body": []
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/3/commits?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "0f7624d1d42124b2b172940b6ca1de2ffe993cd8",
+          "node_id": "C_kwDOWCvbdtoAKDBmNzYyNGQxZDQyMTI0YjJiMTcyOTQwYjZjYTFkZTJmZmU5OTNjZDg",
+          "commit": {
+            "author": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-05T12:20:17Z"
+            },
+            "committer": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-05T12:20:17Z"
+            },
+            "message": "Document 0.3.0: FIPS profile, Windows build and generated-app checks",
+            "tree": {
+              "sha": "09e40a1bcf852b860c28e031e5b4c9d1888c23df",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/trees/09e40a1bcf852b860c28e031e5b4c9d1888c23df"
+            },
+            "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/commits/0f7624d1d42124b2b172940b6ca1de2ffe993cd8",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niQJPBAABCAA5FiEEQA3lFgFsHSmx/m6dOh6uEkuFB0EFAmsUAYEbFIAAAAAABAAO\nbWFudTIsMi41KzEuMTIsMCwzAAoJEDoerhJLhQdBQV8P/i0kXB4dKxquRDYEcI6d\nv6eyFPVQhuGWA5fQQQ9Zf6F0LwEAZw6M7BsD92Eo2rvxAh4JlvRhj1RyVMhopkP9\nNl1ztAG6y3U/uY3dMLTSmMbcga3L/QwAJYJ5kzu+IcKXCMwnR9lLijd4DLvsZP1Z\n/pY/tvIgWdrD+1YekKh7A/LygHN6Ftgn7Pn/hT+PGTTuhlvMhgzVReFhnjifoFKj\nta7wxOvXSWRkp90KwAQFf5805q8N4/eX3xnFcFDczpeGY97rJX90dIlbDHN8GKmK\nHrGmLO+FYSeOhE18X7fYUYap4aNIY9svAlV53WpBECdmwJquBX4DSi+w3UhCpJiG\nDm874rdScnJDTdKfr7xrbEc1bvtK+GtkjUdncapzZWMIzBPpel1Xie5zMZQRWD8K\n7cg/p6/STHbHNbsCIJ6oqIYldylc3sITvQuJmCdlGb90q+8xMU74s+u9IcTj/Oyg\n2L0pjck/2ZeAPclVH3zdGv7HvfZ7xnGhoYYi9PZ8G/N9O/t93DT178geC6+Ati0s\nt4+02a1roSAKPXy+wAGopY3q9zqNXduT/f4tK/3etfQvNCf7y6YVba1I1sLu1bFQ\n+uCfgBuvBwVhJn5dHhlIAqBvSQJ7ZfUeZj5VuIMr7xTR/EdSni1XqYZU+6OMhC4G\n7SCGdEa4VYNT9rDsxOvHKPKg\n=WZ/y\n-----END PGP SIGNATURE-----",
+              "payload": "tree 09e40a1bcf852b860c28e031e5b4c9d1888c23df\nparent f50311d5805decb4f30cb4793f6a2d3047580e6f\nauthor samuel-murphy <samuel-murphy@users.noreply.github.com> 1796473217 -0500\ncommitter samuel-murphy <samuel-murphy@users.noreply.github.com> 1796473217 -0500\n\nDocument 0.3.0: FIPS profile, Windows build and generated-app checks\n",
+              "verified_at": "2026-12-05T12:20:20Z"
+            }
+          },
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/0f7624d1d42124b2b172940b6ca1de2ffe993cd8",
+          "author": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "committer": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "f50311d5805decb4f30cb4793f6a2d3047580e6f",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/f50311d5805decb4f30cb4793f6a2d3047580e6f"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/3/files?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "243bbeff37230267bac4c27bd8c618678cf11370",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 30,
+          "deletions": 8,
+          "changes": 38
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/3/reviews?per_page=5": {
+      "status": 200,
+      "body": []
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/4/commits?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "3787cd2946e8c58183a9080ccf3f59f833a5b87c",
+          "node_id": "C_kwDOWCvbdtoAKDM3ODdjZDI5NDZlOGM1ODE4M2E5MDgwY2NmM2Y1OWY4MzNhNWI4N2M",
+          "commit": {
+            "author": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-05T19:49:15Z"
+            },
+            "committer": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-05T19:49:15Z"
+            },
+            "message": "Document 0.3.1",
+            "tree": {
+              "sha": "81e834b84223adf119ec2f55f869f81e0f69d5a8",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/trees/81e834b84223adf119ec2f55f869f81e0f69d5a8"
+            },
+            "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/commits/3787cd2946e8c58183a9080ccf3f59f833a5b87c",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niQJPBAABCAA5FiEEQA3lFgFsHSmx/m6dOh6uEkuFB0EFAmsUarsbFIAAAAAABAAO\nbWFudTIsMi41KzEuMTIsMCwzAAoJEDoerhJLhQdByNoP/jhOEHzE9+tt3fJLdoDs\nNd6sf5NeSSdiD2XGHz0/m3gYuuKS0HC7rJG++n+KA16UTwZ06Hbx8KdZDmu+xAua\nMKzxgnHzSWIgJIQEjFZrJNS2N9ReyJKmDXJUWSaWp4tdQaB51oVKq0BJ5t6IqNb+\nq2b5xmrYlaVozn6oG+weh5C05ENnTej6fx4ej/Qr6H1iRv7tI0QuQSjin/nIMgGW\nxyT+F4GNU3/4AY/7jGk9ZIspXnclH9XvCHz3+i45LWi0bSnbQLvEoGtyGntPx9mP\nxGaSCpV32iiFc0sZClATVraGY1fQ90yeQNE5MyPtDmiTDTPExqxspO2Vhh8UUQ77\neaMToLFTF+OdJRkaV8YnoKxebJR0S+J78ZXK13lIk/7YwO9qyZDwOez8dYlnzmKP\nItAaQNlqb58K/dzAsPY77PEh+W5C1kNIGInMkQyXdLPsN0L6/1U87tO3U3SDc3lE\nLBHlFH4BuYqLRwZ6B0Dov9KdUryAqrksFNLZ4DYtL3H7bnTs/edR47xWNXikOsjC\nuftRlxWdonxEfxbCbEm3/dhb5M3E2+0vkpipgHHtFG975naXeXpJ9fmrYHJvFTgE\nafVQ+fuTrUj8tGVNKlUJnUBXKolfB2fsm/DGx/3DrLPkOMezxLNUXCuIJ++QN0YL\n8ablY6wb0UJW9YPI0jZ7+rRN\n=KY85\n-----END PGP SIGNATURE-----",
+              "payload": "tree 81e834b84223adf119ec2f55f869f81e0f69d5a8\nparent 2249eccee726915b0f09de8135f92e67e4d61f77\nauthor samuel-murphy <samuel-murphy@users.noreply.github.com> 1796500155 -0500\ncommitter samuel-murphy <samuel-murphy@users.noreply.github.com> 1796500155 -0500\n\nDocument 0.3.1\n",
+              "verified_at": "2026-12-05T19:49:17Z"
+            }
+          },
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/3787cd2946e8c58183a9080ccf3f59f833a5b87c",
+          "author": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "committer": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "2249eccee726915b0f09de8135f92e67e4d61f77",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/2249eccee726915b0f09de8135f92e67e4d61f77"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/4/files?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "6d5241b0679e18f63b2730b9114bdf13c22e71b1",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 3,
+          "changes": 7
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/4/reviews?per_page=5": {
+      "status": 200,
+      "body": []
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/5/commits?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "7f295ab9d63e3b8d64c244ee09ba9925aeade1b8",
+          "node_id": "C_kwDOWCvbdtoAKDdmMjk1YWI5ZDYzZTNiOGQ2NGMyNDRlZTA5YmE5OTI1YWVhZGUxYjg",
+          "commit": {
+            "author": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-06T09:01:55Z"
+            },
+            "committer": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-06T09:01:55Z"
+            },
+            "message": "Document 0.4.0: annotations, SARIF, fix and the CI policy gate",
+            "tree": {
+              "sha": "cdf548ed2de79981c58de7cb3721001a80ecee71",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/trees/cdf548ed2de79981c58de7cb3721001a80ecee71"
+            },
+            "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/commits/7f295ab9d63e3b8d64c244ee09ba9925aeade1b8",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niQJPBAABCAA5FiEEQA3lFgFsHSmx/m6dOh6uEkuFB0EFAmsVJIMbFIAAAAAABAAO\nbWFudTIsMi41KzEuMTIsMCwzAAoJEDoerhJLhQdBFbIQAIaz/kHC4hwzy0LFghmq\nGj3T+4GPTQJ6WpFy4qroTm9Oa32iIjZQS4Pk87HaHvJVpJ+O0Pyhgu1Nf75RcOrL\nRoJwpYJFPlFSABbZe2JMVeU819K06s6ErRW33xmaQ9wXhq1dZzNMMGDEFxmNbh7F\n5EljvgD8ZI+SIupCRWrZnQnaVGH5BudRoVJgJbphbE0AAhptyn9lpWzCfAiI+Nud\nsWJvjQ9lGujB2v9j9/QEhMxdAhxgECdflkkhVN2FZn9TC6iOduBOhPW7yIOXFMP/\nZqbO66ewOXopyZNKcBCoc641F4kLGaPiY9KpGIEjBBTU4migg74mcHkKtYaogPo2\nmDkShO1sTm1FrbmQTQi8wFvHGSpzL8duJ7qu3D9YGLH/F8q1/OFRBklGqtvL1a9r\nDyDBOaCu1IyUNHM3JH547LmMnuuYT3TbP8gVY5MgImcc63i3opGfMBcoJ4ux3uoJ\nzpN5DYhw8/5WfTf1STma5oW9+le55prh98IMEfH9SWMWOu48b3LvP2JaS5IGNffN\nDcBhXPh/ni7Oe6srMoiYpY8vLo9/ZTTxxv2k9IPsEuddqSzVAlChVlMSuxHLrOlz\nW+GTMaHsT1MO0fzaaki9kKIZfoGc31UaGEImxykarseyKKeNKtmMCF5qc7Vb5DM0\nHv88q+1d7nn/SWvn4SpyLAFa\n=yHeN\n-----END PGP SIGNATURE-----",
+              "payload": "tree cdf548ed2de79981c58de7cb3721001a80ecee71\nparent 9f432cb0d12a82445b3585d6b38986f144644559\nauthor samuel-murphy <samuel-murphy@users.noreply.github.com> 1796547715 -0500\ncommitter samuel-murphy <samuel-murphy@users.noreply.github.com> 1796547715 -0500\n\nDocument 0.4.0: annotations, SARIF, fix and the CI policy gate\n",
+              "verified_at": "2026-12-06T09:01:57Z"
+            }
+          },
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/7f295ab9d63e3b8d64c244ee09ba9925aeade1b8",
+          "author": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "committer": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "9f432cb0d12a82445b3585d6b38986f144644559",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/9f432cb0d12a82445b3585d6b38986f144644559"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/5/files?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "32d269ed04bc6fa820b8d7683fe17e58606d79c8",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 24,
+          "deletions": 4,
+          "changes": 28
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/5/reviews?per_page=5": {
+      "status": 200,
+      "body": []
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/6/commits?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "2b1e04297b3999f8a7fc064621d3b85676e558a8",
+          "node_id": "C_kwDOWCvbdtoAKDJiMWUwNDI5N2IzOTk5ZjhhN2ZjMDY0NjIxZDNiODU2NzZlNTU4YTg",
+          "commit": {
+            "author": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-06T11:39:24Z"
+            },
+            "committer": {
+              "name": "samuel-murphy",
+              "email": "samuel-murphy@users.noreply.github.com",
+              "date": "2026-12-06T11:39:24Z"
+            },
+            "message": "Document 0.5.0: Dockerfile and Compose checks",
+            "tree": {
+              "sha": "9e305029b8414143eda2d499065ac6885dddd27e",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/trees/9e305029b8414143eda2d499065ac6885dddd27e"
+            },
+            "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/git/commits/2b1e04297b3999f8a7fc064621d3b85676e558a8",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\niQJPBAABCAA5FiEEQA3lFgFsHSmx/m6dOh6uEkuFB0EFAmsVSW0bFIAAAAAABAAO\nbWFudTIsMi41KzEuMTIsMCwzAAoJEDoerhJLhQdBLzkP/A/dGlie3WFFkm+aonpj\nyqSezx+eRe22GljX1idfA0M8hQ8VnwwdvH50U0pw+IHLKkOVVYEDSOOyrVZtxmRx\njUJmxQaIGqgzjbYKhfn/wQZiTDe/AHQaXEPSmajkDc8nLqaefH+BmMmBqX4arfVa\nw5IdoYR5gTwxw9gr/mYfNb85/A0yZH5fyqtO2EtiMbzl6HlwC/U9goyjMzdtaR+S\nYxnE56BUX2NZUZjUgTO2SfXQdJipnCqhwaglXTHatCeeDUi1oWi7duE6uOhivjvv\nacji42fJd3EsWNpHCiilmFH0+AoBg1RuxtsYAbormNjhSoDF8jVK2JMZHaQOw1Np\nf7NoM7h4J4fI/W89AdFTfVefjwNxtDauIZ92DTjM1dTZvhaTHXO9EjIOXKy/hpEz\n5QnNcemBMYfzUGOstCu5+VMPM/b7w4fSqZoyVJ1PYZFIUu+Yy7CLSTaS+sGZoN8B\no0g8u+j1s0wvLQiNgTnpjBLlIsZa5OzSfjQjtSXljW5FYorO54Nm4/6Hc3jaRHtE\n9OukHSJplE0zx3j97SVZ6E4foSQwh0Kmi1I0eri3FcN9w+f6uNo9wtMmG/1czzzO\nQNrX14fAy1VGCLtmqmCb1SZ9LDOz5KKOd3XVprmVW12BAkhGOxRxlX+hxBPPd27i\nBJzONsQYAi44eUvha3gvWIX8\n=N75a\n-----END PGP SIGNATURE-----",
+              "payload": "tree 9e305029b8414143eda2d499065ac6885dddd27e\nparent 531f28b37d4368a46417571ad7bad92cd3fa0975\nauthor samuel-murphy <samuel-murphy@users.noreply.github.com> 1796557164 -0500\ncommitter samuel-murphy <samuel-murphy@users.noreply.github.com> 1796557164 -0500\n\nDocument 0.5.0: Dockerfile and Compose checks\n",
+              "verified_at": "2026-12-06T11:39:27Z"
+            }
+          },
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/2b1e04297b3999f8a7fc064621d3b85676e558a8",
+          "author": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "committer": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "531f28b37d4368a46417571ad7bad92cd3fa0975",
+              "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/commits/531f28b37d4368a46417571ad7bad92cd3fa0975"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/6/files?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "c9ac1a73b95081b13766ca42059c08052b26c87f",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 2,
+          "changes": 9
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/6/reviews?per_page=5": {
+      "status": 200,
+      "body": []
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls?base=main&direction=desc&per_page=5&sort=updated&state=closed": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/1479269238/pulls?base=main&direction=desc&per_page=5&sort=updated&state=closed&page=2",
+      "body": [
+        {
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/6",
+          "id": 5675011438,
+          "node_id": "PR_kwDOWCvbds8AAAABUkHNbg",
+          "number": 6,
+          "state": "closed",
+          "locked": false,
+          "title": "Document 0.5.0",
+          "user": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "body": "Version 0.5.0 in the install commands, and the Dockerfile and Compose checks in the overview.",
+          "created_at": "2026-12-06T11:39:27Z",
+          "updated_at": "2026-12-06T11:39:30Z",
+          "closed_at": "2026-12-06T11:39:30Z",
+          "merged_at": "2026-12-06T11:39:30Z",
+          "merge_commit_sha": "488d49ba8af84264cef7c0fdd18c41babf103957",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "h0m1c1de:v0.5.0",
+            "ref": "v0.5.0",
+            "sha": "2b1e04297b3999f8a7fc064621d3b85676e558a8",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "h0m1c1de:main",
+            "ref": "main",
+            "sha": "531f28b37d4368a46417571ad7bad92cd3fa0975",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/5",
+          "id": 5673726941,
+          "node_id": "PR_kwDOWCvbds8AAAABUi4z3Q",
+          "number": 5,
+          "state": "closed",
+          "locked": false,
+          "title": "Document 0.4.0",
+          "user": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "body": "Install snippets at 0.4.0, the annotations and SARIF formats, the fix command and the console's CI policy gate.",
+          "created_at": "2026-12-06T09:01:58Z",
+          "updated_at": "2026-12-06T09:02:03Z",
+          "closed_at": "2026-12-06T09:02:01Z",
+          "merged_at": "2026-12-06T09:02:01Z",
+          "merge_commit_sha": "531f28b37d4368a46417571ad7bad92cd3fa0975",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "h0m1c1de:v0.4.0",
+            "ref": "v0.4.0",
+            "sha": "7f295ab9d63e3b8d64c244ee09ba9925aeade1b8",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "h0m1c1de:main",
+            "ref": "main",
+            "sha": "9f432cb0d12a82445b3585d6b38986f144644559",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/4",
+          "id": 5667068755,
+          "node_id": "PR_kwDOWCvbds8AAAABUcibUw",
+          "number": 4,
+          "state": "closed",
+          "locked": false,
+          "title": "Document 0.3.1",
+          "user": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "body": "Install examples point at 0.3.1, and the intro names committed .env files and database URLs, which 0.3.1 now catches. This README is the one bundled in the 0.3.1 archives.",
+          "created_at": "2026-12-05T19:49:17Z",
+          "updated_at": "2026-12-05T19:49:22Z",
+          "closed_at": "2026-12-05T19:49:20Z",
+          "merged_at": "2026-12-05T19:49:20Z",
+          "merge_commit_sha": "9f432cb0d12a82445b3585d6b38986f144644559",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "h0m1c1de:v0.3.1",
+            "ref": "v0.3.1",
+            "sha": "3787cd2946e8c58183a9080ccf3f59f833a5b87c",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "h0m1c1de:main",
+            "ref": "main",
+            "sha": "2249eccee726915b0f09de8135f92e67e4d61f77",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/3",
+          "id": 5662764661,
+          "node_id": "PR_kwDOWCvbds8AAAABUYbudQ",
+          "number": 3,
+          "state": "closed",
+          "locked": false,
+          "title": "Document 0.3.0",
+          "user": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "body": "Describes the FIPS and CNSA profiles, the checks for leaks common in generated apps, and the new Windows build with PowerShell install steps. This README is the one bundled in the 0.3.0 archives.",
+          "created_at": "2026-12-05T12:20:20Z",
+          "updated_at": "2026-12-05T12:20:26Z",
+          "closed_at": "2026-12-05T12:20:23Z",
+          "merged_at": "2026-12-05T12:20:23Z",
+          "merge_commit_sha": "2249eccee726915b0f09de8135f92e67e4d61f77",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "h0m1c1de:v0.3.0",
+            "ref": "v0.3.0",
+            "sha": "0f7624d1d42124b2b172940b6ca1de2ffe993cd8",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "h0m1c1de:main",
+            "ref": "main",
+            "sha": "f50311d5805decb4f30cb4793f6a2d3047580e6f",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/2",
+          "id": 5604332821,
+          "node_id": "PR_kwDOWCvbds8AAAABTgtVFQ",
+          "number": 2,
+          "state": "closed",
+          "locked": false,
+          "title": "Document notarized macOS builds",
+          "user": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "body": "The macOS binaries in v0.2.0 are now signed with the h0m1c1de development llc Developer ID and notarized, so the quarantine workaround is gone. The archives were repacked with this README and SHA256SUMS re-signed.",
+          "created_at": "2026-12-02T10:12:46Z",
+          "updated_at": "2026-12-02T10:12:53Z",
+          "closed_at": "2026-12-02T10:12:50Z",
+          "merged_at": "2026-12-02T10:12:49Z",
+          "merge_commit_sha": "f50311d5805decb4f30cb4793f6a2d3047580e6f",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "h0m1c1de:notarized-builds",
+            "ref": "notarized-builds",
+            "sha": "c8533dbf3b5941e6ee81f93650f79c6a59492dad",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "h0m1c1de:main",
+            "ref": "main",
+            "sha": "e7ba038a229ed7c7764fbf82774845d521ba0f24",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/rules/branches/main?per_page=5": {
+      "status": 200,
+      "body": []
+    },
+    "https://api.github.com/repositories/1479269238/pulls?base=main&direction=desc&per_page=5&sort=updated&state=closed&page=2": {
+      "status": 200,
+      "body": [
+        {
+          "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/pulls/1",
+          "id": 5603438534,
+          "node_id": "PR_kwDOWCvbds8AAAABTf2vxg",
+          "number": 1,
+          "state": "closed",
+          "locked": false,
+          "title": "Sign releases with minisign",
+          "user": {
+            "login": "samuel-murphy",
+            "type": "User"
+          },
+          "body": "Adds the minisign public key and a README section on verifying `SHA256SUMS.minisig`, now attached to v0.2.0.",
+          "created_at": "2026-12-02T09:16:52Z",
+          "updated_at": "2026-12-02T09:16:59Z",
+          "closed_at": "2026-12-02T09:16:56Z",
+          "merged_at": "2026-12-02T09:16:56Z",
+          "merge_commit_sha": "e7ba038a229ed7c7764fbf82774845d521ba0f24",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "h0m1c1de:release-signing",
+            "ref": "release-signing",
+            "sha": "b7eee57595f2fd377af05a0ff167e5bdd78d402a",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "h0m1c1de:main",
+            "ref": "main",
+            "sha": "02f3f7f50eb5fc1564b018bb92068470bee1ed9d",
+            "user": {
+              "login": "h0m1c1de",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "h0m1c1de/varydn-cipher-releases",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
     }
   }
 }

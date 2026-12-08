@@ -1,6 +1,11 @@
 {
   "repository": "rails/rails",
-  "recorded_at": "2026-12-08T14:40:05Z",
+  "recorded_at": "2026-12-08T14:51:14Z",
+  "per_page": 5,
+  "window": {
+    "since": "2026-12-07T14:51:14Z",
+    "max_pulls": 2
+  },
   "responses": {
     "https://api.github.com/repos/rails/rails": {
       "status": 200,
@@ -12,13 +17,7 @@
         "private": false,
         "owner": {
           "login": "rails",
-          "id": 4223,
-          "node_id": "MDEyOk9yZ2FuaXphdGlvbjQyMjM=",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/rails",
-          "type": "Organization",
-          "user_view_type": "public",
-          "site_admin": false
+          "type": "Organization"
         },
         "description": "Ruby on Rails",
         "fork": false,
@@ -78,13 +77,7 @@
         "custom_properties": {},
         "organization": {
           "login": "rails",
-          "id": 4223,
-          "node_id": "MDEyOk9yZ2FuaXphdGlvbjQyMjM=",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/rails",
-          "type": "Organization",
-          "user_view_type": "public",
-          "site_admin": false
+          "type": "Organization"
         },
         "network_count": 22956,
         "subscribers_count": 2352
@@ -97,7 +90,611 @@
         "status": "404"
       }
     },
-    "https://api.github.com/repos/rails/rails/rules/branches/main?per_page=100": {
+    "https://api.github.com/repos/rails/rails/pulls/59180/commits?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "d1ef21959a7a7aef98c50bfdfc142f5bd88c781f",
+          "node_id": "C_kwDOACfMQ9oAKGQxZWYyMTk1OWE3YTdhZWY5OGM1MGJmZGZjMTQyZjViZDg4Yzc4MWY",
+          "commit": {
+            "author": {
+              "name": "Yasuo Honda",
+              "email": "yasuo.honda@gmail.com",
+              "date": "2026-10-18T23:45:58Z"
+            },
+            "committer": {
+              "name": "Yasuo Honda",
+              "email": "yasuo.honda@gmail.com",
+              "date": "2026-12-08T10:51:04Z"
+            },
+            "message": "Deprecate schema-qualified extension names in favor of `schema:`\n\nA PostgreSQL extension does not belong to a schema: it has an\nunqualified name [1], and the `SCHEMA` clause of `CREATE EXTENSION` only\npicks where its member objects go [2]. Encoding that as\n`enable_extension \"heroku_ext.pgcrypto\"` reads as if the extension were\na schema object like a table, so pass it as an option instead:\n\n    enable_extension \"pgcrypto\", schema: \"heroku_ext\"\n\nThe `:schema` option is quoted, as `create_schema` quotes it, and the\ndumper writes the name and the schema separately. A schema-qualified name\nstill generates the same SQL as before.\n\n`disable_extension` accepts `schema:` too, like `remove_column` accepts\na type: `DROP EXTENSION` takes no schema, so it is only used to enable\nthe extension again in that schema when the migration is reverted.\n\nMigrations and `db/schema.rb` files declaring version 8.1 or earlier\nkeep accepting the schema-qualified name without a warning.\n\n[1] https://www.postgresql.org/docs/18/extend-extensions.html\n[2] https://www.postgresql.org/docs/18/sql-createextension.html\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+            "tree": {
+              "sha": "7171febfa45b0f9a468f7864b5d79b50a0e39b1a",
+              "url": "https://api.github.com/repos/rails/rails/git/trees/7171febfa45b0f9a468f7864b5d79b50a0e39b1a"
+            },
+            "url": "https://api.github.com/repos/rails/rails/git/commits/d1ef21959a7a7aef98c50bfdfc142f5bd88c781f",
+            "comment_count": 0,
+            "verification": {
+              "verified": false,
+              "reason": "unsigned",
+              "signature": null,
+              "payload": null,
+              "verified_at": null
+            }
+          },
+          "url": "https://api.github.com/repos/rails/rails/commits/d1ef21959a7a7aef98c50bfdfc142f5bd88c781f",
+          "author": {
+            "login": "yahonda",
+            "type": "User"
+          },
+          "committer": {
+            "login": "yahonda",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "a3c233272eaf741d477888b087f30a861b1e8b91",
+              "url": "https://api.github.com/repos/rails/rails/commits/a3c233272eaf741d477888b087f30a861b1e8b91"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/rails/rails/pulls/59180/files?per_page=5": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/8514/pulls/59180/files?per_page=5&page=2",
+      "body": [
+        {
+          "sha": "8f2b285d1dd2373c36478bcc54893d0cf02d17e2",
+          "filename": "activerecord/CHANGELOG.md",
+          "status": "modified",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21
+        },
+        {
+          "sha": "69c5acc945a945920cb9f4b91393b5f3ebca32fe",
+          "filename": "activerecord/lib/active_record.rb",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3
+        },
+        {
+          "sha": "7c700714f15f71bc754ca3443fe7703bc78978fb",
+          "filename": "activerecord/lib/active_record/connection_adapters/postgresql/compatibility_behavior.rb",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8
+        },
+        {
+          "sha": "6f5b79a3252658d6d1c438a025d77d45664bf5d9",
+          "filename": "activerecord/lib/active_record/connection_adapters/postgresql/schema_dumper.rb",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 5,
+          "changes": 11
+        },
+        {
+          "sha": "adc9795f3be82c6619ae24e3ff1c24869c5b0c84",
+          "filename": "activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb",
+          "status": "modified",
+          "additions": 61,
+          "deletions": 8,
+          "changes": 69
+        }
+      ]
+    },
+    "https://api.github.com/repos/rails/rails/pulls/59180/reviews?per_page=5": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/8514/pulls/59180/reviews?per_page=5&page=2",
+      "body": [
+        {
+          "id": 6164324874,
+          "node_id": "PRR_kwDNIULPAAAAAW9sIgo",
+          "user": {
+            "login": "shrek-on-rails[bot]",
+            "type": "Bot"
+          },
+          "body": "| | Summary |\n|---|---------|\n| :white_check_mark: | **🎯 Problem** — The PR description provides a clear, well-motivated explanation (with a concrete past bug) for why dotted extension names are deprecated in favor of a schema: keyword, earning an excellent rating despite some verbosity. |\n| :white_check_mark: | **📝 Alignment** — The implementation closely matches the description across all major claims—deprecation warning, schema: option, quoting behavior, schema dumper changes, 8.1 compatibility, and documentation updates—with no omissions or phantom claims found. |\n| :white_check_mark: | **🧠 Correctness** — A minor (priority 2) issue was found where the deprecation warning suggests an incorrect schema: value for extension names with escaped double quotes in the schema portion, but this did not affect the overall \"correct\" grade. |\n| :white_check_mark: | **💬 Code Review** — The reviewer found the deprecation well-structured, with proper CHANGELOG entry, comprehensive tests, full documentation updates, correct deprecation pattern, and backward-compatibility handling, with no guideline violations. |\n| :white_check_mark: | **🦺 Safety** — The change is a standard, well-scoped deprecation with no CLAUDE.md files present, no new security risks (quoting is actually improved), preserved backward compatibility for 8.1-and-earlier migrations, and thorough tests and docs, making it safe to merge. |\n\n<details>\n<summary>Per-criterion details</summary>\n\nTo rebut, challenge or explain a finding, add it to the PR description under a **Notes for reviewers** heading. Shrek reads only the PR title, the description and the diff, so it never sees replies to its comments.\n\n### Problem\n\nThe PR opens with a clear, compelling motivation — the dotted notation misleadingly implies an extension belongs to a schema, with a concrete past bug (silent failure of disable_extension) as evidence — and explains why `schema:` maps better to PostgreSQL semantics plus the migration/schema-dump impact. It is long and somewhat verbose with lists of changes and quoted docs, but the 'why' is front-loaded and not buried, so it still reads as excellent rather than fluffy.\n\n### Alignment\n\nThe PR description's claims line up closely with the diff:\n\n1. **Deprecation of schema-qualified extension names**: The diff adds `extension_name_and_schema_sql` which detects a dotted extension name, extracts the schema, and emits a deprecation warning via `ActiveRecord.deprecator.warn`, matching the stated intent.\n\n2. **`schema:` option added to `enable_extension`/`disable_extension`**: Both methods are updated to accept a `schema:` keyword argument in `postgresql_adapter.rb`, consistent with the description's \"After\" example.\n\n3. **Schema dumper changes**: `schema_dumper.rb` now uses `extensions_with_schemas`, sorts by extension name (`sort_by(&:first)`), and emits `enable_extension \"name\", schema: \"schema\"` syntax — matching the description's claim about dump output and sort-order changes.\n\n4. **Quoting of `schema:`**: The new `extension_name_and_schema_sql` method calls `quote_schema_name(schema)` when an explicit `schema:` is passed, while preserving unquoted behavior for the deprecated dotted form — matching the explicit \"Other changes\" bullet about quoting and the claim that \"a schema-qualified name still generates the same SQL as before.\"\n\n5. **`disable_extension` accepts `schema:` only for inversion, not for the DROP SQL**: Confirmed in the adapter code (`_schema_sql` is discarded) and tested in `extension_migration_test.rb`.\n\n6. **Rails 8.1 and earlier compatibility**: `compatibility_behavior.rb` adds a new `V8_1` class that silences the deprecator for `enable_extension`/`disable_extension`, and `V7_0` now inherits from `V8_1` — matching the claim that older migrations keep working without a warning.\n\n7. **Guide additions**: `active_record_postgresql.md` gets a new \"Extensions\" section explaining `schema:` semantics, and `configuring.md` and `8_2_release_notes.md` get corresponding updates — matching the description.\n\n8. **CHANGELOG entry**: Added and consistent with the description's summary.\n\nNo significant behavioral changes appear to be omitted, and no phantom claims were found — every major point in the description (deprecation, schema: option, quoting, dumper sorting, 8.1 compatibility, guide updates) has a corresponding code change in the diff. Minor items like the `active_record.rb` doc-comment tweak are trivial and don't affect alignment.\n\n### Correctness\n\nThe PR introduces schema: for PostgreSQL extensions, deprecates dotted names, and updates schema dumping while preserving older migrations.\n\nFinding 1: [priority 2]\nLocation: activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb:924\n  Issue: The deprecation warning recommends an incorrect schema: value for quoted schema names containing escaped double quotes.\n  Why it breaks: For enable_extension '\"a\"\"b\".hstore', PostgreSQL interprets the schema as a\"b, but unquote_identifier only removes the surrounding quotes, leaving a\"\"b. Following the warning therefore targets a different schema and can fail with “schema does not exist.”\n\n#### Turns\nTurn 1: 1 finding(s) (grade: correct)\nTurn 2: 0 finding(s) (grade: correct)\n\n</details>\n\n<sub>Rate this comment 👍 / 👎 to help us improve 🙏</sub>",
+          "state": "COMMENTED",
+          "author_association": "NONE",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-03T05:46:45Z",
+          "commit_id": "b94be9a0b7213e26a140a6c2daac37b83be03c71"
+        },
+        {
+          "id": 6165195861,
+          "node_id": "PRR_kwDNIULPAAAAAW95bFU",
+          "user": {
+            "login": "shrek-on-rails[bot]",
+            "type": "Bot"
+          },
+          "body": "| | Summary |\n|---|---------|\n| :white_check_mark: | **🎯 Problem** — The PR description clearly motivates the change with a concrete historical bug and PostgreSQL documentation support, though it is somewhat long and includes boilerplate checklist content. |\n| :white_check_mark: | **📝 Alignment** — The description's claims align closely with the diff, accurately describing the new schema: option, deprecation warning, schema dumper changes, backward compatibility class, and documentation updates with no major omissions or phantom claims. |\n| :white_check_mark: | **🧠 Correctness** — No logical errors were found; focused probes confirmed correct quoting, legacy SQL handling, deprecation-warning suppression, and dump formatting, though full integration tests could not run due to missing dependencies. |\n| :white_check_mark: | **💬 Code Review** — No violations of Rails contributing guidelines were found; the PR follows coding conventions, includes comprehensive tests, proper documentation updates, a correctly formatted CHANGELOG entry, and a correctly implemented deprecation pattern. |\n| :white_check_mark: | **🦺 Safety** — The PR safely introduces a deprecation of schema-qualified extension names with proper SQL quoting, backward compatibility via a V8_1 compatibility class, comprehensive tests, and documentation, with no security-sensitive patterns involved. |\n\n<details>\n<summary>Per-criterion details</summary>\n\nTo rebut, challenge or explain a finding, add it to the PR description under a **Notes for reviewers** heading. Shrek reads only the PR title, the description and the diff, so it never sees replies to its comments.\n\n### Problem\n\nThe PR opens with a clear, well-argued motivation: the dotted notation falsely implies an extension belongs to a schema, with a concrete historical bug as evidence, plus PostgreSQL docs backing the rationale and an explanation of why `schema:` was chosen. It's long and includes a detailed changes list, but each section carries reasoning and migration impact rather than restating the diff, so the 'why' is never buried; slight deduction for verbosity and boilerplate checklist.\n\n### Alignment\n\nThe PR description's claims line up well with the diff:\n\n- It states that passing a schema-qualified extension name (e.g., `\"heroku_ext.pgcrypto\"`) to `enable_extension`/`disable_extension` is deprecated in favor of a `schema:` option — this matches the new `extension_name_and_schema_sql` private method in `postgresql_adapter.rb`, which detects dotted names, derives the schema, and issues an `ActiveRecord.deprecator.warn` with exactly the suggested replacement syntax.\n- It states `disable_extension` also accepts `schema:` to support reverting such migrations — confirmed by the `disable_extension(name, force: false, schema: nil)` signature and the compatibility/test additions (`DisableHstoreInSchema`, `test_disable_extension_migration_with_schema_...`).\n- It states the schema dumper is updated to emit `schema:` syntax, sorted by extension name rather than the dotted string, and gets name/schema pairs instead of splitting a string — matches `schema_dumper.rb`’s switch to `connection.extensions_with_schemas`, `sort_by(&:first)`, and the `, schema: ...` output.\n- It states the `schema:` option is quoted (follow-up to #59017) — matches `quote_schema_name(schema)` in `extension_name_and_schema_sql`.\n- It states Rails 8.1 and earlier compatibility keeps accepting the dotted form without deprecation warnings — matches the new `V8_1` compatibility class that silences the deprecator for `enable_extension`/`disable_extension`, with `V7_0` now inheriting from it.\n- It states the PostgreSQL guide gains an “Extensions” section explaining the concepts — confirmed by the added section in `active_record_postgresql.md`, plus the `configuring.md` and `8_2_release_notes.md` updates.\n- The CHANGELOG entry matches the summarized behavior change.\n\nThe diff also introduces a new public(ish) method `extensions_with_schemas` and reworks `extensions` to build on it, which is an implementation detail consistent with the description's claim that \"the dumper gets each extension's name and schema as a pair instead of splitting a dotted string.\" This is not explicitly named in the description but is a reasonable implementation detail supporting the stated behavior, not a separate undisclosed feature.\n\nNo major omissions, phantom claims, or scope mismatches were found. The description accurately reflects the extensive test and documentation changes as well as the core adapter/dumper logic changes.\n\n### Correctness\n\nThe PR deprecates schema-qualified extension names in favor of `schema:`, updates schema dumps, and preserves compatibility for older migrations.\n\nNo findings.\nAll changed blocks and relevant call paths were audited; focused Ruby probes passed for quoting, legacy SQL, warning suppression, and dump formatting. Full integration tests could not run because required dependencies are missing.\n\nFOUND_NEW: no\n\n</details>\n\n<sub>Rate this comment 👍 / 👎 to help us improve 🙏</sub>",
+          "state": "COMMENTED",
+          "author_association": "NONE",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-03T07:12:19Z",
+          "commit_id": "470da159a82f663de7a90023f475dbb84d5d815e"
+        },
+        {
+          "id": 6165516410,
+          "node_id": "PRR_kwDNIULPAAAAAW9-UHo",
+          "user": {
+            "login": "shrek-on-rails[bot]",
+            "type": "Bot"
+          },
+          "body": "| | Summary |\n|---|---------|\n| :white_check_mark: | **🎯 Problem** — The PR description clearly explains the motivating bug and migration path with before/after examples, making it an excellent, well-justified rationale for the deprecation. |\n| :white_check_mark: | **📝 Alignment** — The diff substantiates essentially every claim in the description (new schema: option, deprecation of dotted syntax, schema dump changes, quoting, docs), with only a minor undocumented but consistent addition to configuring.md. |\n| :white_check_mark: | **🧠 Correctness** — The implementation is logically correct overall, though one new minor documentation issue was found: a configuring.md statement overstates that extension installation schemas are always dumped regardless of dump_schemas, which isn't true when the schema matches the current schema. |\n| :white_check_mark: | **💬 Code Review** — No guideline violations were found across all 14 changed files; CHANGELOG, deprecation pattern, backward compatibility, tests, documentation, and coding conventions all follow Rails standards. |\n| :white_check_mark: | **🦺 Safety** — The change is a standard, well-tested framework deprecation with backward compatibility and no security-sensitive, dependency, or permission changes, making it safe to merge without further human review. |\n\n<details>\n<summary>Per-criterion details</summary>\n\nTo rebut, challenge or explain a finding, add it to the PR description under a **Notes for reviewers** heading. Shrek reads only the PR title, the description and the diff, so it never sees replies to its comments.\n\n### Problem\n\nThe description clearly explains the problem (extension names aren't schema-qualified in PostgreSQL, and the misleading notation caused a real bug where disable_extension silently failed), why it matters, and the proposed alternative with before/after examples. It is somewhat long with detail and documentation quotes, but the motivation is front-loaded and the supporting detail is genuinely relevant to a deprecation decision.\n\n### Alignment\n\nThe PR description's claims line up closely with the diff:\n\n- It states the schema is moved out of the extension name into a `schema:` option for both `enable_extension` and `disable_extension`. The diff adds `schema:` keyword args to both methods in `postgresql_adapter.rb`, and introduces `extension_name_and_schema_sql` to split a dotted name, with `disable_extension`'s `schema` not affecting the DROP SQL (as described: \"does not change what is dropped\").\n- It states the dotted/schema-qualified form is deprecated in the same release but kept working for 8.1-and-earlier migrations without a warning — this matches the new `V8_1` compatibility class in `compatibility_behavior.rb` that silences the deprecator, and the deprecation warning added in `extension_name_and_schema_sql`.\n- It states `db/schema.rb` is dumped with the new syntax, sorted by extension name — matches `schema_dumper.rb`'s `sort_by(&:first)` and the new `schema:` inspect output.\n- It states the `schema:` option is quoted like `create_schema` — matches `quote_schema_name(schema)` call.\n- It states the PostgreSQL guide gets an \"Extensions\" section — matches the new section added to `active_record_postgresql.md`.\n- Tests added (extension_migration_test.rb, postgresql_adapter_test.rb, schema_dumper_test.rb, command_recorder_test.rb) are consistent with testing deprecation warnings, schema quoting, and reversion behavior as described.\n- CHANGELOG and release notes entries match the described behavior change.\n\nMinor undocumented addition: `configuring.md` also received a short note about extensions being dumped regardless of `dump_schemas`, which is a reasonable documentation follow-on from the guide change and not a material omission given it's consistent with described behavior.\n\nNo phantom claims or scope mismatches were found; the diff substantiates every major claim in the description.\n\n### Correctness\n\nThe PR adds `schema:` for PostgreSQL extensions, deprecates schema-qualified names, and updates schema dumps while preserving older migration compatibility.\n\nFinding 1: [suggestion]\n  Location: guides/source/configuring.md:1367\n  Issue: The documentation incorrectly guarantees that extension installation schemas are dumped regardless of `dump_schemas`.\n  Why it breaks: With `current_schema = custom`, hstore installed in `custom`, and `dump_schemas = public`, `extensions_with_schemas` discards the schema because it matches the current schema; the dump contains only `enable_extension \"hstore\"`, without `create_schema \"custom\"`, contradicting the guarantee.\n\nAll changed blocks were audited. Isolated Ruby checks passed for SQL generation, schema dumping, and migration compatibility; full Rails tests were unavailable because dependencies are missing.\n\nFOUND_NEW: yes\n\n</details>\n\n<sub>Rate this comment 👍 / 👎 to help us improve 🙏</sub>",
+          "state": "COMMENTED",
+          "author_association": "NONE",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-03T07:41:36Z",
+          "commit_id": "470da159a82f663de7a90023f475dbb84d5d815e"
+        },
+        {
+          "id": 6165711021,
+          "node_id": "PRR_kwDNIULPAAAAAW-BSK0",
+          "user": {
+            "login": "shrek-on-rails[bot]",
+            "type": "Bot"
+          },
+          "body": "| | Summary |\n|---|---------|\n| :white_check_mark: | **🎯 Problem** — The description clearly explains the schema-qualification bug being fixed, its real-world impact, and the proposed API change with before/after examples, backed by upstream documentation. |\n| :white_check_mark: | **📝 Alignment** — The diff fully matches the description, correctly implementing the new schema: option, the deprecation warning, 8.1 backward-compatibility exemption, sorted schema dump output, and corresponding documentation and CHANGELOG updates. |\n| :white_check_mark: | **🧠 Correctness** — No logical errors were found after reviewing quoting, legacy SQL handling, dump ordering, and command inversion, though full integration tests could not be run due to missing PostgreSQL/gems. |\n| :white_check_mark: | **💬 Code Review** — No violations of the Rails contributing guide were found; the PR includes a proper CHANGELOG entry, a correct deprecation cycle with backward compatibility, extensive tests, thorough documentation updates, and consistent coding style. |\n| :white_check_mark: | **🦺 Safety** — The PR is a well-tested, low-risk deprecation that preserves backward compatibility, introduces no new dependencies or security-sensitive changes, and modifies no CLAUDE.md files. |\n\n<details>\n<summary>Per-criterion details</summary>\n\nTo rebut, challenge or explain a finding, add it to the PR description under a **Notes for reviewers** heading. Shrek reads only the PR title, the description and the diff, so it never sees replies to its comments.\n\n### Problem\n\nThe description clearly explains the problem (extension names aren't schema-qualified in PostgreSQL, and the misleading notation caused a real bug where disable_extension silently failed), why it matters, and the proposed API change with before/after examples. It's somewhat long with a detail section, but the content is substantive and backed by upstream documentation rather than restating the diff.\n\n### Alignment\n\nThe diff implements exactly what the description claims:\n\n1. `enable_extension`/`disable_extension` now accept a `schema:` option (confirmed in `postgresql_adapter.rb`), with the schema quoted via `quote_schema_name` as the description states.\n2. Passing a schema-qualified name (e.g., `\"heroku_ext.pgcrypto\"`) is deprecated with a warning suggesting the new syntax, matching `extension_name_and_schema_sql`'s `ActiveRecord.deprecator.warn` call and the various deprecation tests.\n3. Migrations/schema.rb files for 8.1 or earlier are explicitly exempted from the warning via the new `V8_1` compatibility behavior class that silences the deprecator — matching the \"accepts it without a warning\" claim, and tested in `extension_migration_test.rb`.\n4. `db/schema.rb` dump now uses the new `schema:` syntax and sorts by extension name (`@extensions.sort_by(&:first)`), matching \"sorted by extension name\" claim and schema dumper tests.\n5. `disable_extension` accepting `schema:` so reverts work correctly is implemented and tested (`test_disable_extension_migration_with_schema_drops_by_name_and_reverts_into_the_schema`).\n6. The guides changes add an \"Extensions\" section to `active_record_postgresql.md` as stated, plus consistent updates to `configuring.md` and the 8.2 release notes — reasonable extensions of the stated guide update, not contradicting the description.\n7. CHANGELOG entry matches the described behavior change.\n\nNo material omissions or phantom claims were found; the supporting test changes (command_recorder_test, schema_dumper_test, postgresql_adapter_test, extension_schema_dump_test, schema_test) all align with the stated feature and deprecation behavior. The description's technical claims (schema not being a name qualifier, same SQL generated, `:schema` quoting, revert support) are all borne out in the diff.\n\nOverall, the description accurately and comprehensively reflects the diff's substantive changes.\n\n### Correctness\n\nThe PR adds `schema:` for PostgreSQL extensions, deprecates schema-qualified names, preserves older migration compatibility, and updates schema dumps and documentation.\n\nNo findings.\nReviewed every changed block and traced migration rollback and compatibility handling; isolated checks passed for quoting, legacy SQL preservation, dump ordering, and command inversion. Full integration tests were unavailable because required gems and PostgreSQL are missing.\n\nFOUND_NEW: no\n\n</details>\n\n<sub>Rate this comment 👍 / 👎 to help us improve 🙏</sub>",
+          "state": "COMMENTED",
+          "author_association": "NONE",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-03T07:58:04Z",
+          "commit_id": "f5e25ef6399254865001f3ea38b681f56db68655"
+        },
+        {
+          "id": 6208658081,
+          "node_id": "PRR_kwDNIULPAAAAAXIQmqE",
+          "user": {
+            "login": "shrek-on-rails[bot]",
+            "type": "Bot"
+          },
+          "body": "| | Summary |\n|---|---------|\n| :white_check_mark: | **🎯 Problem** — The description clearly explains the real bug motivating the change and provides a solid migration/backward-compatibility path, with relevant supporting detail rather than diff restatement. |\n| :white_check_mark: | **📝 Alignment** — The diff fully matches the description, correctly implementing the new `schema:` option, deprecation of dotted names, 8.1 compatibility silencing, schema dump formatting/sorting, and documentation updates with no significant omissions or unsupported claims. |\n| :white_check_mark: | **🧠 Correctness** — No logical errors were found after tracing migration reversal, compatibility dispatch, and schema dumping, with isolated Ruby checks passing, though full Rails tests could not run due to missing gems like `pg`. |\n| :white_check_mark: | **💬 Code Review** — A thorough review against the Rails contributing guide found no violations, noting a well-crafted CHANGELOG entry, comprehensive tests, updated documentation, and a proper deprecation cycle, so no comments were raised. |\n| :white_check_mark: | **🦺 Safety** — The PR is a standard, well-structured Rails deprecation change with backward compatibility, thorough test coverage, proper SQL quoting, and no security-sensitive or external dependency changes, making it safe to merge without human review. |\n\n<details>\n<summary>Per-criterion details</summary>\n\nTo rebut, challenge or explain a finding, add it to the PR description under a **Notes for reviewers** heading. Shrek reads only the PR title, the description and the diff, so it never sees replies to its comments.\n\n### Problem\n\nThe description clearly explains the problem (extensions aren't schema objects, the dotted notation misled even the maintainer and caused a real bug where disable_extension silently failed), why the change matters, and the migration path with backward compatibility. It's somewhat long with detailed bullet points and PostgreSQL doc quotes, but the motivation is front-loaded and the supporting detail is relevant rather than restating the diff.\n\n### Alignment\n\nThe diff implements exactly what the description claims:\n\n- `enable_extension`/`disable_extension` now accept a `schema:` option that maps to the `SCHEMA` clause of `CREATE EXTENSION` (see `postgresql_adapter.rb`), matching the described before/after example.\n- The dotted schema-qualified name is still parsed and produces the same SQL (via `extension_name_and_schema_sql`), but now triggers a deprecation warning, matching \"A schema-qualified name still generates the same SQL as before\" and \"deprecates the dotted form.\"\n- `compatibility_behavior.rb` adds overrides for `V8_1` that silence the deprecator for `enable_extension`/`disable_extension`, matching \"Migrations and db/schema.rb files for Rails 8.1 or earlier accept it without a warning,\" which is also verified by the added tests (`EnableSchemaQualifiedHstoreOn8_1`, etc.).\n- `schema_dumper.rb` now dumps using `name, schema:` syntax and sorts by extension name (`sort_by(&:first)`), matching \"db/schema.rb is dumped with the new syntax and sorted by extension name.\"\n- `quote_schema_name` is used for the `schema:` value in `enable_extension`, matching \"The schema: option is quoted, as create_schema quotes it.\"\n- `disable_extension` accepts `schema:` purely for revert purposes (does not affect what is dropped), matching the description and tests (`test_invert_enable_extension_with_schema`, `DisableHstoreInSchema`).\n- The guides changes add an \"Extensions\" section to `active_record_postgresql.md` and update `configuring.md`, matching \"The PostgreSQL guide gets an 'Extensions' section.\"\n- CHANGELOG and release notes entries align with the stated behavior.\n\nNo significant omissions or phantom claims were found; the added `extensions_with_schemas` method is a reasonable implementation detail supporting the described behavior change and doesn't contradict the description. Overall the description accurately reflects the diff's substantive changes.\n\n### Correctness\n\nThe PR adds a quoted `schema:` option for PostgreSQL extensions, deprecates dotted names with compatibility for older migrations, and updates schema dumps and documentation.\n\nNo findings.\nReviewed every changed block and traced migration reversal, compatibility dispatch, and schema dumping. Isolated Ruby checks passed for SQL generation, legacy syntax, quoting, sorting, and schema filtering. Full Rails tests could not run because required gems, including `pg`, are missing.\n\nFOUND_NEW: no\n\n</details>\n\n<sub>Rate this comment 👍 / 👎 to help us improve 🙏</sub>",
+          "state": "COMMENTED",
+          "author_association": "NONE",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-06T05:10:10Z",
+          "commit_id": "7c7164c2c6133a8132f61ebca590184fb8cfa2f3"
+        }
+      ]
+    },
+    "https://api.github.com/repos/rails/rails/pulls/60238/commits?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "76928d308928a99d02d3a495f325d5b7e689d33c",
+          "node_id": "C_kwDOCNDCfdoAKDc2OTI4ZDMwODkyOGE5OWQwMmQzYTQ5NWYzMjVkNWI3ZTY4OWQzM2M",
+          "commit": {
+            "author": {
+              "name": "Kensuke Yanase",
+              "email": "kirie115@gmail.com",
+              "date": "2026-12-08T12:25:07Z"
+            },
+            "committer": {
+              "name": "Kensuke Yanase",
+              "email": "kirie115@gmail.com",
+              "date": "2026-12-08T12:25:07Z"
+            },
+            "message": "Mark collector as non-retryable when visiting Arel::Nodes::Lock\n\nArel::Visitors::ToSql#visit_Arel_Nodes_Lock appends the lock clause string directly to the collector when given a symbol lock strength (introduced in #58260), leaving collector.retryable as true. String and boolean lock values go through visit_Arel_Nodes_SqlLiteral and mark the collector non-retryable.\n\nSet collector.retryable = false in visit_Arel_Nodes_Lock so symbol lock strengths are marked non-retryable consistently with SQL literal locks and DML statements.",
+            "tree": {
+              "sha": "4361080611b6d37844ae88f2164e1b1c0d05eb4b",
+              "url": "https://api.github.com/repos/rails/rails/git/trees/4361080611b6d37844ae88f2164e1b1c0d05eb4b"
+            },
+            "url": "https://api.github.com/repos/rails/rails/git/commits/76928d308928a99d02d3a495f325d5b7e689d33c",
+            "comment_count": 0,
+            "verification": {
+              "verified": false,
+              "reason": "unsigned",
+              "signature": null,
+              "payload": null,
+              "verified_at": null
+            }
+          },
+          "url": "https://api.github.com/repos/rails/rails/commits/76928d308928a99d02d3a495f325d5b7e689d33c",
+          "author": {
+            "login": "ken3ypa",
+            "type": "User"
+          },
+          "committer": {
+            "login": "ken3ypa",
+            "type": "User"
+          },
+          "parents": [
+            {
+              "sha": "5d7ab8cd43392bad8a89973e0082fb5d285b4d32",
+              "url": "https://api.github.com/repos/rails/rails/commits/5d7ab8cd43392bad8a89973e0082fb5d285b4d32"
+            }
+          ]
+        }
+      ]
+    },
+    "https://api.github.com/repos/rails/rails/pulls/60238/files?per_page=5": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "5bb607cc145e38bee3461e1f97f699cb37b0ccee",
+          "filename": "activerecord/lib/arel/visitors/to_sql.rb",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1
+        },
+        {
+          "sha": "43aa07f44289ede5606e06b8dddffd98c72a66f1",
+          "filename": "activerecord/test/cases/arel/visitors/to_sql_test.rb",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9
+        }
+      ]
+    },
+    "https://api.github.com/repos/rails/rails/pulls/60238/reviews?per_page=5": {
+      "status": 200,
+      "body": []
+    },
+    "https://api.github.com/repos/rails/rails/pulls?base=main&direction=desc&per_page=5&sort=updated&state=closed": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/8514/pulls?base=main&direction=desc&per_page=5&sort=updated&state=closed&page=2",
+      "body": [
+        {
+          "url": "https://api.github.com/repos/rails/rails/pulls/43500",
+          "id": 762867588,
+          "node_id": "PR_kwDNIULOLXhvhA",
+          "number": 43500,
+          "state": "closed",
+          "locked": false,
+          "title": "Adapter specific advisory lock (support for PostgreSQL per schema locking)",
+          "user": {
+            "login": "leshik",
+            "type": "User"
+          },
+          "body": "### Summary\r\n\r\nThis is to revive #40251.\r\n\r\nFor PostgreSQL, the migrator should use both database and schema when creating a lock so concurrent migrations can be executed across schemas (e.g. `parallel_migration_threads` option in `apartment` gem).\r\n\r\n### Other Information\r\n\r\nThe main issue with #40251 was introducing PostgreSQL-specific logic to the migrator. This pull moves lock_id generation logic to the abstract adapter. It allows creation of adapter-specific `generate_advisory_lock_id` methods.\r\n\r\nFor example, in case of PostgreSQL `pg_try_advisory_lock()` function can accept either single signed 64-bit integer lock argument, or two signed 32-bit integers. The latter is a perfect case for using it with PostgreSQL schemas.\r\n\r\n/cc @eileencodes @tgxworld @marksiemers\r\n\r\nRef #31627\r\nRef influitive/apartment#506\r\nRef rails-on-services/apartment#147\r\nRef rails-on-services/apartment#149",
+          "created_at": "2021-10-21T03:19:42Z",
+          "updated_at": "2026-12-08T13:36:46Z",
+          "closed_at": "2026-12-08T13:36:46Z",
+          "merged_at": null,
+          "merge_commit_sha": null,
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 107191,
+              "node_id": "MDU6TGFiZWwxMDcxOTE=",
+              "url": "https://api.github.com/repos/rails/rails/labels/activerecord",
+              "name": "activerecord",
+              "color": "0b02e1",
+              "default": false,
+              "description": null,
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "leshik:adapter-specific_advisory_lock",
+            "ref": "adapter-specific_advisory_lock",
+            "sha": "d90449ced88f76142bf0a849f16b7d7a0441471e",
+            "user": {
+              "login": "leshik",
+              "type": "User"
+            },
+            "repo": {
+              "full_name": "leshik/rails",
+              "fork": true
+            }
+          },
+          "base": {
+            "label": "rails:main",
+            "ref": "main",
+            "sha": "f8974286dab4ca09bec96734b2f41a1d08cc4021",
+            "user": {
+              "login": "rails",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "rails/rails",
+              "fork": false
+            }
+          },
+          "author_association": "NONE",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/rails/rails/pulls/59288",
+          "id": 4977088257,
+          "node_id": "PR_kwDNIULPAAAAASioVwE",
+          "number": 59288,
+          "state": "closed",
+          "locked": false,
+          "title": "Write db/schema.rb atomically in DatabaseTasks.dump_schema",
+          "user": {
+            "login": "andrewfader",
+            "type": "User"
+          },
+          "body": "### Motivation / Background\n\n`DatabaseTasks.dump_schema` opens `db/schema.rb` with `File.open(filename, \"w:utf-8\")`, which truncates it, and then streams the dump into it. While the dump runs, another process loading the schema (e.g. `db:schema:load` or `db:test:prepare`) can read an empty or half-written file, and a dump that raises partway leaves the truncated file behind.\n\n### Detail\n\nThe Ruby schema is now written with `File.atomic_write`, the same way the schema cache dump already is. Readers see either the previous file or the complete new one, and a failed dump leaves the existing file untouched.\n\nAdded a test that a dump raising partway keeps the previous `schema.rb` and leaves no temp file behind.\n\n### Checklist\n\n* [x] This Pull Request is related to one change. Unrelated changes should be opened in separate PRs.\n* [x] Commit message has a detailed description of what changed and why. If this PR fixes a related issue include it in the commit message. Ex: `[Fix #issue-number]`\n* [x] Tests are added or updated if you fix a bug or add a feature.\n* [x] CHANGELOG files are updated for the changed libraries if there is a behavior change or additional feature. Minor bug fixes and documentation changes should not be included.\n\n\n",
+          "created_at": "2026-10-23T02:51:58Z",
+          "updated_at": "2026-12-08T13:06:28Z",
+          "closed_at": "2026-12-08T13:06:28Z",
+          "merged_at": null,
+          "merge_commit_sha": null,
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 107191,
+              "node_id": "MDU6TGFiZWwxMDcxOTE=",
+              "url": "https://api.github.com/repos/rails/rails/labels/activerecord",
+              "name": "activerecord",
+              "color": "0b02e1",
+              "default": false,
+              "description": null,
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "andrewfader:atomic-schema-dump",
+            "ref": "atomic-schema-dump",
+            "sha": "bd066eb23bae391abb4b2e15119cfb757b2e4ad3",
+            "user": {
+              "login": "andrewfader",
+              "type": "User"
+            },
+            "repo": {
+              "full_name": "andrewfader/rails",
+              "fork": true
+            }
+          },
+          "base": {
+            "label": "rails:main",
+            "ref": "main",
+            "sha": "2e299253f942ab94041cc6f210ac9d33884c210d",
+            "user": {
+              "login": "rails",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "rails/rails",
+              "fork": false
+            }
+          },
+          "author_association": "CONTRIBUTOR",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/rails/rails/pulls/60238",
+          "id": 5712550302,
+          "node_id": "PR_kwDNIULPAAAAAVR-mZ4",
+          "number": 60238,
+          "state": "closed",
+          "locked": false,
+          "title": "Mark collector as non-retryable when visiting Arel::Nodes::Lock",
+          "user": {
+            "login": "ken3ypa",
+            "type": "User"
+          },
+          "body": "### Motivation / Background\n\n`Arel::Visitors::ToSql#visit_Arel_Nodes_Lock` appends the lock clause string directly to the collector when given a symbol lock strength (added in #58260), leaving `collector.retryable` as `true`.\n\nString and boolean lock values (`lock(true)`, `lock(\"FOR UPDATE\")`) go through `visit_Arel_Nodes_SqlLiteral` and mark the collector non-retryable, so symbol lock strengths such as `lock(:update)` or `lock(:share)` behave inconsistently and remain retryable.\n\n### Detail\n\nSet `collector.retryable = false` in `Arel::Visitors::ToSql#visit_Arel_Nodes_Lock` and add a test in `activerecord/test/cases/arel/visitors/to_sql_test.rb`.\n\n### Additional information\n\nFollow-up to #58260.\n\n### Checklist\n\nBefore submitting the PR make sure the following are checked:\n\n* [x] This Pull Request is related to one change. Unrelated changes should be opened in separate PRs.\n* [x] Commit message has a detailed description of what changed and why. If this PR fixes a related issue include it in the commit message. Ex: `[Fix #issue-number]`\n* [x] Tests are added or updated if you fix a bug or add a feature.\n* [x] CHANGELOG files are updated for the changed libraries if there is a behavior change or additional feature. Minor bug fixes and documentation changes should not be included.\n",
+          "created_at": "2026-12-08T12:30:03Z",
+          "updated_at": "2026-12-08T12:49:57Z",
+          "closed_at": "2026-12-08T12:49:56Z",
+          "merged_at": "2026-12-08T12:49:56Z",
+          "merge_commit_sha": "5a40ffd10342d1f01682c46600594f42f0ca81bb",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 107191,
+              "node_id": "MDU6TGFiZWwxMDcxOTE=",
+              "url": "https://api.github.com/repos/rails/rails/labels/activerecord",
+              "name": "activerecord",
+              "color": "0b02e1",
+              "default": false,
+              "description": null,
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "ken3ypa:fix/arel-lock-non-retryable",
+            "ref": "fix/arel-lock-non-retryable",
+            "sha": "76928d308928a99d02d3a495f325d5b7e689d33c",
+            "user": {
+              "login": "ken3ypa",
+              "type": "User"
+            },
+            "repo": {
+              "full_name": "ken3ypa/rails",
+              "fork": true
+            }
+          },
+          "base": {
+            "label": "rails:main",
+            "ref": "main",
+            "sha": "5d7ab8cd43392bad8a89973e0082fb5d285b4d32",
+            "user": {
+              "login": "rails",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "rails/rails",
+              "fork": false
+            }
+          },
+          "author_association": "CONTRIBUTOR",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/rails/rails/pulls/59180",
+          "id": 4914446999,
+          "node_id": "PR_kwDNIULPAAAAASTsgpc",
+          "number": 59180,
+          "state": "closed",
+          "locked": false,
+          "title": "Deprecate schema-qualified extension names in favor of `schema:`",
+          "user": {
+            "login": "yahonda",
+            "type": "User"
+          },
+          "body": "### Motivation / Background\n\nSince Rails 7.1, `enable_extension` accepts a schema as part of the extension name:\n\n```ruby\nenable_extension \"heroku_ext.pgcrypto\"\n```\n\nThis reads like a schema-qualified table name, but an extension is not a schema object: it has an unqualified name and does not exist within any schema. Only its member objects belong to a schema, and the schema in this name only says where they go.\n\nThe notation misled me too. When I merged #46894, which added it, I did not notice that `disable_extension` could not handle it: it issued `DROP EXTENSION IF EXISTS \"heroku_ext.pgcrypto\"`, which matches no extension, so reverting such a migration silently left the extension in place until #52452 fixed it. I think Rails should make it clear that an extension does not belong to a schema.\n\n### Detail\n\nThis Pull Request moves the schema out of the extension name into a `schema:` option, and deprecates the dotted form in the same release:\n\n```ruby\n# Before (deprecated)\nenable_extension \"heroku_ext.pgcrypto\"\n\n# After\nenable_extension \"pgcrypto\", schema: \"heroku_ext\"\n```\n\n`schema:` maps to the `SCHEMA` clause of [`CREATE EXTENSION`](https://www.postgresql.org/docs/18/sql-createextension.html), which is an option of the command, not part of the extension name.\n\n* `db/schema.rb` is dumped with the new syntax and sorted by extension name, so the next `db:schema:dump` rewrites the `enable_extension` lines of extensions installed in another schema.\n* A schema-qualified name still generates the same SQL as before. Migrations and `db/schema.rb` files for Rails 8.1 or earlier accept it without a warning.\n* The `schema:` option is quoted, as `create_schema` quotes it. This is the follow-up mentioned in https://github.com/rails/rails/pull/59017#issuecomment-6157292092.\n* `disable_extension` also accepts `schema:`, so that a migration using it in `change` can be reverted. Like the type passed to `remove_column`, it does not change what is dropped.\n* The PostgreSQL guide gets an \"Extensions\" section.\n\n### Additional information\n\n<!-- Provide additional information such as benchmarks, references to other repositories, or alternative solutions. -->\n\nFrom [Packaging Related Objects into an Extension](https://www.postgresql.org/docs/18/extend-extensions.html) in the PostgreSQL 18 documentation:\n\n> Another important point is that schemas can belong to extensions, but not vice versa: an extension as such has an unqualified name and does not exist “within” any schema. The extension's member objects, however, will belong to schemas whenever appropriate for their object types.\n\nFrom [CREATE EXTENSION](https://www.postgresql.org/docs/18/sql-createextension.html), on the `schema_name` parameter of the `SCHEMA` clause:\n\n> The name of the schema in which to install the extension's objects, given that the extension allows its contents to be relocated.\n\n### Checklist\n\nBefore submitting the PR make sure the following are checked:\n\n* [x] This Pull Request is related to one change. Unrelated changes should be opened in separate PRs.\n* [x] Commit message has a detailed description of what changed and why. If this PR fixes a related issue include it in the commit message. Ex: `[Fix #issue-number]`\n* [x] Tests are added or updated if you fix a bug or add a feature.\n* [x] CHANGELOG files are updated for the changed libraries if there is a behavior change or additional feature. Minor bug fixes and documentation changes should not be included.\n\n",
+          "created_at": "2026-10-19T01:13:30Z",
+          "updated_at": "2026-12-08T12:24:45Z",
+          "closed_at": "2026-12-08T11:06:44Z",
+          "merged_at": "2026-12-08T11:06:44Z",
+          "merge_commit_sha": "5d7ab8cd43392bad8a89973e0082fb5d285b4d32",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 107191,
+              "node_id": "MDU6TGFiZWwxMDcxOTE=",
+              "url": "https://api.github.com/repos/rails/rails/labels/activerecord",
+              "name": "activerecord",
+              "color": "0b02e1",
+              "default": false,
+              "description": null,
+              "archived_at": null,
+              "archived_by": null
+            },
+            {
+              "id": 150377,
+              "node_id": "MDU6TGFiZWwxNTAzNzc=",
+              "url": "https://api.github.com/repos/rails/rails/labels/docs",
+              "name": "docs",
+              "color": "02d7e1",
+              "default": false,
+              "description": null,
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "yahonda:deprecate-schema-qualified-extension-name",
+            "ref": "deprecate-schema-qualified-extension-name",
+            "sha": "d1ef21959a7a7aef98c50bfdfc142f5bd88c781f",
+            "user": {
+              "login": "yahonda",
+              "type": "User"
+            },
+            "repo": {
+              "full_name": "yahonda/rails",
+              "fork": true
+            }
+          },
+          "base": {
+            "label": "rails:main",
+            "ref": "main",
+            "sha": "a3c233272eaf741d477888b087f30a861b1e8b91",
+            "user": {
+              "login": "rails",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "rails/rails",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/rails/rails/pulls/60222",
+          "id": 5707586566,
+          "node_id": "PR_kwDNIULPAAAAAVQy3AY",
+          "number": 60222,
+          "state": "closed",
+          "locked": false,
+          "title": "Annotate more predicates in AS",
+          "user": {
+            "login": "fxn",
+            "type": "User"
+          },
+          "body": "Annotates a bunch of predicates in AS that today return singletons.",
+          "created_at": "2026-12-08T07:10:28Z",
+          "updated_at": "2026-12-08T07:49:49Z",
+          "closed_at": "2026-12-08T07:49:47Z",
+          "merged_at": "2026-12-08T07:49:47Z",
+          "merge_commit_sha": "a3c233272eaf741d477888b087f30a861b1e8b91",
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "labels": [
+            {
+              "id": 107194,
+              "node_id": "MDU6TGFiZWwxMDcxOTQ=",
+              "url": "https://api.github.com/repos/rails/rails/labels/activesupport",
+              "name": "activesupport",
+              "color": "FC9300",
+              "default": false,
+              "description": null,
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "milestone": null,
+          "draft": false,
+          "head": {
+            "label": "rails:fxn/bool",
+            "ref": "fxn/bool",
+            "sha": "fbb526ad381641bd9d2afd42deb2e9db176ee361",
+            "user": {
+              "login": "rails",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "rails/rails",
+              "fork": false
+            }
+          },
+          "base": {
+            "label": "rails:main",
+            "ref": "main",
+            "sha": "0df740ad95a0191e33975f71255f86e140f32fee",
+            "user": {
+              "login": "rails",
+              "type": "Organization"
+            },
+            "repo": {
+              "full_name": "rails/rails",
+              "fork": false
+            }
+          },
+          "author_association": "MEMBER",
+          "auto_merge": null,
+          "assignee": null,
+          "active_lock_reason": null
+        }
+      ]
+    },
+    "https://api.github.com/repos/rails/rails/rules/branches/main?per_page=5": {
       "status": 200,
       "body": [
         {
@@ -246,6 +843,220 @@
         "updated_at": "2025-01-19T20:37:47.751-05:00",
         "current_user_can_bypass": "never"
       }
+    },
+    "https://api.github.com/repositories/8514/pulls/59180/files?per_page=5&page=2": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/8514/pulls/59180/files?per_page=5&page=3",
+      "body": [
+        {
+          "sha": "bcaaf04bea55b287fb50f54483d340ca61116448",
+          "filename": "activerecord/test/cases/adapters/postgresql/extension_migration_test.rb",
+          "status": "modified",
+          "additions": 145,
+          "deletions": 1,
+          "changes": 146
+        },
+        {
+          "sha": "a1c89e19a4fe413e8ce4dc9d75ae9f12b1409b63",
+          "filename": "activerecord/test/cases/adapters/postgresql/extension_schema_dump_test.rb",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5,
+          "changes": 10
+        },
+        {
+          "sha": "ecc7f039022db6e2097ecdac611486005b879309",
+          "filename": "activerecord/test/cases/adapters/postgresql/postgresql_adapter_test.rb",
+          "status": "modified",
+          "additions": 105,
+          "deletions": 1,
+          "changes": 106
+        },
+        {
+          "sha": "2220ce6822432da891d1499bbfb9be8bb5b96d72",
+          "filename": "activerecord/test/cases/adapters/postgresql/schema_test.rb",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2
+        },
+        {
+          "sha": "6b718c2023c65926d2bf0a3e2fafd971a14447c8",
+          "filename": "activerecord/test/cases/migration/command_recorder_test.rb",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7
+        }
+      ]
+    },
+    "https://api.github.com/repositories/8514/pulls/59180/files?per_page=5&page=3": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "1c323a1bf68f81d04bd46c3102bc24eb7f52c6af",
+          "filename": "activerecord/test/cases/schema_dumper_test.rb",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 6,
+          "changes": 22
+        },
+        {
+          "sha": "60aba993805d1cf7d3501ad41a17b6cd6aca136c",
+          "filename": "guides/source/8_2_release_notes.md",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4
+        },
+        {
+          "sha": "9e3a6d3aa01e3fcb41f7a839faf6e2901704f961",
+          "filename": "guides/source/active_record_postgresql.md",
+          "status": "modified",
+          "additions": 85,
+          "deletions": 0,
+          "changes": 85
+        },
+        {
+          "sha": "3bc83a4ffaf6a78ed5f81242378795cd88a65bf0",
+          "filename": "guides/source/configuring.md",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6
+        }
+      ]
+    },
+    "https://api.github.com/repositories/8514/pulls/59180/reviews?per_page=5&page=2": {
+      "status": 200,
+      "next_url": "https://api.github.com/repositories/8514/pulls/59180/reviews?per_page=5&page=3",
+      "body": [
+        {
+          "id": 6214642648,
+          "node_id": "PRR_kwDNIULPAAAAAXJr69g",
+          "user": {
+            "login": "shrek-on-rails[bot]",
+            "type": "Bot"
+          },
+          "body": "| | Summary |\n|---|---------|\n| :white_check_mark: | **🎯 Problem** — The description clearly states the real-world problem (misleading, bug-causing notation), justifies the fix with PostgreSQL docs, and explains why the breaking change can't follow a standard deprecation cycle, with only minor boilerplate/verbosity detracting. |\n| :white_check_mark: | **📝 Alignment** — The description's claims closely match the diff across the adapter, schema dumper, compatibility shim, documentation, and tests, with no significant omissions or unsupported claims found. |\n| :white_check_mark: | **🧠 Correctness** — No logical errors found; manual tracing and isolated checks of SQL generation, quoting, migration compatibility, and schema dumping all passed, though the full test suite could not be run due to missing dependencies. |\n| :white_check_mark: | **💬 Code Review** — Reviewer found the PR well-structured and thorough, flagging only a non-blocking note that the `extensions` method's return value changes without a framework default, which the author already acknowledged and justified. |\n| :white_check_mark: | **🦺 Safety** — Deemed safe to merge as a standard, well-tested Rails deprecation cycle with backward compatibility shims, no new dependencies, and no security-sensitive patterns introduced. |\n\n<details>\n<summary>Per-criterion details</summary>\n\nTo rebut, challenge or explain a finding, add it to the PR description under a **Notes for reviewers** heading. Shrek reads only the PR title, the description and the diff, so it never sees replies to its comments.\n\n### Problem\n\nThe description leads with a clear problem statement and real-world impact (misleading notation that caused a silent bug in disable_extension), cites PostgreSQL docs as justification, and explains the breaking change and why no deprecation cycle is feasible. It's long, but the length comes from genuinely necessary design rationale rather than restating the diff; slight deduction for boilerplate checklist and some verbosity.\n\n### Alignment\n\nThe PR description's claims map closely to the diff:\n\n- Adding `schema:` option to `enable_extension`/`disable_extension` and deprecating schema-qualified names is implemented in `postgresql_adapter.rb` via `extension_name_and_schema_sql`, which also emits the described deprecation warning.\n- The dumper changes (`schema_dumper.rb`) write `enable_extension \"name\", schema: \"schema\"`, sorted by extension name, matching \"db/schema.rb is dumped with the new syntax and sorted by extension name.\"\n- Backward compatibility for Rails 8.1 and earlier migrations/schema dumps without deprecation warnings is implemented in `compatibility_behavior.rb` by silencing the deprecator for `V8_1` and earlier, matching the claim \"Migrations and db/schema.rb files for Rails 8.1 or earlier accept it without a warning.\"\n- `schema:` being quoted matches the `quote_schema_name` call in `enable_extension`.\n- `disable_extension` accepting `schema:` for revert purposes matches the new `schema:` kwarg and the command_recorder_test demonstrating invertibility.\n- `PostgreSQLAdapter#extensions` now returning unqualified names only (with the new `extensions_with_schemas` method added for internal/dumper use) matches the described breaking change without deprecation cycle, and is documented in the CHANGELOG and release notes.\n- The PostgreSQL guide gains an \"Extensions\" section, matching the diff to `active_record_postgresql.md`.\n\nNo significant omissions or phantom claims were found; the various test file changes (adapter tests, migration tests, schema dumper tests, command recorder tests) are consistent with and support the stated changes. The configuring.md addition about extensions being dumped regardless of `dump_schemas` reflects documentation of existing adjacent behavior, consistent with the extension-handling changes, and isn't contradicted by the description.\n\nOverall, the description accurately and comprehensively reflects the diff's substantive changes.\n\n### Correctness\n\nThe PR adds the PostgreSQL extension `schema:` option, deprecates schema-qualified names, preserves older migration compatibility, and updates schema dumping and documentation.\n\nNo findings.\n\nReviewed every changed block and traced migration reversal and schema dumping. Isolated Ruby checks passed for SQL generation, quoting, legacy syntax, dump ordering, schema filtering, and reversal options. The full Rails suite could not run because dependencies are missing.\n\nFOUND_NEW: no\n\n</details>\n\n<sub>Rate this comment 👍 / 👎 to help us improve 🙏</sub>",
+          "state": "COMMENTED",
+          "author_association": "NONE",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-07T01:51:18Z",
+          "commit_id": "3e5a9b7ae3147fb9b86c1eec9a474923bf7de2cb"
+        },
+        {
+          "id": 6214642851,
+          "node_id": "PRR_kwDNIULPAAAAAXJr7KM",
+          "user": {
+            "login": "shrek-on-rails[bot]",
+            "type": "Bot"
+          },
+          "body": "",
+          "state": "COMMENTED",
+          "author_association": "NONE",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-07T01:51:19Z",
+          "commit_id": "3e5a9b7ae3147fb9b86c1eec9a474923bf7de2cb"
+        },
+        {
+          "id": 6214736225,
+          "node_id": "PRR_kwDNIULPAAAAAXJtWWE",
+          "user": {
+            "login": "shrek-on-rails[bot]",
+            "type": "Bot"
+          },
+          "body": "| | Summary |\n|---|---------|\n| :white_check_mark: | **🎯 Problem** — The PR description clearly states the problem (extensions aren't schema objects, causing the disable_extension bug), explains the rationale, and justifies the breaking change with alternatives considered. |\n| :white_check_mark: | **📝 Alignment** — The PR description's claims are fully substantiated by the diff, including the new `schema:` option, deprecation/compatibility behavior, schema dumper changes, and the breaking change to `extensions`, with no significant omissions or unsupported claims. |\n| :white_check_mark: | **🧠 Correctness** — No logical errors were found after auditing all changed code paths for SQL generation, command inversion, and schema dump formatting, though full integration tests could not run due to missing gems. |\n| :x: | **💬 Code Review** — A blocking issue was found: the `extensions` return value change (`\"heroku_ext.pgcrypto\"` → `\"pgcrypto\"`) is a behavioral breaking change made without the required framework-default deprecation cycle mandated by Rails' contributing guide, even though the separate deprecation of schema-qualified names in enable/disable_extension is handled correctly. |\n| :white_check_mark: | **🦺 Safety** — The change is a well-tested adapter improvement with proper SQL quoting, backward compatibility, and documentation updates, with no weakened gates, new dependencies, or repo-specific safety violations. |\n\n<details>\n<summary>Per-criterion details</summary>\n\nTo rebut, challenge or explain a finding, add it to the PR description under a **Notes for reviewers** heading. Shrek reads only the PR title, the description and the diff, so it never sees replies to its comments.\n\n### Problem\n\nThe description opens with a clear problem statement (extensions aren't schema objects; the dotted notation misled even the merger and caused a real bug where disable_extension silently failed), explains why the change matters, and justifies the breaking change with considered alternatives. It's long, but the length is substantive—API deprecation rationale and PostgreSQL citations—rather than restating the diff, though the detailed bullet list and boilerplate checklist add some skimming cost.\n\n### Alignment\n\nThe PR description's claims line up closely with the diff:\n\n- The dotted/schema-qualified extension name (`\"heroku_ext.pgcrypto\"`) is deprecated in favor of a `schema:` option — confirmed by the new `extension_name_and_schema_sql` private method and `ActiveRecord.deprecator.warn` call in `postgresql_adapter.rb`, plus the new tests asserting deprecation warnings.\n- `enable_extension`/`disable_extension` now accept `schema:`, and the SQL generated for schema-qualified names is unchanged (`CREATE EXTENSION ... SCHEMA ...`), matching the \"still generates the same SQL\" claim.\n- Migrations/schema files targeting Rails 8.1 or earlier are not deprecated — confirmed by the `compatibility_behavior.rb` overrides that silence the deprecator for `V8_1`, and corresponding tests (`EnableSchemaQualifiedHstoreOn8_1`, etc.) asserting `assert_not_deprecated`.\n- `db/schema.rb` dump uses the new `schema:` syntax and sorts by extension name — confirmed in `schema_dumper.rb` (`sort_by(&:first)` and the new `, schema: ...` output), with test updates in `extension_schema_dump_test.rb` and `schema_dumper_test.rb`.\n- `schema:` is quoted via `quote_schema_name`, matching the claim about quoting like `create_schema`.\n- `PostgreSQLAdapter#extensions` now returns bare names (`\"pgcrypto\"` instead of `\"heroku_ext.pgcrypto\"`), with a new `extensions_with_schemas` method added for internal/dumper use — confirmed in `postgresql_adapter.rb`, and the CHANGELOG explicitly notes this is a breaking change without a deprecation cycle, consistent with the PR body's extensive justification section.\n- The PostgreSQL guide gains a new \"Extensions\" section — confirmed in `active_record_postgresql.md`.\n- CHANGELOG entries are added for both the extensions-return-value change and the deprecation, matching the checklist claim.\n\nNo significant omissions or phantom claims were found; the diff substantiates every major point made in the description, including the behavioral change to `extensions` and the deprecation cycle behavior split by `Migration` version compatibility.\n\n### Correctness\n\nThe PR introduces `schema:` for PostgreSQL extensions, deprecates dotted names with migration compatibility, and updates schema dumping and documentation.\n\nNo findings.\nAll changed blocks and relevant callers were audited; dependency-free checks passed for SQL generation, command inversion, and schema dump formatting. Full integration tests could not run because required gems are missing.\n\nFOUND_NEW: no\n\n</details>\n\n<sub>Rate this comment 👍 / 👎 to help us improve 🙏</sub>",
+          "state": "COMMENTED",
+          "author_association": "NONE",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-07T02:04:58Z",
+          "commit_id": "fc2ce8c3454296a2f29844ca58083b9b406d7de1"
+        },
+        {
+          "id": 6214736367,
+          "node_id": "PRR_kwDNIULPAAAAAXJtWe8",
+          "user": {
+            "login": "shrek-on-rails[bot]",
+            "type": "Bot"
+          },
+          "body": "",
+          "state": "COMMENTED",
+          "author_association": "NONE",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-07T02:05:00Z",
+          "commit_id": "fc2ce8c3454296a2f29844ca58083b9b406d7de1"
+        },
+        {
+          "id": 6215697529,
+          "node_id": "PRR_kwDNIULPAAAAAXJ8BHk",
+          "user": {
+            "login": "shrek-on-rails[bot]",
+            "type": "Bot"
+          },
+          "body": "| | Summary |\n|---|---------|\n| :white_check_mark: | **🎯 Problem** — The description clearly motivates the change with concrete history and PostgreSQL documentation support, making it a substantive, well-written explanation rather than a diff restatement. |\n| :white_check_mark: | **📝 Alignment** — The implementation matches the description point-for-point, including the new schema: keyword, deprecation of the dotted form, backward compatibility for pre-8.2 migrations, sorted schema dumping, and quoting behavior, with no unaddressed or phantom claims. |\n| :white_check_mark: | **🧠 Correctness** — No logical errors were found after reviewing the changed code, SQL quoting, reversal logic, and schema dump behavior, though full PostgreSQL test execution was not possible due to missing gems. |\n| :white_check_mark: | **💬 Code Review** — No concrete violations of Rails contributing guidelines were found; the PR properly includes a CHANGELOG entry, follows coding conventions and the standard deprecation pattern, and has comprehensive tests and documentation updates. |\n| :white_check_mark: | **🦺 Safety** — The PR is a backward-compatible deprecation change with proper SQL quoting, comprehensive tests, and no security-sensitive or dependency changes, so it is considered safe to merge without human review. |\n\n<details>\n<summary>Per-criterion details</summary>\n\nTo rebut, challenge or explain a finding, add it to the PR description under a **Notes for reviewers** heading. Shrek reads only the PR title, the description and the diff, so it never sees replies to its comments.\n\n### Problem\n\nThe description clearly explains the problem (the dotted notation misleadingly implies extensions belong to schemas, which caused a real bug where disable_extension silently failed) with concrete history and PostgreSQL docs backing the rationale. It's somewhat long, but the motivation leads and the detail section is substantive rather than restating the diff.\n\n### Alignment\n\nThe diff implements exactly what the description claims:\n\n1. `enable_extension`/`disable_extension` gain a `schema:` keyword argument (postgresql_adapter.rb), matching the described API change.\n2. The schema-qualified dotted form (`\"heroxu_ext.pgcrypto\"`) is still parsed and produces the same SQL, but now triggers a deprecation warning via `ActiveRecord.deprecator.warn` in `extension_name_and_schema_sql`, matching \"A schema-qualified name still generates the same SQL as before... deprecates the dotted form.\"\n3. `compatibility_behavior.rb` adds overrides for `V8_1` that silence the deprecator for `enable_extension`/`disable_extension`, matching \"Migrations and db/schema.rb files for Rails 8.1 or earlier accept it without a warning.\"\n4. `schema_dumper.rb` now uses `extensions_with_schemas`, sorts by extension name (`sort_by(&:first)`), and emits `schema:` clauses when needed — matching \"`db/schema.rb` is dumped with the new syntax and sorted by extension name.\"\n5. The `schema:` value is quoted via `quote_schema_name`, matching \"The `schema:` option is quoted, as `create_schema` quotes it.\"\n6. `disable_extension` accepts `schema:` purely for revert purposes without affecting the actual DROP, matching the described behavior (\"does not change what is dropped\").\n7. The guides (`active_record_postgresql.md`) add a full \"Extensions\" section as stated, and `configuring.md` and `8_2_release_notes.md` are updated consistently with the described deprecation and schema dump behavior.\n8. Tests added cover enable/disable with `schema:`, deprecation warnings for the old syntax, non-deprecation for 8.1-tagged migrations, and quoting edge cases — consistent with the stated feature set.\n\nNo phantom claims are found, and no significant diff content appears unaddressed by the description. The small additional detail about `dump_schemas` documentation (schemas dumped regardless of setting) is a natural consequence of the described behavior and is not a material misrepresentation.\n\n### Correctness\n\nThe PR introduces `schema:` for PostgreSQL extensions, deprecates schema-qualified names, and updates schema dumping, compatibility, and documentation.\n\nNo findings.\nAll changed blocks and relevant callers were reviewed; syntax and isolated SQL, quoting, reversal, and dump checks passed. Full PostgreSQL tests could not run because required gems are missing.\n\nFOUND_NEW: no\n\n</details>\n\n<sub>Rate this comment 👍 / 👎 to help us improve 🙏</sub>",
+          "state": "COMMENTED",
+          "author_association": "NONE",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-07T04:36:08Z",
+          "commit_id": "cbfa3c8bc04c5301aa3c89126e6fe7362333bd81"
+        }
+      ]
+    },
+    "https://api.github.com/repositories/8514/pulls/59180/reviews?per_page=5&page=3": {
+      "status": 200,
+      "body": [
+        {
+          "id": 6238989682,
+          "node_id": "PRR_kwDNIULPAAAAAXPfbXI",
+          "user": {
+            "login": "yahonda",
+            "type": "User"
+          },
+          "body": "",
+          "state": "COMMENTED",
+          "author_association": "MEMBER",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-08T10:55:44Z",
+          "commit_id": "cbfa3c8bc04c5301aa3c89126e6fe7362333bd81"
+        },
+        {
+          "id": 6239046676,
+          "node_id": "PRR_kwDNIULPAAAAAXPgTBQ",
+          "user": {
+            "login": "yahonda",
+            "type": "User"
+          },
+          "body": "",
+          "state": "COMMENTED",
+          "author_association": "MEMBER",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-08T10:59:04Z",
+          "commit_id": "d1ef21959a7a7aef98c50bfdfc142f5bd88c781f"
+        },
+        {
+          "id": 6239074773,
+          "node_id": "PRR_kwDNIULPAAAAAXPgudU",
+          "user": {
+            "login": "shrek-on-rails[bot]",
+            "type": "Bot"
+          },
+          "body": "| | Summary |\n|---|---------|\n| :white_check_mark: | **🎯 Problem** — The description clearly explains the problem, motivation, and new API with migration/compatibility impact, providing genuine justification rather than restating the diff. |\n| :white_check_mark: | **📝 Alignment** — The diff implements exactly what the description claims, with all described behaviors (schema keyword, deprecation warnings, compatibility overrides, schema dumping, quoting) accurately reflected and no phantom or missing claims. |\n| :white_check_mark: | **🧠 Correctness** — No logical errors were found after auditing all changed blocks including migration reversal and legacy compatibility, with SQL and syntax checks passing (full integration tests were blocked by a missing dependency). |\n| :white_check_mark: | **💬 Code Review** — No violations of Rails contributing guidelines were found; CHANGELOG, deprecation cycle, backward compatibility, tests, and documentation all follow project conventions. |\n| :white_check_mark: | **🦺 Safety** — The change is a backward-compatible API deprecation with proper SQL quoting, comprehensive tests, and no security-sensitive, dependency, or executable-file concerns, making it safe to merge. |\n\n<details>\n<summary>Per-criterion details</summary>\n\nTo rebut, challenge or explain a finding, add it to the PR description under a **Notes for reviewers** heading. Shrek reads only the PR title, the description and the diff, so it never sees replies to its comments.\n\n### Problem\n\nThe description clearly explains the problem (extensions aren't schema objects, and the dotted notation misled even the maintainer, causing a real bug where disable_extension silently failed), why the change matters, and the new API with migration/compat impact. It's somewhat long with detail and citations, but each section adds genuine justification rather than restating the diff.\n\n### Alignment\n\nThe diff implements exactly what the description claims:\n\n1. `enable_extension`/`disable_extension` now accept a `schema:` keyword option (postgresql_adapter.rb), and passing a schema-qualified name (e.g., `\"heroku_ext.pgcrypto\"`) is deprecated via `extension_name_and_schema_sql`, which emits a deprecation warning suggesting the new syntax.\n2. The dotted form still produces the same raw (unquoted) `SCHEMA` clause as before, matching the claim that it \"still generates the same SQL as before.\"\n3. `activerecord/lib/active_record/connection_adapters/postgresql/compatibility_behavior.rb` adds overrides in the `V8_1` compatibility layer that silence the deprecator for `enable_extension`/`disable_extension`, matching \"Migrations and db/schema.rb files for Rails 8.1 or earlier accept it without a warning.\"\n4. The schema dumper (`schema_dumper.rb`) now uses `extensions_with_schemas`, dumps `enable_extension name, schema: schema` and sorts by extension name (`sort_by(&:first)`), matching the described dump format and sort order.\n5. The `:schema` option is quoted via `quote_schema_name`, consistent with the claim that it matches `create_schema`'s quoting behavior.\n6. `disable_extension` accepts `schema:` purely for revert purposes (the schema value isn't used to construct the DROP statement), matching the \"does not change what is dropped\" claim, analogous to `remove_column`'s type argument.\n7. The PostgreSQL guide (`active_record_postgresql.md`) gains a new \"Extensions\" section as described.\n8. CHANGELOG and release notes entries correctly summarize the deprecation.\n\nAdditional changes not explicitly called out (e.g., `configuring.md` update, new `extensions_with_schemas` public method, extensive new tests) are reasonable implementation/documentation details consistent with the stated scope and don't contradict the description. No phantom claims or scope mismatches were found; the description accurately reflects the diff's substantive behavior changes.\n\n### Correctness\n\nThe PR adds `schema:` for PostgreSQL extensions, deprecates dotted names, and updates compatibility behavior, schema dumping, tests, and documentation.\n\nNo findings. All changed blocks were audited, including migration reversal and legacy compatibility. Six focused SQL checks and syntax checks for all changed Ruby files passed. Full integration tests could not run because the `concurrent/map` dependency is missing.\n\nFOUND_NEW: no\n\n</details>\n\n<sub>Rate this comment 👍 / 👎 to help us improve 🙏</sub>",
+          "state": "COMMENTED",
+          "author_association": "NONE",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "submitted_at": "2026-12-08T11:00:45Z",
+          "commit_id": "d1ef21959a7a7aef98c50bfdfc142f5bd88c781f"
+        }
+      ]
     }
   }
 }

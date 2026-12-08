@@ -58,13 +58,14 @@ module Varydn
       end
 
       def assess(arguments)
-        settings = { fail_on: DEFAULT_FAIL_ON, output: nil, help: false, github: true, slug: nil, refresh: false }
+        settings = { fail_on: DEFAULT_FAIL_ON, output: nil, help: false, **GithubStep::DEFAULTS }
         parser = assess_parser(settings)
         paths = parser.parse(arguments)
 
         return print_and_exit(@stdout, parser.help, EXIT_CLEAN) if settings[:help]
         raise Error, "assess takes exactly one PATH, got #{paths.size}" unless paths.one?
 
+        settings[:window] = Github::Window.parse(since: settings[:since], max_pulls: settings[:max_pulls])
         run_assessment(paths.first, settings)
       end
 
@@ -89,20 +90,8 @@ module Varydn
           options.on("--output DIR", "Write report.json and report.md into DIR, creating it if needed") do |directory|
             settings[:output] = directory
           end
-          github_options(options, settings)
+          GithubStep.define_options(options, settings)
           options.on("-h", "--help", "Show this help") { settings[:help] = true }
-        end
-      end
-
-      def github_options(options, settings)
-        options.on("--github OWNER/NAME", "Read branch protection of OWNER/NAME. Default: the origin remote") do |slug|
-          raise OptionParser::InvalidArgument, "--github #{slug} is not OWNER/NAME" unless Github::Remote.valid?(slug)
-
-          settings[:slug] = slug
-        end
-        options.on("--no-github", "Assess the checkout only, without reading GitHub") { settings[:github] = false }
-        options.on("--refresh", "Ask GitHub again rather than reading responses cached in the output directory") do
-          settings[:refresh] = true
         end
       end
 

@@ -16,13 +16,14 @@ module Varydn
         API_VERSION = "2022-11-28".freeze
         PER_PAGE = 100
 
-        MAX_ATTEMPTS = RetryPolicy::MAX_ATTEMPTS
         MAX_REDIRECTS = 3
 
         attr_reader :requests
 
-        def initialize(credential:, cache: nil, sleeper: ->(seconds) { sleep(seconds) }, clock: -> { Time.now })
+        def initialize(credential:, cache: nil, per_page: PER_PAGE, sleeper: ->(seconds) { sleep(seconds) },
+                       clock: -> { Time.now })
           @credential = credential
+          @per_page = per_page
           @cache = cache
           @sleeper = sleeper
           @retry_policy = RetryPolicy.new(clock:)
@@ -42,7 +43,7 @@ module Varydn
         # caller that stops early (a date window, --max-prs) fetches no further
         # pages.
         def paginate(path, query = {})
-          first = url_for(path, { per_page: PER_PAGE }.merge(query))
+          first = url_for(path, { per_page: @per_page }.merge(query))
 
           Enumerator.new do |items|
             url = first
@@ -79,15 +80,14 @@ module Varydn
         end
 
         def request_with_retries(url)
-          MAX_ATTEMPTS.times do |attempt|
+          RetryPolicy::MAX_ATTEMPTS.times do |attempt|
             response = follow(url)
             wait = @retry_policy.wait(response, attempt)
             return response unless wait
 
             @sleeper.call(wait)
           end
-          raise RateLimited, "GitHub kept refusing #{Github.path_of(url)} after #{MAX_ATTEMPTS} attempts. " \
-                             "Try again later"
+          raise RateLimited, "GitHub refused #{Github.path_of(url)} #{RetryPolicy::MAX_ATTEMPTS} times. Try again later"
         end
 
         def follow(url)

@@ -2,21 +2,21 @@ RSpec.describe Varydn::Audit::Github::Collection do
   let(:client) { Varydn::Audit::Github::Client.new(credential: github_credential, sleeper: ->(_seconds) {}) }
 
   it "names the repository, its visibility and default branch" do
-    stub_github_fixture("unprotected")
+    collection, = fixture_collection("unprotected")
 
-    expect(described_class.new(client:, slug: "h0m1c1de/varydn-cipher-releases").as_json).to include(
+    expect(collection.as_json).to include(
       "status" => "evaluated", "repository" => "h0m1c1de/varydn-cipher-releases", "visibility" => "public",
       "default_branch" => "main"
     )
   end
 
-  it "collects once" do
-    stub_github_fixture("unprotected")
-    collection = described_class.new(client:, slug: "h0m1c1de/varydn-cipher-releases")
+  it "collects once, making exactly the recorded requests" do
+    collection, replaying = fixture_collection("unprotected")
 
     2.times { collection.as_json }
+    collection.merged_pulls
 
-    expect(client.requests).to eq(3)
+    expect(replaying.requests).to eq(23)
     expect(collection).to be_evaluated
   end
 

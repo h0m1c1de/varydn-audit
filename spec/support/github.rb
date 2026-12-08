@@ -30,7 +30,7 @@ module GithubFixtures
   # Stubs every response a recorded collection made, and only those: a
   # request the recording did not make fails under WebMock.
   def stub_github_fixture(name)
-    fixture = JSON.parse(FIXTURES.join("#{name}.json").read)
+    fixture = JSON.parse(FIXTURES.join("#{name}.json").read(encoding: Encoding::UTF_8))
     fixture.fetch("responses").each do |url, response|
       body = response["body"].is_a?(String) ? response["body"] : JSON.generate(response["body"])
       stub_request(:get, url).to_return(status: response["status"], body:, headers: fixture_headers(response))
@@ -44,6 +44,33 @@ module GithubFixtures
       "Link" => (%(<#{response["next_url"]}>; rel="next") if response["next_url"]),
       "X-Accepted-GitHub-Permissions" => response["accepted_permissions"]
     }.compact
+  end
+
+  # A recorded fixture replays only under the page size and window it was
+  # recorded with: any other asks for pages that were never recorded.
+  def fixture_client(fixture)
+    Varydn::Audit::Github::Client.new(credential: github_credential, per_page: fixture.fetch("per_page", 100),
+                                      sleeper: ->(_seconds) {})
+  end
+
+  def fixture_window(fixture)
+    recorded = fixture["window"]
+    return Varydn::Audit::Github::Window.parse(now: Time.iso8601(fixture["recorded_at"])) unless recorded
+
+    Varydn::Audit::Github::Window.new(since: Time.iso8601(recorded["since"]), max_pulls: recorded["max_pulls"])
+  end
+
+  def fixture_arguments(fixture)
+    window = fixture_window(fixture)
+    [ "--github", fixture["repository"], "--since", window.since.iso8601, "--max-prs", window.max_pulls.to_s ]
+  end
+
+  # The collection a fixture was recorded from, and the client replaying it.
+  def fixture_collection(name)
+    fixture = stub_github_fixture(name)
+    client = fixture_client(fixture)
+    [ Varydn::Audit::Github::Collection.new(client:, slug: fixture["repository"], window: fixture_window(fixture)),
+      client ]
   end
 end
 

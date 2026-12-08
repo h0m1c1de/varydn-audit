@@ -40,7 +40,9 @@ module Varydn
 
         def read(url)
           path = path_for(url)
-          Response.from_json(path.read) if path.file?
+          # Read as UTF-8 whatever the locale: under LANG=C a review or commit
+          # message with one accented letter would otherwise fail to parse.
+          Response.from_json(path.read(encoding: Encoding::UTF_8)) if path.file?
         rescue JSON::ParserError, ArgumentError, KeyError
           nil
         end

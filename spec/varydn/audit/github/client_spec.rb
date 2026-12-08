@@ -161,8 +161,10 @@ RSpec.describe Varydn::Audit::Github::Client do
     it "gives up after a bounded number of attempts" do
       stub_github(path, status: 429, headers: { "Retry-After" => "1" })
 
-      expect { client.get(path) }.to raise_error(Varydn::Audit::Github::RateLimited, /after 4 attempts/)
-      expect(client.requests).to eq(described_class::MAX_ATTEMPTS)
+      expect do
+        client.get(path)
+      end.to raise_error(Varydn::Audit::Github::RateLimited, %r{refused /repos/acme/shop 4 times})
+      expect(client.requests).to eq(Varydn::Audit::Github::RetryPolicy::MAX_ATTEMPTS)
       expect(waits).to eq([ 1, 1, 1, 1 ])
     end
   end
@@ -172,7 +174,7 @@ RSpec.describe Varydn::Audit::Github::Client do
       stub_github("repos/acme/shop", status: 502)
 
       expect { client.get("repos/acme/shop") }.to raise_error(Varydn::Audit::Github::HTTPError, /502/)
-      expect(client.requests).to eq(described_class::MAX_ATTEMPTS)
+      expect(client.requests).to eq(Varydn::Audit::Github::RetryPolicy::MAX_ATTEMPTS)
       expect(waits).to eq([ 1, 2, 4 ])
     end
 

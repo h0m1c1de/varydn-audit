@@ -1,18 +1,30 @@
 #!/usr/bin/env ruby
 # Records the GitHub responses one collection makes, for the specs to replay.
 #
-#   script/record-github-fixture NAME OWNER/REPO
+#   script/record-github-fixture NAME OWNER/REPO [--since DAYS] [--max-prs N] [--per-page N]
 #
-# Writes spec/fixtures/github/NAME.json. Uses the same token sourcing as the
-# gem, so record from a token with the permissions the scenario needs.
-# Fields ending in `_url` and `_links` are dropped: nothing reads them, and
-# they are most of the bytes.
+# Writes spec/fixtures/github/NAME.json, with the window and page size the
+# specs must replay it under. A small --per-page makes every list paginate.
+# Uses the same token sourcing as the gem, so record from a token with the
+# permissions the scenario needs.
+#
+# To keep fixtures small, fields nothing reads are dropped: `*_url`,
+# `_links` and a file's `patch`, every account but its login and type, and
+# every repository but its name and fork flag.
 require "json"
+require "optparse"
 require "time"
 require_relative "../lib/varydn/audit"
 
+settings = { since: 90, max_pulls: 200, per_page: 100 }
+OptionParser.new do |options|
+  options.on("--since DAYS", Integer) { |days| settings[:since] = days }
+  options.on("--max-prs N", Integer) { |count| settings[:max_pulls] = count }
+  options.on("--per-page N", Integer) { |count| settings[:per_page] = count }
+end.parse!
+
 name, slug = ARGV
-abort "usage: #{$PROGRAM_NAME} NAME OWNER/REPO" unless name && Varydn::Audit::Github::Remote.valid?(slug)
+abort "usage: #{$PROGRAM_NAME} NAME OWNER/REPO [options]" unless name && Varydn::Audit::Github::Remote.valid?(slug)
 
 class Recorder
   attr_reader :responses
@@ -26,34 +38,47 @@ class Recorder
   end
 end
 
-def trim(value)
+def trim(value, key = nil)
   case value
-  when Hash
-    kept = value.reject { |key, _nested| key.end_with?("_url") || key == "_links" }
-    kept.transform_values { |nested| trim(nested) }
-  when Array then value.map { |nested| trim(nested) }
+  when Hash then trim_object(value, key)
+  when Array then value.map { |nested| trim(nested, key) }
   else value
   end
 end
 
-recorder = Recorder.new
-client = Varydn::Audit::Github::Client.new(credential: Varydn::Audit::Github::Credential.resolve, cache: recorder)
+# The top level response is never cut down: only accounts and repositories
+# nested inside it.
+def trim_object(object, key)
+  return object.slice("full_name", "fork") if key == "repo"
+  return object.slice("login", "type") if key && object.key?("login")
+
+  kept = object.reject { |name, _nested| name.end_with?("_url") || %w[_links patch].include?(name) }
+  kept.to_h { |name, nested| [ name, trim(nested, name) ] }
+end
+
+def parsed(body)
+  trim(JSON.parse(body))
+rescue JSON::ParserError
+  body
+end
+
 recorded_at = Time.now.utc
-Varydn::Audit::Github::Collection.new(client:, slug:).as_json
+window = Varydn::Audit::Github::Window.parse(since: settings[:since], max_pulls: settings[:max_pulls], now: recorded_at)
+recorder = Recorder.new
+client = Varydn::Audit::Github::Client.new(credential: Varydn::Audit::Github::Credential.resolve, cache: recorder,
+                                           per_page: settings[:per_page])
+Varydn::Audit::Github::Collection.new(client:, slug:, window:).as_json
 client.close
 
 responses = recorder.responses.sort.to_h do |url, response|
-  body = begin
-    trim(JSON.parse(response.body))
-  rescue JSON::ParserError
-    response.body
-  end
   [ url, { "status" => response.status, "next_url" => response.next_url,
-           "accepted_permissions" => response.accepted_permissions, "body" => body }.compact ]
+           "accepted_permissions" => response.accepted_permissions, "body" => parsed(response.body) }.compact ]
 end
 
+fixture = {
+  "repository" => slug, "recorded_at" => recorded_at.iso8601, "per_page" => settings[:per_page],
+  "window" => { "since" => window.since.iso8601, "max_pulls" => window.max_pulls }, "responses" => responses
+}
 path = File.expand_path("../spec/fixtures/github/#{name}.json", __dir__)
-File.write(path,
-           "#{JSON.pretty_generate("repository" => slug, "recorded_at" => recorded_at.iso8601,
-                                   "responses" => responses)}\n")
+File.write(path, "#{JSON.pretty_generate(fixture)}\n")
 puts "Wrote #{path} (#{responses.size} responses)"
