@@ -30,7 +30,7 @@ module Varydn
 
           lines = text.lines
           [ line.to_i, line.to_i + 1 ].find do |candidate|
-            lines[candidate - 1]&.[](column.to_i - 1..)&.start_with?(token.delete_suffix("..."))
+            lines[candidate - 1]&.[]((column.to_i - 1)..)&.start_with?(token.delete_suffix("..."))
           end
         end
 
