@@ -1,0 +1,119 @@
+{
+  "repository": "h0m1c1de/varydn-cipher-releases",
+  "recorded_at": "2026-12-08T14:40:07Z",
+  "responses": {
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases": {
+      "status": 200,
+      "body": {
+        "id": 1479269238,
+        "node_id": "R_kgDOWCvbdg",
+        "name": "varydn-cipher-releases",
+        "full_name": "h0m1c1de/varydn-cipher-releases",
+        "private": false,
+        "owner": {
+          "login": "h0m1c1de",
+          "id": 169002108,
+          "node_id": "O_kgDOChLEfA",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/h0m1c1de",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "description": "Release builds of varydn-cipher, the Varydn scanner",
+        "fork": false,
+        "url": "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases",
+        "created_at": "2026-12-01T12:16:32Z",
+        "updated_at": "2026-12-01T12:16:34Z",
+        "pushed_at": "2026-12-06T14:26:15Z",
+        "homepage": "https://varydn.com",
+        "size": 13,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "language": null,
+        "has_issues": false,
+        "has_projects": true,
+        "has_downloads": false,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_discussions": false,
+        "forks_count": 0,
+        "archived": false,
+        "disabled": false,
+        "open_issues_count": 0,
+        "license": null,
+        "allow_forking": true,
+        "is_template": false,
+        "web_commit_signoff_required": false,
+        "has_pull_requests": true,
+        "pull_request_creation_policy": "all",
+        "topics": [],
+        "visibility": "public",
+        "forks": 0,
+        "open_issues": 0,
+        "watchers": 0,
+        "default_branch": "main",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "push": true,
+          "triage": true,
+          "pull": true
+        },
+        "temp_clone_token": "",
+        "allow_squash_merge": true,
+        "allow_merge_commit": true,
+        "allow_rebase_merge": true,
+        "allow_auto_merge": false,
+        "delete_branch_on_merge": false,
+        "allow_update_branch": false,
+        "use_squash_pr_title_as_default": false,
+        "squash_merge_commit_message": "COMMIT_MESSAGES",
+        "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+        "merge_commit_message": "PR_TITLE",
+        "merge_commit_title": "MERGE_MESSAGE",
+        "custom_properties": {},
+        "organization": {
+          "login": "h0m1c1de",
+          "id": 169002108,
+          "node_id": "O_kgDOChLEfA",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/h0m1c1de",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "security_and_analysis": {
+          "secret_scanning": {
+            "status": "disabled"
+          },
+          "secret_scanning_push_protection": {
+            "status": "disabled"
+          },
+          "dependabot_security_updates": {
+            "status": "disabled"
+          },
+          "secret_scanning_non_provider_patterns": {
+            "status": "disabled"
+          },
+          "secret_scanning_validity_checks": {
+            "status": "disabled"
+          }
+        },
+        "network_count": 0,
+        "subscribers_count": 0
+      }
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/branches/main/protection": {
+      "status": 404,
+      "body": {
+        "message": "Branch not protected",
+        "status": "404"
+      }
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-cipher-releases/rules/branches/main?per_page=100": {
+      "status": 200,
+      "body": []
+    }
+  }
+}

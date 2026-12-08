@@ -23,3 +23,28 @@ module GithubHelpers
 end
 
 RSpec.configure { |config| config.include GithubHelpers }
+
+module GithubFixtures
+  FIXTURES = Pathname(__dir__).join("../fixtures/github")
+
+  # Stubs every response a recorded collection made, and only those: a
+  # request the recording did not make fails under WebMock.
+  def stub_github_fixture(name)
+    fixture = JSON.parse(FIXTURES.join("#{name}.json").read)
+    fixture.fetch("responses").each do |url, response|
+      body = response["body"].is_a?(String) ? response["body"] : JSON.generate(response["body"])
+      stub_request(:get, url).to_return(status: response["status"], body:, headers: fixture_headers(response))
+    end
+    fixture
+  end
+
+  def fixture_headers(response)
+    {
+      "Content-Type" => "application/json",
+      "Link" => (%(<#{response["next_url"]}>; rel="next") if response["next_url"]),
+      "X-Accepted-GitHub-Permissions" => response["accepted_permissions"]
+    }.compact
+  end
+end
+
+RSpec.configure { |config| config.include GithubFixtures }

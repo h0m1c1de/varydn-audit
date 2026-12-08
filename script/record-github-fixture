@@ -1,0 +1,59 @@
+#!/usr/bin/env ruby
+# Records the GitHub responses one collection makes, for the specs to replay.
+#
+#   script/record-github-fixture NAME OWNER/REPO
+#
+# Writes spec/fixtures/github/NAME.json. Uses the same token sourcing as the
+# gem, so record from a token with the permissions the scenario needs.
+# Fields ending in `_url` and `_links` are dropped: nothing reads them, and
+# they are most of the bytes.
+require "json"
+require "time"
+require_relative "../lib/varydn/audit"
+
+name, slug = ARGV
+abort "usage: #{$PROGRAM_NAME} NAME OWNER/REPO" unless name && Varydn::Audit::Github::Remote.valid?(slug)
+
+class Recorder
+  attr_reader :responses
+
+  def initialize
+    @responses = {}
+  end
+
+  def fetch(url)
+    yield.tap { |response| @responses[url] = response }
+  end
+end
+
+def trim(value)
+  case value
+  when Hash
+    kept = value.reject { |key, _nested| key.end_with?("_url") || key == "_links" }
+    kept.transform_values { |nested| trim(nested) }
+  when Array then value.map { |nested| trim(nested) }
+  else value
+  end
+end
+
+recorder = Recorder.new
+client = Varydn::Audit::Github::Client.new(credential: Varydn::Audit::Github::Credential.resolve, cache: recorder)
+recorded_at = Time.now.utc
+Varydn::Audit::Github::Collection.new(client:, slug:).as_json
+client.close
+
+responses = recorder.responses.sort.to_h do |url, response|
+  body = begin
+    trim(JSON.parse(response.body))
+  rescue JSON::ParserError
+    response.body
+  end
+  [ url, { "status" => response.status, "next_url" => response.next_url,
+           "accepted_permissions" => response.accepted_permissions, "body" => body }.compact ]
+end
+
+path = File.expand_path("../spec/fixtures/github/#{name}.json", __dir__)
+File.write(path,
+           "#{JSON.pretty_generate("repository" => slug, "recorded_at" => recorded_at.iso8601,
+                                   "responses" => responses)}\n")
+puts "Wrote #{path} (#{responses.size} responses)"

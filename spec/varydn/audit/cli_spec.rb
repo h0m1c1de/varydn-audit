@@ -215,6 +215,7 @@ RSpec.describe Varydn::Audit::CLI do
     end
 
     it "exits with a one line error when the directory cannot be created" do
+      argv << "--no-github"
       File.write(File.join(repository, "out"), "")
 
       expect(status).to eq(described_class::EXIT_ERROR)

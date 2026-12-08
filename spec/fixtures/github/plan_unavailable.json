@@ -1,0 +1,105 @@
+{
+  "repository": "h0m1c1de/varydn-audit",
+  "recorded_at": "2026-12-08T14:40:08Z",
+  "responses": {
+    "https://api.github.com/repos/h0m1c1de/varydn-audit": {
+      "status": 200,
+      "body": {
+        "id": 1475372528,
+        "node_id": "R_kgDOV_Bl8A",
+        "name": "varydn-audit",
+        "full_name": "h0m1c1de/varydn-audit",
+        "private": true,
+        "owner": {
+          "login": "h0m1c1de",
+          "id": 169002108,
+          "node_id": "O_kgDOChLEfA",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/h0m1c1de",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "description": "Local evidence report on AI coding agent governance for Rails repositories",
+        "fork": false,
+        "url": "https://api.github.com/repos/h0m1c1de/varydn-audit",
+        "created_at": "2026-11-28T08:36:56Z",
+        "updated_at": "2026-11-28T08:37:03Z",
+        "pushed_at": "2026-12-08T14:37:33Z",
+        "homepage": null,
+        "size": 153,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "language": "Ruby",
+        "has_issues": true,
+        "has_projects": true,
+        "has_downloads": false,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_discussions": false,
+        "forks_count": 0,
+        "archived": false,
+        "disabled": false,
+        "open_issues_count": 0,
+        "license": null,
+        "allow_forking": false,
+        "is_template": false,
+        "web_commit_signoff_required": false,
+        "has_pull_requests": true,
+        "pull_request_creation_policy": "all",
+        "topics": [],
+        "visibility": "private",
+        "forks": 0,
+        "open_issues": 0,
+        "watchers": 0,
+        "default_branch": "main",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "push": true,
+          "triage": true,
+          "pull": true
+        },
+        "temp_clone_token": "ABKQNXZ6KYHBJCNVQEIBY53LDAL7I",
+        "allow_squash_merge": true,
+        "allow_merge_commit": true,
+        "allow_rebase_merge": true,
+        "allow_auto_merge": false,
+        "delete_branch_on_merge": false,
+        "allow_update_branch": false,
+        "use_squash_pr_title_as_default": false,
+        "squash_merge_commit_message": "COMMIT_MESSAGES",
+        "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+        "merge_commit_message": "PR_TITLE",
+        "merge_commit_title": "MERGE_MESSAGE",
+        "custom_properties": {},
+        "organization": {
+          "login": "h0m1c1de",
+          "id": 169002108,
+          "node_id": "O_kgDOChLEfA",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/h0m1c1de",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "network_count": 0,
+        "subscribers_count": 0
+      }
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-audit/branches/main/protection": {
+      "status": 403,
+      "body": {
+        "message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
+        "status": "403"
+      }
+    },
+    "https://api.github.com/repos/h0m1c1de/varydn-audit/rules/branches/main?per_page=100": {
+      "status": 403,
+      "body": {
+        "message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
+        "status": "403"
+      }
+    }
+  }
+}

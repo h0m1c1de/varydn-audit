@@ -1,0 +1,28 @@
+{
+  "repository": "acme/clinic",
+  "recorded_at": "2026-12-08T00:00:00Z",
+  "constructed": "Built from GitHub's documented responses to a fine-grained token without Administration: read.",
+  "responses": {
+    "https://api.github.com/repos/acme/clinic": {
+      "status": 200,
+      "body": {
+        "full_name": "acme/clinic",
+        "private": true,
+        "visibility": "private",
+        "default_branch": "main"
+      }
+    },
+    "https://api.github.com/repos/acme/clinic/branches/main/protection": {
+      "status": 403,
+      "accepted_permissions": "administration=read",
+      "body": {
+        "message": "Resource not accessible by personal access token",
+        "status": "403"
+      }
+    },
+    "https://api.github.com/repos/acme/clinic/rules/branches/main?per_page=100": {
+      "status": 200,
+      "body": []
+    }
+  }
+}

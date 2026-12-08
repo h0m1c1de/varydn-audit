@@ -11,7 +11,7 @@ module Varydn
       DEFAULT_FAIL_ON = "high".freeze
 
       USAGE = <<~USAGE.freeze
-        Usage: varydn-audit assess PATH [--output DIR] [--fail-on LEVEL]
+        Usage: varydn-audit assess PATH [--output DIR] [--fail-on LEVEL] [--github OWNER/NAME | --no-github]
                varydn-audit --version
                varydn-audit --help
 
@@ -21,11 +21,12 @@ module Varydn
         Run `varydn-audit assess --help` for assess options.
       USAGE
 
-      def initialize(argv, stdout: $stdout, stderr: $stderr, checks: Audit.checks)
+      def initialize(argv, stdout: $stdout, stderr: $stderr, checks: Audit.checks, github_client: nil)
         @argv = argv
         @stdout = stdout
         @stderr = stderr
         @checks = checks
+        @github_client = github_client
       end
 
       def call
@@ -57,7 +58,7 @@ module Varydn
       end
 
       def assess(arguments)
-        settings = { fail_on: DEFAULT_FAIL_ON, output: nil, help: false }
+        settings = { fail_on: DEFAULT_FAIL_ON, output: nil, help: false, github: true, slug: nil, refresh: false }
         parser = assess_parser(settings)
         paths = parser.parse(arguments)
 
@@ -68,10 +69,15 @@ module Varydn
       end
 
       def run_assessment(path, settings)
-        report = Assessment.new(path, checks: @checks).run
+        step = GithubStep.new(settings, stdout: @stdout, stderr: @stderr, client: @github_client)
+        github = step.collection(path)
+        report = Assessment.new(path, checks: @checks, github:).run
         @stdout.puts summary(report, path)
+        step.report(report.github)
         write_report(report, settings[:output]) if settings[:output]
         report.fails?(settings[:fail_on]) ? EXIT_FINDINGS : EXIT_CLEAN
+      ensure
+        github&.close
       end
 
       def assess_parser(settings)
@@ -83,7 +89,20 @@ module Varydn
           options.on("--output DIR", "Write report.json and report.md into DIR, creating it if needed") do |directory|
             settings[:output] = directory
           end
+          github_options(options, settings)
           options.on("-h", "--help", "Show this help") { settings[:help] = true }
+        end
+      end
+
+      def github_options(options, settings)
+        options.on("--github OWNER/NAME", "Read branch protection of OWNER/NAME. Default: the origin remote") do |slug|
+          raise OptionParser::InvalidArgument, "--github #{slug} is not OWNER/NAME" unless Github::Remote.valid?(slug)
+
+          settings[:slug] = slug
+        end
+        options.on("--no-github", "Assess the checkout only, without reading GitHub") { settings[:github] = false }
+        options.on("--refresh", "Ask GitHub again rather than reading responses cached in the output directory") do
+          settings[:refresh] = true
         end
       end
 
