@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>Agent governance assessment: <%= escape(report.root_name) %></title>
+<style>
+<%= stylesheet -%>
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent governance assessment: <%= code(report.root_name) %></h1>
+  <p>Assessed <%= escape(report.started_at.iso8601) %> by varydn-audit <%= escape(VERSION) %>. <%= report.files_scanned %> files read, <%= report.files_skipped %> skipped.</p>
+</header>
+
+<section id="executive-summary">
+  <h2>Executive summary</h2>
+<%- view.summary_sentences.each do |sentence| -%>
+  <p><%= prose(sentence) %></p>
+<%- end -%>
+  <div class="counts">
+<%- SEVERITY_ORDER.each do |level| -%>
+    <div class="count <%= level %>"><strong><%= view.severity_counts.fetch(level) %></strong><span><%= level.capitalize %></span></div>
+<%- end -%>
+    <div class="count"><strong><%= report.findings.size %></strong><span>Total findings</span></div>
+  </div>
+<%- if view.top_risks.empty? -%>
+  <p class="empty">No critical or high findings.</p>
+<%- else -%>
+  <h3>Highest risks</h3>
+  <ol>
+<%- view.top_risks.each do |risk| -%>
+    <li><strong><%= escape(risk.title) %></strong> <span class="badge <%= risk.severity %>"><%= risk.severity %></span> <%= escape(view.count(risk.count, "finding")) %></li>
+<%- end -%>
+  </ol>
+<%- end -%>
+</section>
+
+<section id="policy-checks">
+  <h2>Policy checks</h2>
+<%- if view.checks.empty? -%>
+  <p class="empty">Not evaluated.</p>
+<%- else -%>
+  <table>
+    <thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+<%- view.checks.each do |check| -%>
+      <tr><td><%= escape(check["title"]) %></td><td class="status <%= escape(check["status"]) %>"><%= CHECK_STATUS_LABELS.fetch(check["status"]) %></td><td><%= prose(view.check_detail(check)) %></td></tr>
+<%- end -%>
+    </tbody>
+  </table>
+<%- end -%>
+</section>
+
+<section id="findings">
+  <h2>Findings by severity</h2>
+<%- if report.findings.empty? -%>
+  <p class="empty">No findings at any severity.</p>
+<%- end -%>
+<%- report.findings.each_with_index do |finding, index| -%>
+<%- if severity_changes?(index) -%>
+  <h3><%= finding.severity.capitalize %></h3>
+<%- end -%>
+  <article class="finding <%= finding.severity %>">
+    <h4><%= index + 1 %>. <%= escape(finding.title) %></h4>
+    <dl>
+      <dt>Rule</dt><dd><%= code(finding.rule_id) %></dd>
+      <dt>Location</dt><dd><%= code(location(finding)) %></dd>
+<%- unless finding.excerpt.strip.empty? -%>
+      <dt>Excerpt</dt><dd><%= code(finding.excerpt) %></dd>
+<%- end -%>
+<%- if finding.occurrences > 1 -%>
+      <dt>Occurrences</dt><dd><%= finding.occurrences %></dd>
+<%- end -%>
+<%- unless finding.remediation.strip.empty? -%>
+      <dt>Remediation</dt><dd><%= prose(finding.remediation) %></dd>
+<%- end -%>
+    </dl>
+  </article>
+<%- end -%>
+</section>
+
+<section id="sensitive-paths">
+  <h2>Sensitive path map</h2>
+<%- paths = view.sensitive_paths -%>
+<%- case paths.fetch("status") -%>
+<%- when "not_evaluated" -%>
+  <p class="empty">Not evaluated.</p>
+<%- when "none_found" -%>
+  <p class="empty">No sensitive paths found.</p>
+<%- else -%>
+  <p><%= prose(SENSITIVE_PATHS_INTRO) %></p>
+  <table>
+    <thead><tr><th>Category</th><th>Path</th><th>Evidence</th></tr></thead>
+    <tbody>
+<%- paths.fetch("entries").each do |entry| -%>
+      <tr><td><%= escape(view.category_label(entry["category"])) %></td><td><%= code(entry["glob"]) %></td><td><%= entry["reasons"].map { |reason| escape(reason) }.join("<br>") %></td></tr>
+<%- end -%>
+    </tbody>
+  </table>
+<%- end -%>
+<%- unless paths.fetch("problems").empty? -%>
+  <p>These inputs could not be read, so the map may be incomplete:</p>
+  <ul>
+<%- paths.fetch("problems").each do |problem| -%>
+    <li><%= code(problem["path"]) %>: <%= escape(problem["message"]) %></li>
+<%- end -%>
+  </ul>
+<%- end -%>
+</section>
+
+<section id="agent-inventory">
+  <h2>Agent inventory</h2>
+  <h3>Configured in the repository</h3>
+<%- configuration = report.agent_configuration -%>
+<%- case configuration.fetch("status") -%>
+<%- when "none_found" -%>
+  <p class="empty">No agent configuration was found in the repository.</p>
+<%- when "not_evaluated" -%>
+  <p class="empty">Not evaluated.</p>
+<%- else -%>
+  <table>
+    <thead><tr><th>Kind</th><th>Path</th><th>Notes</th></tr></thead>
+    <tbody>
+<%- configuration.fetch("files").each do |file| -%>
+      <tr><td><%= escape(KIND_LABELS.fetch(file["kind"])) %></td><td><%= code(file["path"]) %></td><td><%- if !file["parsed"] -%>Could not be parsed: <%= code(file["error"]) %><%- elsif file["kind"] != "codeowners" -%>Parsed<%- elsif file["summary"]["effective"] -%>Effective<%- else -%>Ignored by GitHub, another CODEOWNERS takes precedence<%- end -%></td></tr>
+<%- end -%>
+    </tbody>
+  </table>
+<%- end -%>
+  <h3>Observed in merged pull requests</h3>
+<%- if !view.pulls_evaluated? -%>
+  <p class="empty">Not evaluated: <%= escape(view.pulls_reason) %>.</p>
+<%- elsif view.observed_agents.empty? -%>
+  <p class="empty">No agent involvement detected in the merged pull requests read.</p>
+<%- else -%>
+  <table>
+    <thead><tr><th>Agent</th><th class="number">Pull requests</th><th>Strongest signal</th></tr></thead>
+    <tbody>
+<%- view.observed_agents.each do |agent| -%>
+      <tr><td><%= escape(agent.name) %></td><td class="number"><%= agent.pulls %></td><td><%= agent.strong ? "Strong" : "Weak only" %></td></tr>
+<%- end -%>
+    </tbody>
+  </table>
+<%- end -%>
+</section>
+
+<section id="pull-requests">
+  <h2>Pull request sample</h2>
+<%- if !view.pulls_evaluated? -%>
+  <p class="empty">Not evaluated: <%= escape(view.pulls_reason) %>.</p>
+<%- elsif view.pull_rows.empty? -%>
+  <p class="empty">No pull requests were merged in the window.</p>
+<%- else -%>
+  <p><%= prose(view.window_sentence) %></p>
+  <table>
+    <thead><tr><th class="number">#</th><th>Title</th><th>Author</th><th>Merged</th><th>Agent signals</th><th>Human approval</th><th>Sensitive paths</th></tr></thead>
+    <tbody>
+<%- view.pull_rows.each do |row| -%>
+      <tr>
+        <td class="number"><%= row.number %></td>
+        <td><%= escape(row.title) %></td>
+        <td class="nowrap"><%= code(row.author) %></td>
+        <td class="nowrap"><%= escape(row.merged_on) %></td>
+        <td><%- if row.agents.empty? -%>None<%- else -%><%= row.agents.map { |agent| escape(agent) }.join(", ") %> (<%= row.strength %>)<%- end -%></td>
+        <td<%= ' class="unreviewed"' unless row.human_approval %>><%= row.human_approval ? "Yes" : "No" %></td>
+        <td><%= row.sensitive_categories.empty? ? "None" : row.sensitive_categories.map { |category| escape(view.category_label(category)) }.join(", ") %><%= " (file list truncated)" if row.files_truncated %></td>
+      </tr>
+<%- end -%>
+    </tbody>
+  </table>
+<%- end -%>
+</section>
+
+<section id="control-mapping">
+  <h2>Control mapping</h2>
+  <p><%= prose(CONTROLS_INTRO) %></p>
+<%- view.controls_by_framework.each do |framework, controls| -%>
+  <h3><%= escape(framework) %></h3>
+  <table>
+    <thead><tr><th>Control</th><th>Title</th><th class="number">Findings</th><th>Rules</th></tr></thead>
+    <tbody>
+<%- controls.each do |control| -%>
+      <tr><td><%= escape(control["id"]) %></td><td><%= escape(control["title"]) %></td><td class="number"><%= control["findings"] %></td><td><%= control["rules"].map { |rule| code(rule) }.join(" ") %></td></tr>
+<%- end -%>
+    </tbody>
+  </table>
+<%- end -%>
+</section>
+
+<section id="methodology">
+  <h2>Methodology and limitations</h2>
+  <ul>
+<%- LIMITATIONS.each do |limitation| -%>
+    <li><%= prose(limitation) %></li>
+<%- end -%>
+  </ul>
+</section>
+
+<section id="notes">
+  <h2>Manual review notes</h2>
+<%- if report.notes.to_s.strip.empty? -%>
+  <p class="empty"><%= NO_NOTES %></p>
+<%- else -%>
+  <div class="notes"><%= escape(report.notes.strip) %></div>
+<%- end -%>
+</section>
+
+<footer>
+  Generated on the operator's machine by varydn-audit <%= escape(VERSION) %>. Nothing in this page was uploaded, and it makes no network request.
+</footer>
+</body>
+</html>

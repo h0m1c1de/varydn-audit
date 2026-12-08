@@ -40,32 +40,7 @@ module Varydn
       end
 
       def executive_summary
-        [ "## Executive summary", finding_sentence, check_sentence, pull_sentence, severity_table, top_risks ]
-          .compact.join("\n\n")
-      end
-
-      def finding_sentence
-        counts = view.severity_counts
-        breakdown = SEVERITY_ORDER.map { |level| "#{counts.fetch(level)} #{level}" }.join(", ")
-        "#{count(report.findings.size, "finding")}: #{breakdown}."
-      end
-
-      def check_sentence
-        return "The policy checks did not run." if view.checks.empty?
-
-        tally = view.check_tally
-        "Of #{view.checks.size} policy checks, #{tally.fetch("failed")} failed, #{tally.fetch("passed")} passed, " \
-          "#{tally.fetch("not_evaluated")} could not be evaluated and #{tally.fetch("not_applicable")} did not apply."
-      end
-
-      def pull_sentence
-        return "Merged pull requests were not read: #{view.pulls_reason}." unless view.pulls_evaluated?
-
-        tally = view.pull_tally
-        "#{count(tally.fetch(:read), "merged pull request")} read since #{view.window.fetch("since")[0, 10]}. " \
-          "#{tally.fetch(:agent_involved)} showed agent involvement, #{tally.fetch(:without_human_approval)} " \
-          "merged without a human approval, and #{tally.fetch(:unreviewed_sensitive)} of those touched a " \
-          "sensitive path."
+        [ "## Executive summary", *view.summary_sentences, severity_table, top_risks ].join("\n\n")
       end
 
       def severity_table
@@ -88,16 +63,9 @@ module Varydn
         return "## Policy checks\n\nNot evaluated." if view.checks.empty?
 
         rows = view.checks.map do |check|
-          [ cell(check["title"]), CHECK_STATUS_LABELS.fetch(check["status"]), check_detail(check) ]
+          [ cell(check["title"]), CHECK_STATUS_LABELS.fetch(check["status"]), cell(view.check_detail(check)) ]
         end
         "## Policy checks\n\n#{table(%w[Check Status Detail], rows)}"
-      end
-
-      def check_detail(check)
-        return count(check["findings"], "finding") if check["status"] == "failed"
-
-        reason = check["reason"].to_s
-        cell(reason.empty? ? reason : "#{reason[0].upcase}#{reason[1..]}.".sub(/\.\.\z/, "."))
       end
 
       def limitations

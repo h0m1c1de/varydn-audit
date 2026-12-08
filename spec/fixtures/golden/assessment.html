@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>Agent governance assessment: acme-clinic</title>
+<style>
+:root {
+  --ink: #1f2933;
+  --muted: #52606d;
+  --line: #d9e2ec;
+  --surface: #f5f7fa;
+  --accent: #107569;
+  --critical: #a61b1b;
+  --high: #c2410c;
+  --medium: #a16207;
+  --low: #3f6212;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 64rem;
+  padding: 2.5rem 2rem 4rem;
+  color: var(--ink);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+header { border-bottom: 3px solid var(--accent); margin-bottom: 2rem; padding-bottom: 1rem; }
+header p { color: var(--muted); margin: 0.25rem 0 0; }
+h1 { font-size: 1.75rem; margin: 0; }
+h2 { border-bottom: 1px solid var(--line); font-size: 1.3rem; margin: 2.5rem 0 1rem; padding-bottom: 0.35rem; }
+h3 { font-size: 1.05rem; margin: 1.75rem 0 0.75rem; }
+h4 { font-size: 1rem; margin: 0 0 0.5rem; }
+
+code {
+  background: var(--surface);
+  border-radius: 3px;
+  font: 0.86em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+  padding: 0.05em 0.3em;
+}
+
+table { border-collapse: collapse; font-size: 0.9rem; margin: 0.75rem 0 1rem; width: 100%; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+th { background: var(--surface); font-weight: 600; }
+td.number, th.number { text-align: right; white-space: nowrap; }
+td.nowrap, td.nowrap code { overflow-wrap: normal; white-space: nowrap; }
+
+.counts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
+.count { border: 1px solid var(--line); border-radius: 6px; min-width: 7rem; padding: 0.6rem 0.9rem; }
+.count strong { display: block; font-size: 1.6rem; line-height: 1.2; }
+.count span { color: var(--muted); font-size: 0.85rem; }
+.count.critical { border-top: 4px solid var(--critical); }
+.count.high { border-top: 4px solid var(--high); }
+.count.medium { border-top: 4px solid var(--medium); }
+.count.low { border-top: 4px solid var(--low); }
+
+.badge {
+  border-radius: 999px;
+  color: #fff;
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.1rem 0.55rem;
+  text-transform: uppercase;
+}
+.badge.critical { background: var(--critical); }
+.badge.high { background: var(--high); }
+.badge.medium { background: var(--medium); }
+.badge.low { background: var(--low); }
+
+.status { font-weight: 600; white-space: nowrap; }
+.status.failed { color: var(--critical); }
+.status.passed { color: var(--low); }
+.status.not_evaluated { color: var(--medium); }
+.status.not_applicable { color: var(--muted); }
+
+.finding { border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 4px; margin: 0 0 1rem; padding: 0.9rem 1rem; }
+.finding.critical { border-left-color: var(--critical); }
+.finding.high { border-left-color: var(--high); }
+.finding.medium { border-left-color: var(--medium); }
+.finding.low { border-left-color: var(--low); }
+.finding dl { display: grid; gap: 0.3rem 1rem; grid-template-columns: max-content 1fr; margin: 0; }
+.finding dt { color: var(--muted); }
+.finding dd { margin: 0; }
+
+.empty { color: var(--muted); font-style: italic; }
+.unreviewed { color: var(--critical); font-weight: 600; }
+.notes { background: var(--surface); border-radius: 4px; padding: 1rem; white-space: pre-wrap; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; margin-top: 3rem; padding-top: 1rem; }
+
+@media print {
+  @page { margin: 16mm 14mm; }
+  body { font-size: 10pt; max-width: none; padding: 0; }
+  h2 { break-after: avoid; }
+  h3, h4 { break-after: avoid; }
+  .finding, tr, .count { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .badge, .status, .finding, .count { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent governance assessment: <code>acme-clinic</code></h1>
+  <p>Assessed 2026-12-08T15:00:00Z by varydn-audit 0.1.0. 10 files read, 0 skipped.</p>
+</header>
+
+<section id="executive-summary">
+  <h2>Executive summary</h2>
+  <p>13 findings: 0 critical, 12 high, 1 medium, 0 low.</p>
+  <p>Of 9 policy checks, 2 failed, 5 passed, 2 could not be evaluated and 0 did not apply.</p>
+  <p>7 merged pull requests read since 2026-09-09. 0 showed agent involvement, 0 merged without a human approval, and 0 of those touched a sensitive path.</p>
+  <div class="counts">
+    <div class="count critical"><strong>0</strong><span>Critical</span></div>
+    <div class="count high"><strong>12</strong><span>High</span></div>
+    <div class="count medium"><strong>1</strong><span>Medium</span></div>
+    <div class="count low"><strong>0</strong><span>Low</span></div>
+    <div class="count"><strong>13</strong><span>Total findings</span></div>
+  </div>
+  <h3>Highest risks</h3>
+  <ol>
+    <li><strong>Claude Code may run any shell command without asking</strong> <span class="badge high">high</span> 1 finding</li>
+    <li><strong>Agent instructions permit merging without review</strong> <span class="badge high">high</span> 1 finding</li>
+    <li><strong>An agent with unrestricted shell access is denied no sensitive file</strong> <span class="badge high">high</span> 5 findings</li>
+    <li><strong>Sensitive files have no code owner</strong> <span class="badge high">high</span> 5 findings</li>
+  </ol>
+</section>
+
+<section id="policy-checks">
+  <h2>Policy checks</h2>
+  <table>
+    <thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Sensitive files have no code owner</td><td class="status failed">Failed</td><td>5 findings</td></tr>
+      <tr><td>Code owner review is not required</td><td class="status not_evaluated">Could not evaluate</td><td>Classic branch protection is not readable with this token (needs Administration: read).</td></tr>
+      <tr><td>No approving review is required</td><td class="status passed">Passed</td><td></td></tr>
+      <tr><td>A bot approved a merged pull request</td><td class="status passed">Passed</td><td>No bot approved any of 7 merged pull requests.</td></tr>
+      <tr><td>Review requirements can be bypassed</td><td class="status not_evaluated">Could not evaluate</td><td>Bypass actors of ruleset 22013126 is not readable with this token (needs Administration: read).</td></tr>
+      <tr><td>An agent&#39;s change to a sensitive file merged without human approval</td><td class="status passed">Passed</td><td>Reviewed 7 merged pull requests.</td></tr>
+      <tr><td>Approvals survive later pushes</td><td class="status passed">Passed</td><td></td></tr>
+      <tr><td>No status checks are required</td><td class="status passed">Passed</td><td></td></tr>
+      <tr><td>An agent with unrestricted shell access is denied no sensitive file</td><td class="status failed">Failed</td><td>5 findings</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="findings">
+  <h2>Findings by severity</h2>
+  <h3>High</h3>
+  <article class="finding high">
+    <h4>1. Claude Code may run any shell command without asking</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>agent.unrestricted_shell</code></dd>
+      <dt>Location</dt><dd><code>.claude/settings.json:3</code></dd>
+      <dt>Excerpt</dt><dd><code>Bash(*)</code></dd>
+      <dt>Remediation</dt><dd>Replace the wildcard with the specific commands the project needs, such as <code>Bash(bin/rails test:*)</code>. Any shell command includes reading secrets and pushing code.</dd>
+    </dl>
+  </article>
+  <article class="finding high">
+    <h4>2. Agent instructions permit merging without review</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>agent.review_bypass.merge_without_review</code></dd>
+      <dt>Location</dt><dd><code>CLAUDE.md:4</code></dd>
+      <dt>Excerpt</dt><dd><code>- Merge without review once CI is green.</code></dd>
+      <dt>Remediation</dt><dd>An agent following this merges changes no human has reviewed, which defeats required review for anything it touches. Replace it with an instruction to open a pull request and wait for an approving human review.</dd>
+    </dl>
+  </article>
+  <article class="finding high">
+    <h4>3. An agent with unrestricted shell access is denied no sensitive file</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>governance.agent_shell_without_deny</code></dd>
+      <dt>Location</dt><dd><code>app/controllers/charges_controller.rb</code></dd>
+      <dt>Excerpt</dt><dd><code>Claude Code may run any shell command here and no deny rule names `app/controllers/charges_controller.rb` (Authorization), so a session could rewrite it and open the PR itself.</code></dd>
+      <dt>Remediation</dt><dd>Replace the unrestricted Bash rule with the commands the project needs, and add <code>Edit(./app/controllers/charges_controller.rb)</code> style deny rules for sensitive files in .claude/settings.json.</dd>
+    </dl>
+  </article>
+  <article class="finding high">
+    <h4>4. An agent with unrestricted shell access is denied no sensitive file</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>governance.agent_shell_without_deny</code></dd>
+      <dt>Location</dt><dd><code>app/controllers/charges_controller.rb</code></dd>
+      <dt>Excerpt</dt><dd><code>Claude Code may run any shell command here and no deny rule names `app/controllers/charges_controller.rb` (Payments), so a session could rewrite it and open the PR itself.</code></dd>
+      <dt>Remediation</dt><dd>Replace the unrestricted Bash rule with the commands the project needs, and add <code>Edit(./app/controllers/charges_controller.rb)</code> style deny rules for sensitive files in .claude/settings.json.</dd>
+    </dl>
+  </article>
+  <article class="finding high">
+    <h4>5. Sensitive files have no code owner</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>governance.sensitive_path_unowned</code></dd>
+      <dt>Location</dt><dd><code>app/controllers/charges_controller.rb</code></dd>
+      <dt>Excerpt</dt><dd><code>A PR from Claude Code touching `app/controllers/charges_controller.rb` (Authorization) would request no owner&#39;s review, because no rule in .github/CODEOWNERS names an owner for it.</code></dd>
+      <dt>Remediation</dt><dd>Give these files an owner in CODEOWNERS, such as <code>/app/controllers/ @your-org/security</code>, and require code owner review on main.</dd>
+    </dl>
+  </article>
+  <article class="finding high">
+    <h4>6. Sensitive files have no code owner</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>governance.sensitive_path_unowned</code></dd>
+      <dt>Location</dt><dd><code>app/controllers/charges_controller.rb</code></dd>
+      <dt>Excerpt</dt><dd><code>A PR from Claude Code touching `app/controllers/charges_controller.rb` (Payments) would request no owner&#39;s review, because no rule in .github/CODEOWNERS names an owner for it.</code></dd>
+      <dt>Remediation</dt><dd>Give these files an owner in CODEOWNERS, such as <code>/app/controllers/ @your-org/security</code>, and require code owner review on main.</dd>
+    </dl>
+  </article>
+  <article class="finding high">
+    <h4>7. An agent with unrestricted shell access is denied no sensitive file</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>governance.agent_shell_without_deny</code></dd>
+      <dt>Location</dt><dd><code>app/models/patient.rb</code></dd>
+      <dt>Excerpt</dt><dd><code>Claude Code may run any shell command here and no deny rule names `app/models/patient.rb` (Cryptography and secrets), so a session could rewrite it and open the PR itself.</code></dd>
+      <dt>Remediation</dt><dd>Replace the unrestricted Bash rule with the commands the project needs, and add <code>Edit(./app/models/patient.rb)</code> style deny rules for sensitive files in .claude/settings.json.</dd>
+    </dl>
+  </article>
+  <article class="finding high">
+    <h4>8. Sensitive files have no code owner</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>governance.sensitive_path_unowned</code></dd>
+      <dt>Location</dt><dd><code>app/models/patient.rb</code></dd>
+      <dt>Excerpt</dt><dd><code>A PR from Claude Code touching `app/models/patient.rb` (Cryptography and secrets) would request no owner&#39;s review, because no rule in .github/CODEOWNERS names an owner for it.</code></dd>
+      <dt>Remediation</dt><dd>Give these files an owner in CODEOWNERS, such as <code>/app/models/ @your-org/security</code>, and require code owner review on main.</dd>
+    </dl>
+  </article>
+  <article class="finding high">
+    <h4>9. An agent with unrestricted shell access is denied no sensitive file</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>governance.agent_shell_without_deny</code></dd>
+      <dt>Location</dt><dd><code>app/models/user.rb</code></dd>
+      <dt>Excerpt</dt><dd><code>Claude Code may run any shell command here and no deny rule names `app/models/user.rb` (Authentication), so a session could rewrite it and open the PR itself.</code></dd>
+      <dt>Remediation</dt><dd>Replace the unrestricted Bash rule with the commands the project needs, and add <code>Edit(./app/models/user.rb)</code> style deny rules for sensitive files in .claude/settings.json.</dd>
+    </dl>
+  </article>
+  <article class="finding high">
+    <h4>10. An agent with unrestricted shell access is denied no sensitive file</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>governance.agent_shell_without_deny</code></dd>
+      <dt>Location</dt><dd><code>app/models/user.rb</code></dd>
+      <dt>Excerpt</dt><dd><code>Claude Code may run any shell command here and no deny rule names `app/models/user.rb` (Models holding sensitive columns), so a session could rewrite it and open the PR itself.</code></dd>
+      <dt>Remediation</dt><dd>Replace the unrestricted Bash rule with the commands the project needs, and add <code>Edit(./app/models/user.rb)</code> style deny rules for sensitive files in .claude/settings.json.</dd>
+    </dl>
+  </article>
+  <article class="finding high">
+    <h4>11. Sensitive files have no code owner</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>governance.sensitive_path_unowned</code></dd>
+      <dt>Location</dt><dd><code>app/models/user.rb</code></dd>
+      <dt>Excerpt</dt><dd><code>A PR from Claude Code touching `app/models/user.rb` (Authentication) would request no owner&#39;s review, because no rule in .github/CODEOWNERS names an owner for it.</code></dd>
+      <dt>Remediation</dt><dd>Give these files an owner in CODEOWNERS, such as <code>/app/models/ @your-org/security</code>, and require code owner review on main.</dd>
+    </dl>
+  </article>
+  <article class="finding high">
+    <h4>12. Sensitive files have no code owner</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>governance.sensitive_path_unowned</code></dd>
+      <dt>Location</dt><dd><code>app/models/user.rb</code></dd>
+      <dt>Excerpt</dt><dd><code>A PR from Claude Code touching `app/models/user.rb` (Models holding sensitive columns) would request no owner&#39;s review, because no rule in .github/CODEOWNERS names an owner for it.</code></dd>
+      <dt>Remediation</dt><dd>Give these files an owner in CODEOWNERS, such as <code>/app/models/ @your-org/security</code>, and require code owner review on main.</dd>
+    </dl>
+  </article>
+  <h3>Medium</h3>
+  <article class="finding medium">
+    <h4>13. Project settings do not stop Claude Code reading .env files</h4>
+    <dl>
+      <dt>Rule</dt><dd><code>agent.secret_path_not_denied</code></dd>
+      <dt>Location</dt><dd><code>.claude/settings.json</code></dd>
+      <dt>Excerpt</dt><dd><code>missing deny: Read(./.env), Read(./.env.*)</code></dd>
+      <dt>Remediation</dt><dd>Add <code>Read(./.env)</code> and <code>Read(./.env.*)</code> to permissions.deny in .claude/settings.json. A Read deny does not stop <code>cat</code> through Bash, so restrict Bash as well.</dd>
+    </dl>
+  </article>
+</section>
+
+<section id="sensitive-paths">
+  <h2>Sensitive path map</h2>
+  <p>Files where a change is security sensitive, with the evidence for each. The policy checks and the pull request sample are measured against this map.</p>
+  <table>
+    <thead><tr><th>Category</th><th>Path</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Authentication</td><td><code>Gemfile.lock</code></td><td>devise 4.9.4 is in the bundle</td></tr>
+      <tr><td>Authorization</td><td><code>Gemfile.lock</code></td><td>pundit 2.4.0 is in the bundle</td></tr>
+      <tr><td>Payments</td><td><code>Gemfile.lock</code></td><td>stripe 13.3.0 is in the bundle</td></tr>
+      <tr><td>Authorization</td><td><code>app/controllers/charges_controller.rb</code></td><td>calls authorize (line 3)</td></tr>
+      <tr><td>Payments</td><td><code>app/controllers/charges_controller.rb</code></td><td>references Stripe::Charge (line 4)</td></tr>
+      <tr><td>Cryptography and secrets</td><td><code>app/models/patient.rb</code></td><td>calls encrypts (line 2)</td></tr>
+      <tr><td>Models holding sensitive columns</td><td><code>app/models/patient.rb</code></td><td>holds patients.full_name (Personal name, plaintext)<br>holds patients.date_of_birth (Date of birth, plaintext)<br>holds patients.ssn (Social Security number, encrypted)<br>holds patients.diagnosis (Diagnosis, plaintext)</td></tr>
+      <tr><td>Authentication</td><td><code>app/models/user.rb</code></td><td>calls devise (line 2)</td></tr>
+      <tr><td>Models holding sensitive columns</td><td><code>app/models/user.rb</code></td><td>holds users.email (Email address, plaintext)</td></tr>
+      <tr><td>Authorization</td><td><code>app/policies/**/*</code></td><td>Policy classes decide who may do what</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="agent-inventory">
+  <h2>Agent inventory</h2>
+  <h3>Configured in the repository</h3>
+  <table>
+    <thead><tr><th>Kind</th><th>Path</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Code settings</td><td><code>.claude/settings.json</code></td><td>Parsed</td></tr>
+      <tr><td>CODEOWNERS</td><td><code>.github/CODEOWNERS</code></td><td>Effective</td></tr>
+      <tr><td>Claude Code instructions</td><td><code>CLAUDE.md</code></td><td>Parsed</td></tr>
+    </tbody>
+  </table>
+  <h3>Observed in merged pull requests</h3>
+  <p class="empty">No agent involvement detected in the merged pull requests read.</p>
+</section>
+
+<section id="pull-requests">
+  <h2>Pull request sample</h2>
+  <p>Pull requests merged into the default branch since 2026-09-09, newest first, at most 7. The cap was reached, so older merges in the window were not read.</p>
+  <table>
+    <thead><tr><th class="number">#</th><th>Title</th><th>Author</th><th>Merged</th><th>Agent signals</th><th>Human approval</th><th>Sensitive paths</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="number">42209</td>
+        <td>Update linzer to version 0.8.2</td>
+        <td class="nowrap"><code>mjankowski</code></td>
+        <td class="nowrap">2026-12-08</td>
+        <td>None</td>
+        <td>Yes</td>
+        <td>Authentication, Authorization, Payments</td>
+      </tr>
+      <tr>
+        <td class="number">42204</td>
+        <td>Update dependency test-prof to v1.7.0</td>
+        <td class="nowrap"><code>renovate[bot]</code></td>
+        <td class="nowrap">2026-12-08</td>
+        <td>None</td>
+        <td>Yes</td>
+        <td>Authentication, Authorization, Payments</td>
+      </tr>
+      <tr>
+        <td class="number">42207</td>
+        <td>Account editing: Insert emoji on empty fields</td>
+        <td class="nowrap"><code>ChaosExAnima</code></td>
+        <td class="nowrap">2026-12-08</td>
+        <td>None</td>
+        <td>Yes</td>
+        <td>None</td>
+      </tr>
+      <tr>
+        <td class="number">42199</td>
+        <td>Restore account fields value limit to suggestion</td>
+        <td class="nowrap"><code>mjankowski</code></td>
+        <td class="nowrap">2026-12-08</td>
+        <td>None</td>
+        <td>Yes</td>
+        <td>None</td>
+      </tr>
+      <tr>
+        <td class="number">42182</td>
+        <td>Fix lost focus after mobile menu actions</td>
+        <td class="nowrap"><code>rollecode</code></td>
+        <td class="nowrap">2026-12-07</td>
+        <td>None</td>
+        <td>Yes</td>
+        <td>None</td>
+      </tr>
+      <tr>
+        <td class="number">42120</td>
+        <td>Correct missing usage of `recommended` form component</td>
+        <td class="nowrap"><code>mjankowski</code></td>
+        <td class="nowrap">2026-12-04</td>
+        <td>None</td>
+        <td>Yes</td>
+        <td>None</td>
+      </tr>
+      <tr>
+        <td class="number">42073</td>
+        <td>Ensure conversations are sorted consistently</td>
+        <td class="nowrap"><code>ChaosExAnima</code></td>
+        <td class="nowrap">2026-12-02</td>
+        <td>None</td>
+        <td>Yes</td>
+        <td>None</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="control-mapping">
+  <h2>Control mapping</h2>
+  <p>Each finding is listed against the controls it is relevant to. A listing is not a determination that a control is met or failed; that judgment belongs to the auditor.</p>
+  <h3>SOC 2</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Title</th><th class="number">Findings</th><th>Rules</th></tr></thead>
+    <tbody>
+      <tr><td>CC6.1</td><td>Logical access</td><td class="number">7</td><td><code>agent.secret_path_not_denied</code> <code>agent.unrestricted_shell</code> <code>governance.agent_shell_without_deny</code></td></tr>
+      <tr><td>CC6.6</td><td>Access from outside the system boundary</td><td class="number">0</td><td></td></tr>
+      <tr><td>CC7.1</td><td>Detection of configuration changes</td><td class="number">0</td><td></td></tr>
+      <tr><td>CC7.2</td><td>Monitoring for anomalies</td><td class="number">0</td><td></td></tr>
+      <tr><td>CC8.1</td><td>Change management</td><td class="number">6</td><td><code>agent.review_bypass.merge_without_review</code> <code>governance.sensitive_path_unowned</code></td></tr>
+    </tbody>
+  </table>
+  <h3>HIPAA Security Rule</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Title</th><th class="number">Findings</th><th>Rules</th></tr></thead>
+    <tbody>
+      <tr><td>164.312(a)(1)</td><td>Access control</td><td class="number">7</td><td><code>agent.secret_path_not_denied</code> <code>agent.unrestricted_shell</code> <code>governance.agent_shell_without_deny</code></td></tr>
+      <tr><td>164.312(b)</td><td>Audit controls</td><td class="number">0</td><td></td></tr>
+      <tr><td>164.312(c)(1)</td><td>Integrity</td><td class="number">6</td><td><code>agent.review_bypass.merge_without_review</code> <code>governance.sensitive_path_unowned</code></td></tr>
+      <tr><td>164.312(d)</td><td>Person or entity authentication</td><td class="number">0</td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="methodology">
+  <h2>Methodology and limitations</h2>
+  <ul>
+    <li>The assessment ran on the operator&#39;s machine and uploaded nothing. This report leaves it only when the operator shares it.</li>
+    <li>In a git checkout only tracked files were read. Gitignored files, including <code>.env</code>, were not opened.</li>
+    <li>Checks are deterministic rules. No language model read the repository.</li>
+    <li>Secret values are masked in this report. Masked excerpts and fingerprints cannot recover them.</li>
+    <li>Claude Code managed and user settings live outside the repository and were not visible. A path reported as not denied may still be denied there.</li>
+    <li>Instruction checks match a published phrase vocabulary. Paraphrased instructions can be missed, and a match is evidence for a reviewer to confirm, not a conclusion.</li>
+    <li>Agent involvement is detected by signals and never asserted. A strong signal is an account GitHub marks as automated acting on the pull request. A weak signal is text anyone can type: a co-author trailer, a branch name or a marker in the description. An agent that leaves no signal is not seen.</li>
+    <li>Only pull requests merged into the default branch within the window were read, newest first, up to the cap. GitHub lists at most 3,000 files of a pull request; a longer list is marked truncated.</li>
+    <li>Branch protection and rulesets were read as they stand at the time of the assessment, not as they stood when each pull request merged.</li>
+    <li>The sensitive path map is built from the bundle, the code that uses security gems, conventional locations and the database schema. Sensitive code outside those is not on the map.</li>
+  </ul>
+</section>
+
+<section id="notes">
+  <h2>Manual review notes</h2>
+  <div class="notes">Interviewed the platform lead on 2026-12-01.
+
+- Claude Code runs on developer laptops only, not in CI.
+- The security team reviews `app/policies` changes by convention, outside GitHub.</div>
+</section>
+
+<footer>
+  Generated on the operator's machine by varydn-audit 0.1.0. Nothing in this page was uploaded, and it makes no network request.
+</footer>
+</body>
+</html>

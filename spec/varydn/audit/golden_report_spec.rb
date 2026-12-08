@@ -37,6 +37,10 @@ RSpec.describe "The golden assessment report" do
     matches_golden("assessment.md", Varydn::Audit::MarkdownReport.new(report).render)
   end
 
+  it "renders report.html" do
+    matches_golden("assessment.html", Varydn::Audit::HtmlReport.new(report).render)
+  end
+
   it "renders report.json" do
     matches_golden("assessment.json", report.to_json)
   end

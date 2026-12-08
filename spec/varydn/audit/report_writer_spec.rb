@@ -13,13 +13,14 @@ RSpec.describe Varydn::Audit::ReportWriter do
 
   attr_reader :directory
 
-  it "writes the JSON and markdown reports readable only by the operator" do
-    written = described_class.new(directory).write(report)
+  it "writes the JSON, markdown and HTML reports readable only by the operator" do
+    json, markdown, html = described_class.new(directory).write(report)
 
-    expect(written).to eq([ directory.expand_path.join("report.json"), directory.expand_path.join("report.md") ])
-    expect(File.read(written.first)).to eq(report.to_json)
-    expect(File.read(written.last)).to eq(Varydn::Audit::MarkdownReport.new(report).render)
-    expect(written.map { |path| File.stat(path).mode & 0o777 }).to eq([ 0o600, 0o600 ])
+    expect([ json, markdown, html ]).to eq(%w[report.json report.md report.html].map { |name| directory.join(name) })
+    expect(File.read(json)).to eq(report.to_json)
+    expect(File.read(markdown)).to eq(Varydn::Audit::MarkdownReport.new(report).render)
+    expect(File.read(html)).to eq(Varydn::Audit::HtmlReport.new(report).render)
+    expect([ json, markdown, html ].map { |path| File.stat(path).mode & 0o777 }).to eq([ 0o600 ] * 3)
   end
 
   it "replaces an existing report and tightens its mode" do
@@ -36,7 +37,7 @@ RSpec.describe Varydn::Audit::ReportWriter do
   it "leaves no staging files behind" do
     described_class.new(directory).write(report)
 
-    expect(directory.children.map { |child| child.basename.to_s }.sort).to eq(%w[report.json report.md])
+    expect(directory.children.map { |child| child.basename.to_s }.sort).to eq(%w[report.html report.json report.md])
   end
 
   it "removes the staging file when the rename fails" do
