@@ -209,7 +209,8 @@ RSpec.describe Varydn::Audit::AgentConfiguration do
       configuration = inventory
       finding = configuration.findings.find { |candidate| candidate.rule_id == "config.unparseable" }
 
-      expect(finding).to have_attributes(file: ".claude/settings.json", line: 2, severity: "medium")
+      line = 2 if Gem::Version.new(JSON::VERSION) >= Gem::Version.new("2.10")
+      expect(finding).to have_attributes(file: ".claude/settings.json", line:, severity: "medium")
       expect(configuration.entries.map(&:path)).to eq([ ".claude/settings.json", "CLAUDE.md" ])
       expect(JSON.generate([ configuration.as_json, finding.as_json ])).not_to include("ghp_")
     end

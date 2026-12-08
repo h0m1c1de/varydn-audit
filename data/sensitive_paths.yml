@@ -1,0 +1,152 @@
+# What marks a file as sensitive. Gems are read from Gemfile.lock; their
+# constants and calls count as evidence only when the gem is locked, so an
+# application's own `Pay` or `authorize` is not taken for a gem's. Code rules
+# are Ruby and Rails built ins and always count. Constants match by full name
+# or as a namespace (`Stripe` matches `Stripe::Charge`); a dotted call names
+# its receiver (`active_record.encryption`).
+version: 1
+
+categories:
+  auth: Authentication
+  authz: Authorization
+  crypto: Cryptography and secrets
+  payments: Payments
+  sensitive_data: Models holding sensitive columns
+
+gems:
+  devise:
+    category: auth
+    constants: [Devise]
+    calls: [devise, devise_for, devise_scope]
+  rodauth-rails:
+    category: auth
+    constants: [Rodauth]
+  sorcery:
+    category: auth
+    constants: [Sorcery]
+    calls: [authenticates_with_sorcery!]
+  clearance:
+    category: auth
+    constants: [Clearance]
+  authlogic:
+    category: auth
+    constants: [Authlogic]
+    calls: [acts_as_authentic]
+  omniauth:
+    category: auth
+    constants: [OmniAuth]
+  doorkeeper:
+    category: auth
+    constants: [Doorkeeper]
+    calls: [use_doorkeeper, doorkeeper_authorize!]
+  warden:
+    category: auth
+    constants: [Warden]
+  jwt:
+    category: auth
+    constants: [JWT]
+  bcrypt:
+    category: auth
+    constants: [BCrypt]
+  webauthn:
+    category: auth
+    constants: [WebAuthn]
+  rotp:
+    category: auth
+    constants: [ROTP]
+  pundit:
+    category: authz
+    constants: [Pundit]
+    calls: [authorize, policy_scope, verify_authorized, verify_policy_scoped]
+  cancancan:
+    category: authz
+    constants: [CanCan]
+    calls: [load_and_authorize_resource, authorize_resource, authorize!]
+  action_policy:
+    category: authz
+    constants: [ActionPolicy]
+    calls: [authorize!, authorized_scope, allowed_to?]
+  rolify:
+    category: authz
+    constants: [Rolify]
+    calls: [rolify, resourcify]
+  lockbox:
+    category: crypto
+    constants: [Lockbox]
+    calls: [has_encrypted, encrypts_attached]
+  attr_encrypted:
+    category: crypto
+    constants: [AttrEncrypted]
+    calls: [attr_encrypted]
+  blind_index:
+    category: crypto
+    constants: [BlindIndex]
+    calls: [blind_index]
+  kms_encrypted:
+    category: crypto
+    constants: [KmsEncrypted]
+    calls: [has_kms_key]
+  rbnacl:
+    category: crypto
+    constants: [RbNaCl]
+  stripe:
+    category: payments
+    constants: [Stripe]
+  stripe_event:
+    category: payments
+    constants: [StripeEvent]
+  braintree:
+    category: payments
+    constants: [Braintree]
+  pay:
+    category: payments
+    constants: [Pay]
+    calls: [pay_customer, pay_merchant]
+  recurly:
+    category: payments
+    constants: [Recurly]
+  chargebee:
+    category: payments
+    constants: [ChargeBee]
+  adyen-ruby-api-library:
+    category: payments
+    constants: [Adyen]
+  paypal-server-sdk:
+    category: payments
+    constants: [PaypalServerSdk]
+  square.rb:
+    category: payments
+    constants: [Square]
+
+code:
+  - category: auth
+    calls: [has_secure_password, authenticate_by, generates_token_for]
+  - category: crypto
+    constants:
+      - OpenSSL
+      - ActiveRecord::Encryption
+      - ActiveSupport::MessageEncryptor
+      - ActiveSupport::MessageVerifier
+      - ActiveSupport::KeyGenerator
+    calls: [encrypts, active_record.encryption, message_verifier]
+
+# Files sensitive by where they are. A directory marks everything under it,
+# wherever it sits (an engine's app/policies too); file patterns match at any
+# depth.
+paths:
+  - category: authz
+    directory: app/policies
+    reason: Policy classes decide who may do what
+  - category: auth
+    files:
+      - app/controllers/**/sessions_controller.rb
+      - app/controllers/**/passwords_controller.rb
+      - app/controllers/**/registrations_controller.rb
+      - app/controllers/**/omniauth_callbacks_controller.rb
+    reason: Signs people in, resets passwords or creates accounts
+  - category: crypto
+    files: [config/credentials.yml.enc, config/credentials/*.yml.enc]
+    reason: Encrypted credentials
+  - category: crypto
+    files: [config/master.key, config/credentials/*.key]
+    reason: A credentials key is committed, which decrypts the credentials

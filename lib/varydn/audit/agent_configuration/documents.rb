@@ -18,6 +18,7 @@ module Varydn
 
           parsed
         rescue JSON::ParserError => error
+          # json before 2.10, the default gem in Ruby 3.3 and 3.4, names no line.
           raise ParseError.new(AgentConfiguration.scrub(error.message), line: error.message[/line (\d+)/, 1]&.to_i)
         end
 
