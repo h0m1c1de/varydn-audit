@@ -7,6 +7,7 @@ group :development, :test do
   gem "rake", "~> 13.2"
   gem "rspec", "~> 3.13"
   gem "simplecov", "~> 0.22", require: false
+  gem "webmock", "~> 3.25", require: false
   # Ruby 3.3's json requires ostruct, which Bundler warns about on stderr
   # unless the bundle names it. Users running the gem outside Bundler see no warning.
   gem "ostruct", "~> 0.6"

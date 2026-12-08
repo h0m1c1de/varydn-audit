@@ -9,6 +9,10 @@ end
 require "varydn/audit"
 require "stringio"
 require "tmpdir"
+require "webmock/rspec"
+
+# No spec reaches the network. GitHub is stubbed through spec/support/github.rb.
+WebMock.disable_net_connect!
 
 Dir[File.join(__dir__, "support", "**", "*.rb")].each { |support| require support }
 
