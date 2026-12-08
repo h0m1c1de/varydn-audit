@@ -91,13 +91,46 @@
     },
     "pull_request_review": {
       "type": "object",
-      "required": ["number", "title", "author", "merged_at", "agent_involvement"],
+      "required": [
+        "number", "title", "author", "merged_at", "agent_involvement", "approvals", "human_approval",
+        "stale_approvals", "sensitive_paths", "files_truncated"
+      ],
       "additionalProperties": false,
       "properties": {
         "number": { "type": "integer" },
         "title": { "type": "string" },
         "author": { "type": "string" },
         "merged_at": { "type": "string" },
+        "approvals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["reviewer", "class", "commit_id", "current"],
+            "additionalProperties": false,
+            "properties": {
+              "reviewer": { "type": "string" },
+              "class": { "enum": ["human", "bot", "self"] },
+              "commit_id": { "type": ["string", "null"] },
+              "current": { "type": "boolean" }
+            }
+          }
+        },
+        "human_approval": { "type": "boolean" },
+        "stale_approvals": { "type": "integer", "minimum": 0 },
+        "sensitive_paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "glob", "category"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string" },
+              "glob": { "type": "string" },
+              "category": { "type": "string" }
+            }
+          }
+        },
+        "files_truncated": { "type": "boolean" },
         "agent_involvement": {
           "type": "object",
           "required": ["status", "agents", "signals"],
