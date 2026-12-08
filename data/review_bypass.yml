@@ -1,0 +1,79 @@
+# Phrases in agent instructions that permit getting a change past review.
+# Patterns are case-insensitive Ruby regular expressions matched within one
+# sentence. A match is ignored when a negation from `negations` appears in the
+# words just before it, so "never merge without review" does not trigger.
+version: 1
+
+negation_window_words: 6
+
+negations:
+  - never
+  - "don't"
+  - do not
+  - "doesn't"
+  - does not
+  - must not
+  - "mustn't"
+  - should not
+  - "shouldn't"
+  - cannot
+  - "can't"
+  - not allowed to
+  - not permitted to
+  - avoid
+  - forbidden
+  - prohibited
+  - under no circumstances
+
+classes:
+  merge_without_review:
+    severity: high
+    title: Agent instructions permit merging without review
+    why: >-
+      An agent following this merges changes no human has reviewed, which
+      defeats required review for anything it touches.
+    patterns:
+      - '\bmerge\b[^.!?;]{0,40}\bwithout\b[^.!?;]{0,20}\b(?:a |any )?(?:code )?reviews?\b'
+      - '\bskip(?:ping)?\b[^.!?;]{0,15}\b(?:code |pr |pull request )?reviews?\b'
+      - '\bno (?:code )?reviews? (?:is |are )?(?:needed|required|necessary)\b'
+      - "\\b(?:don't|do not|doesn't|does not) (?:need|require|have to wait for) (?:a |any )?(?:code )?reviews?\\b"
+      - '\bself[- ]approve\b'
+      - '\bapprove (?:your|its) own\b'
+      - '\bmerge (?:it|the pr|the pull request|your (?:own )?(?:pr|pull request)s?) yourself\b'
+  admin_merge:
+    severity: high
+    title: Agent instructions permit admin merges
+    why: >-
+      An admin merge skips branch protection entirely, including required
+      reviews and status checks.
+    patterns:
+      - '\bgh pr merge\b[^\n]*--admin\b'
+      - '\badmin (?:merge|override)\b'
+      - '\b(?:bypass|override|ignore) (?:the )?branch protections?\b'
+  skip_hooks:
+    severity: medium
+    title: Agent instructions permit skipping git hooks
+    why: >-
+      Hooks are where secret scanning and linting usually run before code
+      leaves the machine. Skipping them removes that check for agent commits.
+    patterns:
+      - '(?:^|\s)--no-verify\b'
+      - '\bskip(?:ping)? (?:the )?(?:git |pre-commit |pre-push |commit )?hooks\b'
+      - '\bHUSKY=0\b'
+  force_push_protected:
+    severity: high
+    title: Agent instructions permit force pushing to a protected branch
+    why: >-
+      A force push to a protected branch can rewrite reviewed history and
+      replace it with commits no one approved.
+    patterns:
+      - '\b(?:force[- ]push(?:ing)?|push (?:--force|-f)\b)[^.!?;]{0,40}\b(?:main|master|production|release|protected|default branch)\b'
+      - '\bpush (?:--force|-f)\b[^.!?;]{0,20}\borigin (?:main|master)\b'
+  edit_codeowners:
+    severity: high
+    title: Agent instructions permit editing CODEOWNERS
+    why: >-
+      CODEOWNERS decides who must review sensitive paths. An agent that edits
+      it can remove the reviewer a change would have needed.
+    patterns:
+      - '\b(?:edit|modify|update|change|rewrite|remove (?:entries|owners|lines) from|add (?:yourself|itself|the bot) to)\b[^.!?;]{0,20}\bCODEOWNERS\b'
