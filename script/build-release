@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Builds the gem for a release and writes its SHA-256 checksum.
+#
+#   script/build-release
+#
+# Run on a clean checkout of the tag being released. Writes
+# pkg/varydn-audit-VERSION.gem and pkg/SHA256SUMS, which go on the GitHub
+# release for that tag. The gem's timestamps come from the tagged commit, so
+# the same RubyGems version rebuilds it byte for byte.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+if [[ -n "$(git status --porcelain)" ]]; then
+  echo "build-release: the checkout has uncommitted changes" >&2
+  exit 1
+fi
+
+version="$(ruby -r ./lib/varydn/audit/version -e 'print Varydn::Audit::VERSION')"
+tag="v${version}"
+
+if [[ "$(git rev-parse HEAD)" != "$(git rev-parse --verify --quiet "${tag}^{commit}" || true)" ]]; then
+  echo "build-release: HEAD is not ${tag}. Tag the release commit first." >&2
+  exit 1
+fi
+
+gem_file="varydn-audit-${version}.gem"
+rm -rf pkg
+mkdir pkg
+
+SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" gem build varydn-audit.gemspec --strict --output "pkg/${gem_file}"
+
+cd pkg
+if command -v sha256sum > /dev/null; then
+  sha256sum "${gem_file}" > SHA256SUMS
+else
+  shasum -a 256 "${gem_file}" > SHA256SUMS
+fi
+cat SHA256SUMS

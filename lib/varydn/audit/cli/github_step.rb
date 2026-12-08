@@ -49,7 +49,9 @@ module Varydn
           slug = @settings[:slug] || Github::Remote.slug(path)
           return Github::Collection.skipped("origin is not a github.com remote; pass --github OWNER/NAME") unless slug
 
-          Github::Collection.new(client: @client || build_client, slug:, window: @settings[:window])
+          client = @client || build_client
+          announce(slug)
+          Github::Collection.new(client:, slug:, window: @settings[:window])
         rescue Github::Error => error
           Github::Collection.skipped(error.message)
         end
@@ -70,6 +72,14 @@ module Varydn
           output = @settings[:output]
           cache = Github::Cache.new(output, refresh: @settings[:refresh]) if output
           Github::Client.new(credential: Github::Credential.resolve, cache:)
+        end
+
+        # Reading a few hundred pull requests takes minutes, so say so before
+        # the wait rather than look hung. On stderr, which carries progress.
+        def announce(slug)
+          window = @settings[:window]
+          @stderr.puts "Reading #{slug} from GitHub: branch protection and up to #{window.max_pulls} pull requests " \
+                       "merged since #{window.since.to_date.iso8601}. This can take a few minutes."
         end
 
         def plan_note(protection)

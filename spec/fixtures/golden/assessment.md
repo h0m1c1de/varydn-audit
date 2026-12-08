@@ -34,7 +34,7 @@ Highest risks:
 | Code owner review is not required | Could not evaluate | Classic branch protection is not readable with this token (needs Administration: read). |
 | No approving review is required | Passed |  |
 | A bot approved a merged pull request | Passed | No bot approved any of 7 merged pull requests. |
-| Review requirements can be bypassed | Could not evaluate | Bypass actors of ruleset 22013126 is not readable with this token (needs Administration: read). |
+| Review requirements can be bypassed | Could not evaluate | Bypass list of ruleset 22013126 is not readable with this token (needs Administration: read). |
 | An agent's change to a sensitive file merged without human approval | Passed | Reviewed 7 merged pull requests. |
 | Approvals survive later pushes | Passed |  |
 | No status checks are required | Passed |  |

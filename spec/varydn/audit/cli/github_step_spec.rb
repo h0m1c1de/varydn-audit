@@ -86,6 +86,9 @@ RSpec.describe "assess and GitHub" do
     replay("merged_pulls_paginated", "--output", @root.join("out").to_s)
 
     expect(report["github"]["merged_pulls"]).to include("status" => "evaluated", "count" => 7, "max_pulls" => 7)
+    expect(stderr.string).to start_with("Reading mastodon/mastodon from GitHub: branch protection and up to 7 pull " \
+                                        "requests merged since ")
+    expect(stderr.string).to end_with(". This can take a few minutes.\n")
     expect(schema.validate(report).map { |error| error["error"] }).to be_empty
   end
 

@@ -78,7 +78,7 @@ module Varydn
           return if ruleset.bypass_readable?
 
           @not_readable << {
-            "part" => "bypass actors of #{ruleset.source}", "status" => ruleset.visible? ? 200 : 404,
+            "part" => "bypass list of #{ruleset.source}", "status" => ruleset.visible? ? 200 : 404,
             "permission" => BYPASS_PERMISSION,
             "message" => ruleset.visible? ? "GitHub omits bypass actors for this token" : "the ruleset is not visible"
           }

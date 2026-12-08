@@ -236,13 +236,13 @@ RSpec.describe Varydn::Audit::Governance do
     end
 
     it "could not evaluate when who may bypass is unreadable" do
-      hidden = { "part" => "bypass actors of ruleset 501", "status" => 200, "permission" => "Administration: read",
+      hidden = { "part" => "bypass list of ruleset 501", "status" => 200, "permission" => "Administration: read",
                  "message" => "GitHub omits bypass actors for this token" }
       result = governance_result(check, protected_by(for_admins: nil, not_readable: [ hidden ]))
 
       expect(result).to have_attributes(
         status: "not_evaluated",
-        reason: "bypass actors of ruleset 501 is not readable with this token (needs Administration: read)"
+        reason: "bypass list of ruleset 501 is not readable with this token (needs Administration: read)"
       )
     end
 
