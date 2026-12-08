@@ -17,25 +17,25 @@ output directory you choose, in files only your account can read.
 
 Requires Ruby 3.3 or later. The gem has no runtime dependencies.
 
-Each release is a git tag, `v0.1.0` for this version, with the built gem and its
+Each release is a git tag, `v0.1.1` for this version, with the built gem and its
 SHA-256 checksum attached to the GitHub release of that tag. Download both,
 check the gem against the checksum, then install the file you checked:
 
 ```
-gh release download v0.1.0 --repo h0m1c1de/varydn-audit --pattern 'varydn-audit-0.1.0.gem' --pattern SHA256SUMS
+gh release download v0.1.1 --repo h0m1c1de/varydn-audit --pattern 'varydn-audit-0.1.1.gem' --pattern SHA256SUMS
 shasum -a 256 -c SHA256SUMS
-gem install --local ./varydn-audit-0.1.0.gem
+gem install --local ./varydn-audit-0.1.1.gem
 varydn-audit --version
 ```
 
-`shasum -c` must print `varydn-audit-0.1.0.gem: OK`. On Linux, `sha256sum -c
+`shasum -c` must print `varydn-audit-0.1.1.gem: OK`. On Linux, `sha256sum -c
 SHA256SUMS` does the same. Do not install a gem whose checksum does not match.
 
 The checksum is also in the release notes. It cannot be printed in this README,
 since the README is inside the gem it would describe.
 
 To read the source you are installing, check out the tag:
-`git clone --branch v0.1.0 https://github.com/h0m1c1de/varydn-audit.git`.
+`git clone --branch v0.1.1 https://github.com/h0m1c1de/varydn-audit.git`.
 `script/build-release` on that checkout rebuilds the gem with the tagged
 commit's timestamps.
 

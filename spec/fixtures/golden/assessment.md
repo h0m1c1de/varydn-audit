@@ -1,6 +1,6 @@
 # Agent governance assessment: `acme-clinic`
 
-Assessed 2026-12-08T15:00:00Z by varydn-audit 0.1.0.
+Assessed 2026-12-08T15:00:00Z by varydn-audit 0.1.1.
 10 files read, 0 skipped.
 
 ## Executive summary

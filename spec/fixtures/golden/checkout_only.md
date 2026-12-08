@@ -1,6 +1,6 @@
 # Agent governance assessment: `acme-health`
 
-Assessed 2026-11-28T09:00:00Z by varydn-audit 0.1.0.
+Assessed 2026-11-28T09:00:00Z by varydn-audit 0.1.1.
 6 files read, 1 skipped.
 
 ## Executive summary
