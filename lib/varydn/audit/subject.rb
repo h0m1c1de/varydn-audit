@@ -12,6 +12,10 @@ module Varydn
       def agent_configuration
         @agent_configuration ||= AgentConfiguration.new(repository)
       end
+
+      def schema
+        @schema ||= Schema.new(repository)
+      end
     end
   end
 end
