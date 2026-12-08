@@ -40,8 +40,8 @@ RSpec.describe Varydn::Audit::Github::BranchProtection do
                                              "status_checks" => [ "buildkite/rails" ])
       expect(result["not_readable"].map { |entry| entry.values_at("part", "permission") }).to eq(
         [ [ "classic branch protection", "Administration: read" ],
-          [ "bypass actors of ruleset 3329369", "Administration: read" ],
-          [ "bypass actors of ruleset 26563915", "Administration: read" ] ]
+          [ "bypass list of ruleset 3329369", "Administration: read" ],
+          [ "bypass list of ruleset 26563915", "Administration: read" ] ]
       )
     end
 
@@ -97,7 +97,7 @@ RSpec.describe Varydn::Audit::Github::BranchProtection do
 
       expect(result["effective"]).to include("required_approvals" => 1)
       expect(result["rulesets"]["in_force"].first).to include("name" => nil, "enforcement" => "active")
-      expect(result["not_readable"].first).to include("part" => "bypass actors of ruleset 9", "status" => 404)
+      expect(result["not_readable"].first).to include("part" => "bypass list of ruleset 9", "status" => 404)
     end
   end
 

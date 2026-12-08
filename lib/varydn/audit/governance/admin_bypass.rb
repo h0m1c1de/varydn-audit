@@ -89,7 +89,7 @@ module Varydn
         end
 
         def bypass_unreadable
-          hidden = protection["not_readable"].select { |part| part["part"].start_with?("bypass actors") }
+          hidden = protection["not_readable"].select { |part| part["part"].start_with?("bypass list") }
           return "Who may bypass the rulesets is not readable" if hidden.empty?
 
           context.unreadable_reason(hidden)

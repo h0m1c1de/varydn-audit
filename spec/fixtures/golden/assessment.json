@@ -150,7 +150,7 @@
           "message": "Not Found"
         },
         {
-          "part": "bypass actors of ruleset 22013126",
+          "part": "bypass list of ruleset 22013126",
           "status": 200,
           "permission": "Administration: read",
           "message": "GitHub omits bypass actors for this token"
@@ -815,7 +815,7 @@
       "id": "admin_bypass",
       "title": "Review requirements can be bypassed",
       "status": "not_evaluated",
-      "reason": "bypass actors of ruleset 22013126 is not readable with this token (needs Administration: read)",
+      "reason": "bypass list of ruleset 22013126 is not readable with this token (needs Administration: read)",
       "findings": 0
     },
     {

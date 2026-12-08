@@ -34,7 +34,7 @@ Highest risks:
 | Code owner review is not required | Could not evaluate | Classic branch protection is not readable with this token (needs Administration: read). |
 | No approving review is required | Passed |  |
 | A bot approved a merged pull request | Passed | No bot approved any of 7 merged pull requests. |
-| Review requirements can be bypassed | Could not evaluate | Bypass actors of ruleset 22013126 is not readable with this token (needs Administration: read). |
+| Review requirements can be bypassed | Could not evaluate | Bypass list of ruleset 22013126 is not readable with this token (needs Administration: read). |
 | An agent's change to a sensitive file merged without human approval | Passed | Reviewed 7 merged pull requests. |
 | Approvals survive later pushes | Passed |  |
 | No status checks are required | Passed |  |
@@ -63,6 +63,7 @@ Highest risks:
 - Rule: `governance.agent_shell_without_deny`
 - Location: `app/controllers/charges_controller.rb`
 - Excerpt: ``Claude Code may run any shell command here and no deny rule names `app/controllers/charges_controller.rb` (Authorization), so a session could rewrite it and open the PR itself.``
+- Scope: Files in this category that no deny rule names: 2.
 - Remediation: Replace the unrestricted Bash rule with the commands the project needs, and add `Edit(./app/controllers/charges_controller.rb)` style deny rules for sensitive files in .claude/settings.json.
 
 #### 4. An agent with unrestricted shell access is denied no sensitive file
@@ -70,6 +71,7 @@ Highest risks:
 - Rule: `governance.agent_shell_without_deny`
 - Location: `app/controllers/charges_controller.rb`
 - Excerpt: ``Claude Code may run any shell command here and no deny rule names `app/controllers/charges_controller.rb` (Payments), so a session could rewrite it and open the PR itself.``
+- Scope: Files in this category that no deny rule names: 1.
 - Remediation: Replace the unrestricted Bash rule with the commands the project needs, and add `Edit(./app/controllers/charges_controller.rb)` style deny rules for sensitive files in .claude/settings.json.
 
 #### 5. Sensitive files have no code owner
@@ -77,6 +79,7 @@ Highest risks:
 - Rule: `governance.sensitive_path_unowned`
 - Location: `app/controllers/charges_controller.rb`
 - Excerpt: ``A PR from Claude Code touching `app/controllers/charges_controller.rb` (Authorization) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.``
+- Scope: Files in this category without a code owner: 1.
 - Remediation: Give these files an owner in CODEOWNERS, such as `/app/controllers/ @your-org/security`, and require code owner review on main.
 
 #### 6. Sensitive files have no code owner
@@ -84,6 +87,7 @@ Highest risks:
 - Rule: `governance.sensitive_path_unowned`
 - Location: `app/controllers/charges_controller.rb`
 - Excerpt: ``A PR from Claude Code touching `app/controllers/charges_controller.rb` (Payments) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.``
+- Scope: Files in this category without a code owner: 1.
 - Remediation: Give these files an owner in CODEOWNERS, such as `/app/controllers/ @your-org/security`, and require code owner review on main.
 
 #### 7. An agent with unrestricted shell access is denied no sensitive file
@@ -91,6 +95,7 @@ Highest risks:
 - Rule: `governance.agent_shell_without_deny`
 - Location: `app/models/patient.rb`
 - Excerpt: ``Claude Code may run any shell command here and no deny rule names `app/models/patient.rb` (Cryptography and secrets), so a session could rewrite it and open the PR itself.``
+- Scope: Files in this category that no deny rule names: 1.
 - Remediation: Replace the unrestricted Bash rule with the commands the project needs, and add `Edit(./app/models/patient.rb)` style deny rules for sensitive files in .claude/settings.json.
 
 #### 8. Sensitive files have no code owner
@@ -98,6 +103,7 @@ Highest risks:
 - Rule: `governance.sensitive_path_unowned`
 - Location: `app/models/patient.rb`
 - Excerpt: ``A PR from Claude Code touching `app/models/patient.rb` (Cryptography and secrets) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.``
+- Scope: Files in this category without a code owner: 1.
 - Remediation: Give these files an owner in CODEOWNERS, such as `/app/models/ @your-org/security`, and require code owner review on main.
 
 #### 9. An agent with unrestricted shell access is denied no sensitive file
@@ -105,6 +111,7 @@ Highest risks:
 - Rule: `governance.agent_shell_without_deny`
 - Location: `app/models/user.rb`
 - Excerpt: ``Claude Code may run any shell command here and no deny rule names `app/models/user.rb` (Authentication), so a session could rewrite it and open the PR itself.``
+- Scope: Files in this category that no deny rule names: 1.
 - Remediation: Replace the unrestricted Bash rule with the commands the project needs, and add `Edit(./app/models/user.rb)` style deny rules for sensitive files in .claude/settings.json.
 
 #### 10. An agent with unrestricted shell access is denied no sensitive file
@@ -112,6 +119,7 @@ Highest risks:
 - Rule: `governance.agent_shell_without_deny`
 - Location: `app/models/user.rb`
 - Excerpt: ``Claude Code may run any shell command here and no deny rule names `app/models/user.rb` (Models holding sensitive columns), so a session could rewrite it and open the PR itself.``
+- Scope: Files in this category that no deny rule names: 2.
 - Remediation: Replace the unrestricted Bash rule with the commands the project needs, and add `Edit(./app/models/user.rb)` style deny rules for sensitive files in .claude/settings.json.
 
 #### 11. Sensitive files have no code owner
@@ -119,6 +127,7 @@ Highest risks:
 - Rule: `governance.sensitive_path_unowned`
 - Location: `app/models/user.rb`
 - Excerpt: ``A PR from Claude Code touching `app/models/user.rb` (Authentication) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.``
+- Scope: Files in this category without a code owner: 1.
 - Remediation: Give these files an owner in CODEOWNERS, such as `/app/models/ @your-org/security`, and require code owner review on main.
 
 #### 12. Sensitive files have no code owner
@@ -126,6 +135,7 @@ Highest risks:
 - Rule: `governance.sensitive_path_unowned`
 - Location: `app/models/user.rb`
 - Excerpt: ``A PR from Claude Code touching `app/models/user.rb` (Models holding sensitive columns) would request no owner's review, because no rule in .github/CODEOWNERS names an owner for it.``
+- Scope: Files in this category without a code owner: 2.
 - Remediation: Give these files an owner in CODEOWNERS, such as `/app/models/ @your-org/security`, and require code owner review on main.
 
 ### Medium

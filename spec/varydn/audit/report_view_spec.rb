@@ -67,4 +67,25 @@ RSpec.describe Varydn::Audit::ReportView do
   it "falls back to the id of an agent the vocabulary does not name" do
     expect(view.agent_name("someone_new")).to eq("someone_new")
   end
+
+  describe "#finding_scope" do
+    def unowned(count, listed)
+      files = Array.new(listed) { |index| "app/models/model_#{index}.rb" }
+      build_finding(rule_id: "governance.sensitive_path_unowned",
+                    evidence: { "unowned_count" => count, "unowned_files" => files })
+    end
+
+    it "gives how many files a finding stands for" do
+      expect(view.finding_scope(unowned(3, 3))).to eq("Files in this category without a code owner: 3.")
+    end
+
+    it "says when report.json lists only some of them" do
+      expect(view.finding_scope(unowned(179, 20)))
+        .to eq("Files in this category without a code owner: 179. report.json lists the first 20.")
+    end
+
+    it "has nothing to say about a finding at one location" do
+      expect(view.finding_scope(build_finding)).to be_nil
+    end
+  end
 end

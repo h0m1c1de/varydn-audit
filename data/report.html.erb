@@ -72,6 +72,9 @@
 <%- unless finding.excerpt.strip.empty? -%>
       <dt>Excerpt</dt><dd><%= code(finding.excerpt) %></dd>
 <%- end -%>
+<%- if (scope = view.finding_scope(finding)) -%>
+      <dt>Scope</dt><dd><%= escape(scope) %></dd>
+<%- end -%>
 <%- if finding.occurrences > 1 -%>
       <dt>Occurrences</dt><dd><%= finding.occurrences %></dd>
 <%- end -%>
