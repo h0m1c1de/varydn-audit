@@ -115,17 +115,21 @@ module Varydn
         # without a slash matches the file name at any depth, one with a slash
         # is anchored at the project root. `//` and `~/` paths are absolute and
         # cannot name a file in this repository.
-        def denies_read?(rule, path)
+        def denies_read?(rule, path, tools: [ "Read" ])
           match = rule.strip.match(RULE)
-          return false unless match && match[:tool] == "Read"
-          return true if match[:pattern].nil? || match[:pattern] == "**"
+          return false unless match && tools.include?(match[:tool])
 
-          pattern = match[:pattern].strip
+          pattern_covers?(match[:pattern], path)
+        end
+
+        def pattern_covers?(pattern, path)
+          return true if pattern.nil? || pattern == "**"
+
+          pattern = pattern.strip
           return false if pattern.start_with?("//", "~")
 
           pattern = pattern.delete_prefix("./").delete_prefix("/")
-          target = pattern.include?("/") ? path : File.basename(path)
-          File.fnmatch(pattern, target, MATCH_FLAGS)
+          File.fnmatch(pattern, pattern.include?("/") ? path : File.basename(path), MATCH_FLAGS)
         end
 
         def line_of(subject, path, needle)

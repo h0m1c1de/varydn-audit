@@ -6,7 +6,8 @@ module Varydn
 
     # Checks run by `assess`. Each responds to #call(subject) and returns findings.
     def self.checks
-      [ ->(subject) { subject.agent_configuration.findings }, Checks::ClaudeSettings, Checks::ReviewBypass ]
+      [ ->(subject) { subject.agent_configuration.findings }, Checks::ClaudeSettings, Checks::ReviewBypass,
+        ->(subject) { subject.governance.findings } ]
     end
   end
 end
@@ -65,6 +66,19 @@ require_relative "audit/github/merged_pulls"
 require_relative "audit/github/collection"
 require_relative "audit/checks/claude_settings"
 require_relative "audit/checks/review_bypass"
+require_relative "audit/codeowners"
+require_relative "audit/governance"
+require_relative "audit/governance/context"
+require_relative "audit/governance/check"
+require_relative "audit/governance/sensitive_path_unowned"
+require_relative "audit/governance/code_owner_review_not_required"
+require_relative "audit/governance/no_required_approvals"
+require_relative "audit/governance/bot_approval_observed"
+require_relative "audit/governance/admin_bypass"
+require_relative "audit/governance/agent_change_unreviewed"
+require_relative "audit/governance/stale_approvals_kept"
+require_relative "audit/governance/no_required_status_checks"
+require_relative "audit/governance/agent_shell_without_deny"
 require_relative "audit/assessment"
 require_relative "audit/cli"
 require_relative "audit/cli/github_step"

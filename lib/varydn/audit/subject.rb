@@ -32,6 +32,15 @@ module Varydn
         @pull_request_review ||= PullRequestReview.new(github, sensitive_paths:)
       end
 
+      def governance
+        @governance ||= Governance.new(self)
+      end
+
+      # The adversarial checks' results, when they ran.
+      def governance_results
+        @governance ? @governance.as_json : []
+      end
+
       def sensitive_paths
         @sensitive_paths ||= SensitivePaths.new(repository, sensitive_columns:)
       end

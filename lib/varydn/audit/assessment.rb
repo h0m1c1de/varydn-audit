@@ -27,7 +27,7 @@ module Varydn
 
         Report.new(root: @root, findings:, started_at:, finished_at: @clock.call, files_scanned: repository.files.size,
                    skipped: repository.skipped, agent_configuration:, github: subject.github.as_json,
-                   pull_requests: subject.pull_request_review.as_json)
+                   pull_requests: subject.pull_request_review.as_json, checks: subject.governance_results)
       end
     end
   end
