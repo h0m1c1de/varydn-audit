@@ -9,7 +9,26 @@ module Varydn
       # Tests, schema dumps and migrations name these gems without being them.
       SKIPPED_SEGMENTS = %w[spec test features db].freeze
 
-      Entry = Data.define(:glob, :category, :reasons) do
+      # `gems` is set only for a lockfile, to the security gems that put it on
+      # the map. Any other entry makes every change to its files sensitive.
+      Entry = Data.define(:glob, :category, :reasons, :gems) do
+        def initialize(glob:, category:, reasons:, gems: nil) = super
+
+        # One entry for a file and category from several. If any of them
+        # marks the whole file, so does the result.
+        def self.combine(entries)
+          gems = entries.map(&:gems).reduce(:|) if entries.none? { |entry| entry.gems.nil? }
+          new(glob: entries.first.glob, category: entries.first.category,
+              reasons: entries.flat_map(&:reasons).uniq.freeze, gems: gems&.freeze)
+        end
+
+        # A lockfile change is sensitive when it changes the lines of one of
+        # its security gems, or when the diff is unknown. Bumping an unrelated
+        # dependency is not a change to authentication.
+        def sensitive_change?(file)
+          gems.nil? || file.changed_gems.nil? || file.changed_gems.intersect?(gems)
+        end
+
         def as_json = { "glob" => glob, "category" => category, "reasons" => reasons }
       end
 
@@ -71,12 +90,15 @@ module Varydn
         used = evidence.filter_map { |item| item.rule.gem }.uniq
         bundle.locks.flat_map do |lock|
           rules.gems.filter_map do |name, rule|
-            version = lock.versions[name] or next
-            unused = ", and no code references it" unless used.include?(name)
-            Entry.new(glob: lock.path, category: rule.category,
-                      reasons: [ "#{name} #{version} is in the bundle#{unused}" ])
+            lock_entry(lock, name, rule.category, used:) if lock.versions.key?(name)
           end
         end
+      end
+
+      def lock_entry(lock, name, category, used:)
+        unused = ", and no code references it" unless used.include?(name)
+        Entry.new(glob: lock.path, category:, gems: Set[name],
+                  reasons: [ "#{name} #{lock.versions.fetch(name)} is in the bundle#{unused}" ])
       end
 
       def data_entries(sensitive_columns)
@@ -89,8 +111,8 @@ module Varydn
       end
 
       def merge(entries)
-        merged = entries.group_by { |entry| [ entry.glob, entry.category ] }.map do |(glob, category), group|
-          Entry.new(glob:, category:, reasons: group.flat_map(&:reasons).uniq.freeze)
+        merged = entries.group_by { |entry| [ entry.glob, entry.category ] }.values.map do |group|
+          Entry.combine(group)
         end
         merged.sort_by { |entry| [ entry.glob, entry.category ] }.freeze
       end

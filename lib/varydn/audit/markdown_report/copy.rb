@@ -49,7 +49,9 @@ module Varydn
           "Branch protection and rulesets were read as they stand at the time of the assessment, not as they " \
           "stood when each pull request merged.",
           "The sensitive path map is built from the bundle, the code that uses security gems, conventional " \
-          "locations and the database schema. Sensitive code outside those is not on the map."
+          "locations and the database schema. Sensitive code outside those is not on the map. A pull request " \
+          "touches a lockfile sensitively only when its diff changes a security gem's lines, so routine " \
+          "dependency updates are not counted; a lockfile diff GitHub does not show is counted."
         ].freeze
 
         NO_NOTES = "None provided.".freeze

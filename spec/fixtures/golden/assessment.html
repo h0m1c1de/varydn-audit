@@ -429,7 +429,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8r
     <li>Agent involvement is detected by signals and never asserted. A strong signal is an account GitHub marks as automated acting on the pull request. A weak signal is text anyone can type: a co-author trailer, a branch name or a marker in the description. An agent that leaves no signal is not seen.</li>
     <li>Only pull requests merged into the default branch within the window were read, newest first, up to the cap. GitHub lists at most 3,000 files of a pull request; a longer list is marked truncated.</li>
     <li>Branch protection and rulesets were read as they stand at the time of the assessment, not as they stood when each pull request merged.</li>
-    <li>The sensitive path map is built from the bundle, the code that uses security gems, conventional locations and the database schema. Sensitive code outside those is not on the map.</li>
+    <li>The sensitive path map is built from the bundle, the code that uses security gems, conventional locations and the database schema. Sensitive code outside those is not on the map. A pull request touches a lockfile sensitively only when its diff changes a security gem&#39;s lines, so routine dependency updates are not counted; a lockfile diff GitHub does not show is counted.</li>
   </ul>
 </section>
 

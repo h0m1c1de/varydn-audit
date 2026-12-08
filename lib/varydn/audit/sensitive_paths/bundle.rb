@@ -11,9 +11,11 @@ module Varydn
 
         attr_reader :locks, :problems
 
+        def self.lockfile?(path) = LOCKFILES.include?(File.basename(path))
+
         def initialize(repository)
           @problems = []
-          @locks = repository.files.select { |file| LOCKFILES.include?(File.basename(file.path)) }
+          @locks = repository.files.select { |file| self.class.lockfile?(file.path) }
                              .filter_map { |file| parse(file) }.freeze
           @problems.freeze
         end

@@ -151,6 +151,14 @@ RSpec.describe Varydn::Audit::SensitivePaths do
     )
   end
 
+  it "records which security gems put a lockfile on the map, and none for other files" do
+    lockfile({ "devise" => "5.0.4", "warden" => "1.2.9", "sidekiq" => "8.1.8" })
+    write("app/policies/post_policy.rb", "class PostPolicy\nend\n")
+
+    expect(entry("Gemfile.lock", "auth").gems).to eq(Set["devise", "warden"])
+    expect(entry("app/policies/**/*", "authz").gems).to be_nil
+  end
+
   it "reports a lockfile Bundler cannot read" do
     write("Gemfile.lock", "GEM\n  remote: https://rubygems.org/\n  specs:\n<<<<<<< HEAD\n    rails (8.1.0)\n")
     write("app/controllers/posts_controller.rb", "class PostsController\n  def show = authorize(post)\nend\n")

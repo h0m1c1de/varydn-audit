@@ -28,11 +28,17 @@ module Varydn
 
       # Sensitive globs the pull request's files match, by File.fnmatch, the
       # renamed-from path included: moving a sensitive file is a change to it.
+      # A lockfile counts only when its diff changes a security gem.
       def sensitive_touches(pull)
-        paths = pull.files.flat_map { |file| [ file.path, file.previous_path ] }.compact.uniq
-        paths.product(@sensitive_paths.entries).filter_map do |path, entry|
-          Touch.new(path:, glob: entry.glob, category: entry.category) if File.fnmatch(entry.glob, path, MATCH_FLAGS)
+        changes(pull).product(@sensitive_paths.entries).filter_map do |(path, file), entry|
+          next unless File.fnmatch(entry.glob, path, MATCH_FLAGS) && entry.sensitive_change?(file)
+
+          Touch.new(path:, glob: entry.glob, category: entry.category)
         end.uniq
+      end
+
+      def changes(pull)
+        pull.files.flat_map { |file| [ file.path, file.previous_path ].compact.map { |path| [ path, file ] } }
       end
 
       def evaluated?

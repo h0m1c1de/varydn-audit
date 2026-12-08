@@ -76,10 +76,28 @@ module Varydn
         end
       end
 
-      ChangedFile = Data.define(:path, :status, :previous_path) do
+      # A lockfile line naming a gem: a spec, a dependency, a DEPENDENCIES
+      # entry or a checksum, two or more spaces in after the diff's + or -.
+      LOCKFILE_GEM_LINE = /\A[+-] {2,}([A-Za-z0-9][\w.-]*)(?=[ !(]|$)/
+
+      # `changed_gems` names the gems on the added and removed lines of a
+      # lockfile's diff. It is nil for any other file, and for a lockfile
+      # whose diff GitHub left out, as it does for a large one: unknown, not
+      # unchanged.
+      ChangedFile = Data.define(:path, :status, :previous_path, :changed_gems) do
         def self.from_api(file)
-          new(path: file.fetch("filename"), status: file["status"], previous_path: file["previous_filename"])
+          path = file.fetch("filename")
+          new(path:, status: file["status"], previous_path: file["previous_filename"],
+              changed_gems: (gem_names(file["patch"]) if SensitivePaths::Bundle.lockfile?(path)))
         end
+
+        def self.gem_names(patch)
+          return unless patch.is_a?(String)
+
+          patch.each_line.filter_map { |line| line[LOCKFILE_GEM_LINE, 1] }.to_set.freeze
+        end
+
+        def initialize(path:, status:, previous_path:, changed_gems: nil) = super
 
         def as_json
           { "path" => path, "status" => status, "previous_path" => previous_path }.compact

@@ -9,7 +9,7 @@
 # permissions the scenario needs.
 #
 # To keep fixtures small, fields nothing reads are dropped: `*_url`,
-# `_links` and a file's `patch`, every account but its login and type, and
+# `_links` and the `patch` of every file but a lockfile, every account but its login and type, and
 # every repository but its name and fork flag.
 require "json"
 require "optparse"
@@ -52,8 +52,16 @@ def trim_object(object, key)
   return object.slice("full_name", "fork") if key == "repo"
   return object.slice("login", "type") if key && object.key?("login")
 
-  kept = object.reject { |name, _nested| name.end_with?("_url") || %w[_links patch].include?(name) }
+  kept = object.reject { |name, _nested| dropped?(name, object) }
   kept.to_h { |name, nested| [ name, trim(nested, name) ] }
+end
+
+# A lockfile's patch is kept: it decides whether the change touched a
+# security gem.
+def dropped?(name, object)
+  return !Varydn::Audit::SensitivePaths::Bundle.lockfile?(object["filename"].to_s) if name == "patch"
+
+  name.end_with?("_url") || name == "_links"
 end
 
 def parsed(body)
