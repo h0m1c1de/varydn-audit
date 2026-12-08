@@ -1,5 +1,5 @@
 RSpec.describe Varydn::Audit::MarkdownReport do
-  let(:golden) { Pathname(__dir__).join("../../fixtures/report.md").expand_path }
+  let(:golden) { Pathname(__dir__).join("../../fixtures/golden/checkout_only.md").expand_path }
 
   around do |example|
     Dir.mktmpdir("varydn-audit-markdown") do |directory|
@@ -48,16 +48,25 @@ RSpec.describe Varydn::Audit::MarkdownReport do
     expect(rendered).to include("| **Total** | **0** |")
   end
 
-  it "marks every section it cannot evaluate yet" do
+  it "says in every section when it found nothing or could not evaluate" do
     rendered = described_class.new(report_for(findings: [], agent_configuration: Varydn::Audit::Report::NOT_EVALUATED))
                               .render
+    sections = rendered.split(/^## /).drop(1).to_h { |section| section.split("\n\n", 2).map(&:strip) }
 
-    expect(rendered.scan(/^## (.+)$/).flatten).to eq([
-                                                       "Summary", "Findings", "Agent configuration inventory",
-                                                       "Sensitive path map", "Pull request sample", "Control mapping",
-                                                       "Methodology and limitations"
-                                                     ])
-    expect(rendered.scan("Not evaluated").size).to eq(4)
+    expect(sections).to include(
+      "Policy checks" => "Not evaluated.",
+      "Findings by severity" => "No findings at any severity.",
+      "Sensitive path map" => "Not evaluated.",
+      "Pull request sample" => "Not evaluated: GitHub was not read.",
+      "Manual review notes" => "None provided."
+    )
+    expect(sections.fetch("Agent inventory")).to eq(
+      "### Configured in the repository\n\nNot evaluated.\n\n### Observed in merged pull requests\n\n" \
+      "Not evaluated: GitHub was not read."
+    )
+    expect(sections.fetch("Executive summary"))
+      .to include("The policy checks did not run.", "Merged pull requests were not read: GitHub was not read.",
+                  "No critical or high findings.")
   end
 
   it "keeps repository text inside code spans so it cannot inject markdown" do
@@ -80,5 +89,34 @@ RSpec.describe Varydn::Audit::MarkdownReport do
     rendered = described_class.new(report_for(findings: [ build_finding(line: 3), build_finding(line: 9) ])).render
 
     expect(rendered).to include("- Occurrences: 2")
+  end
+
+  it "lists the inputs the sensitive path map could not read" do
+    write("db/schema.rb", "ActiveRecord::Schema[8.1].define(version: 1) do\n  create_table \"x\" do |t|\n")
+    subject_under_test = Varydn::Audit::Subject.new(Varydn::Audit::Repository.new(@root))
+    report = Varydn::Audit::Report.new(
+      root: @root, findings: [], started_at: Time.utc(2026, 12, 8), finished_at: Time.utc(2026, 12, 8),
+      sensitive_paths: subject_under_test.sensitive_path_map
+    )
+
+    rendered = described_class.new(report).render
+
+    expect(rendered).to include("## Sensitive path map\n\nNo sensitive paths found.\n\n" \
+                                "These inputs could not be read, so the map may be incomplete:\n\n- `db/schema.rb`: ")
+  end
+
+  it "notes a pull request whose file list was truncated" do
+    pulls = { "status" => "evaluated", "pulls" => [ {
+      "number" => 7, "title" => "Big | change", "author" => "dev", "merged_at" => "2026-12-01T00:00:00Z",
+      "agent_involvement" => { "status" => "none_detected", "agents" => [], "signals" => [] }, "approvals" => [],
+      "human_approval" => false, "stale_approvals" => 0, "sensitive_paths" => [], "files_truncated" => true
+    } ] }
+    github = { "status" => "evaluated", "merged_pulls" => { "status" => "evaluated", "since" => "2026-11-01T00:00:00Z",
+                                                            "max_pulls" => 200, "reached_max_pulls" => false } }
+    report = Varydn::Audit::Report.new(root: @root, findings: [], started_at: Time.utc(2026, 12, 8),
+                                       finished_at: Time.utc(2026, 12, 8), pull_requests: pulls, github:)
+
+    expect(described_class.new(report).render)
+      .to include("| 7 | `Big \\| change` | `dev` | 2026-12-01 | None | **No** | None (file list truncated) |")
   end
 end

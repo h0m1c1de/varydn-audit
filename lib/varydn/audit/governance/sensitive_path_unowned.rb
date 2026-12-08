@@ -12,8 +12,8 @@ module Varydn
         def call
           return not_applicable("No sensitive files were found") if context.sensitive_files.empty?
 
-          exposed = sensitive_files_by_category { |file| !owned?(file) }
-          exposed.empty? ? passed : failed(exposed.map { |category, files| unowned(category, files) })
+          exposed = exposures { |file| !owned?(file) }
+          exposed.empty? ? passed : failed(exposed.map { |exposure| unowned(exposure) })
         end
 
         private
@@ -22,16 +22,21 @@ module Varydn
           context.codeowners&.owned?(file)
         end
 
-        def unowned(category, files)
+        def unowned(exposure)
           finding(
-            file: files.first,
-            scenario: "A PR from #{agent} touching #{code(files.first)} would request no owner's review, " \
-                      "because #{why}.",
-            evidence: { "sensitive_category" => category, "unowned_files" => files.first(LISTED),
-                        "unowned_count" => files.size, "codeowners" => context.codeowners&.path },
-            remediation: "Give these files an owner in CODEOWNERS, such as `#{suggested_pattern(files.first)} " \
-                         "@your-org/security`, and require code owner review on #{branch}."
+            file: exposure.example,
+            scenario: "A PR from #{agent} touching #{code(exposure.example)} (#{exposure.label}) would request " \
+                      "no owner's review, because #{why}.",
+            evidence: evidence(exposure),
+            remediation: "Give these files an owner in CODEOWNERS, such as " \
+                         "`#{suggested_pattern(exposure.example)} @your-org/security`, and require code owner " \
+                         "review on #{branch}."
           )
+        end
+
+        def evidence(exposure)
+          { "sensitive_category" => exposure.category, "unowned_files" => exposure.files.first(LISTED),
+            "unowned_count" => exposure.files.size, "codeowners" => context.codeowners&.path }
         end
 
         def why

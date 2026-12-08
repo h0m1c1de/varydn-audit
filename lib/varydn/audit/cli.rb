@@ -11,7 +11,8 @@ module Varydn
       DEFAULT_FAIL_ON = "high".freeze
 
       USAGE = <<~USAGE.freeze
-        Usage: varydn-audit assess PATH [--output DIR] [--fail-on LEVEL] [--github OWNER/NAME | --no-github]
+        Usage: varydn-audit assess PATH [--output DIR] [--notes FILE] [--fail-on LEVEL]
+                                        [--github OWNER/NAME | --no-github]
                varydn-audit --version
                varydn-audit --help
 
@@ -58,7 +59,7 @@ module Varydn
       end
 
       def assess(arguments)
-        settings = { fail_on: DEFAULT_FAIL_ON, output: nil, help: false, **GithubStep::DEFAULTS }
+        settings = { fail_on: DEFAULT_FAIL_ON, output: nil, notes: nil, help: false, **GithubStep::DEFAULTS }
         parser = assess_parser(settings)
         paths = parser.parse(arguments)
 
@@ -72,7 +73,7 @@ module Varydn
       def run_assessment(path, settings)
         step = GithubStep.new(settings, stdout: @stdout, stderr: @stderr, client: @github_client)
         github = step.collection(path)
-        report = Assessment.new(path, checks: @checks, github:).run
+        report = Assessment.new(path, checks: @checks, github:, notes: settings[:notes]).run
         @stdout.puts summary(report, path)
         step.report(report.github)
         write_report(report, settings[:output]) if settings[:output]
@@ -89,6 +90,9 @@ module Varydn
                      "Default: #{DEFAULT_FAIL_ON}") { |level| settings[:fail_on] = level }
           options.on("--output DIR", "Write report.json and report.md into DIR, creating it if needed") do |directory|
             settings[:output] = directory
+          end
+          options.on("--notes FILE", "Add the manual review notes in FILE, markdown, to the report") do |file|
+            settings[:notes] = Notes.read(file)
           end
           GithubStep.define_options(options, settings)
           options.on("-h", "--help", "Show this help") { settings[:help] = true }

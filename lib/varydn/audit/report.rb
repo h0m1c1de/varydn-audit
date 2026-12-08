@@ -12,15 +12,17 @@ module Varydn
       NOT_EVALUATED = { "status" => "not_evaluated", "files" => [] }.freeze
       GITHUB_NOT_EVALUATED = { "status" => "not_evaluated", "reason" => "GitHub was not read" }.freeze
       PULL_REQUESTS_NOT_EVALUATED = GITHUB_NOT_EVALUATED
+      SENSITIVE_PATHS_NOT_EVALUATED = { "status" => "not_evaluated", "entries" => [], "problems" => [] }.freeze
 
       attr_reader :root_name, :findings, :started_at, :finished_at, :files_scanned, :skipped, :agent_configuration,
-                  :github, :pull_requests, :checks
+                  :github, :pull_requests, :checks, :sensitive_paths, :notes
 
       # Only the directory name of the root is kept. The full path names the
       # operator's home directory and differs between machines.
       def initialize(root:, findings:, started_at:, finished_at:, files_scanned: 0, skipped: {},
                      agent_configuration: NOT_EVALUATED, github: GITHUB_NOT_EVALUATED,
-                     pull_requests: PULL_REQUESTS_NOT_EVALUATED, checks: [])
+                     pull_requests: PULL_REQUESTS_NOT_EVALUATED, checks: [],
+                     sensitive_paths: SENSITIVE_PATHS_NOT_EVALUATED, notes: nil)
         raise ArgumentError, "finished_at is before started_at" if finished_at < started_at
 
         @root_name = Pathname(root).basename.to_s
@@ -33,6 +35,8 @@ module Varydn
         @github = github
         @pull_requests = pull_requests
         @checks = checks
+        @sensitive_paths = sensitive_paths
+        @notes = notes
       end
 
       def files_skipped
@@ -52,6 +56,16 @@ module Varydn
         )
       end
 
+      # Every control in the mapping, with the findings relevant to it. A
+      # control with none is listed too, so the reader sees what was looked
+      # for as well as what was found.
+      def controls(mapping: ControlMapping.default)
+        mapping.controls.values.map do |control|
+          related = findings.select { |finding| mapping.for(finding.rule_id).include?(control) }
+          control.as_json.merge("findings" => related.size, "rules" => related.map(&:rule_id).uniq.sort)
+        end
+      end
+
       def as_json
         {
           "schema_version" => SCHEMA_VERSION,
@@ -65,19 +79,23 @@ module Varydn
             "skipped" => skipped
           },
           "summary" => summary,
-          "agent_configuration" => agent_configuration,
-          "github" => github,
-          "pull_requests" => pull_requests,
-          "checks" => checks,
+          **sections,
           "findings" => findings.map(&:as_json)
         }
       end
 
       def to_json(*)
-        "#{JSON.pretty_generate(as_json)}\n"
+        "#{PrettyJson.generate(as_json)}\n"
       end
 
       private
+
+      def sections
+        {
+          "agent_configuration" => agent_configuration, "github" => github, "pull_requests" => pull_requests,
+          "checks" => checks, "sensitive_paths" => sensitive_paths, "controls" => controls, "notes" => notes
+        }
+      end
 
       def every_skip_reason(skipped)
         unknown = skipped.keys - Repository::SKIP_REASONS

@@ -1,10 +1,12 @@
 module Varydn
   module Audit
     class Assessment
-      def initialize(root, checks:, github: Github::Collection.skipped("GitHub was not read"), clock: -> { Time.now })
+      def initialize(root, checks:, github: Github::Collection.skipped("GitHub was not read"), notes: nil,
+                     clock: -> { Time.now })
         @root = Pathname(root).expand_path
         @checks = checks
         @github = github
+        @notes = notes
         @clock = clock
       end
 
@@ -27,7 +29,8 @@ module Varydn
 
         Report.new(root: @root, findings:, started_at:, finished_at: @clock.call, files_scanned: repository.files.size,
                    skipped: repository.skipped, agent_configuration:, github: subject.github.as_json,
-                   pull_requests: subject.pull_request_review.as_json, checks: subject.governance_results)
+                   pull_requests: subject.pull_request_review.as_json, checks: subject.governance_results,
+                   sensitive_paths: subject.sensitive_path_map, notes: @notes)
       end
     end
   end

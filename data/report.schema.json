@@ -3,7 +3,7 @@
   "$id": "https://varydn.com/schemas/varydn-audit/report-1.json",
   "title": "varydn-audit report, schema version 1",
   "type": "object",
-  "required": ["schema_version", "tool", "scan", "summary", "agent_configuration", "github", "pull_requests", "checks", "findings"],
+  "required": ["schema_version", "tool", "scan", "summary", "agent_configuration", "github", "pull_requests", "checks", "sensitive_paths", "controls", "notes", "findings"],
   "additionalProperties": false,
   "properties": {
     "schema_version": { "const": 1 },
@@ -74,6 +74,52 @@
       "type": "array",
       "items": { "$ref": "#/$defs/check" }
     },
+    "sensitive_paths": {
+      "type": "object",
+      "required": ["status", "entries", "problems"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["found", "none_found", "not_evaluated"] },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["glob", "category", "reasons"],
+            "additionalProperties": false,
+            "properties": {
+              "glob": { "type": "string", "minLength": 1 },
+              "category": { "type": "string", "minLength": 1 },
+              "reasons": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "problems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "message"],
+            "additionalProperties": false,
+            "properties": { "path": { "type": "string" }, "message": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["framework", "id", "title", "findings", "rules"],
+        "additionalProperties": false,
+        "properties": {
+          "framework": { "type": "string" },
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "findings": { "type": "integer", "minimum": 0 },
+          "rules": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "notes": { "type": ["string", "null"] },
     "findings": {
       "type": "array",
       "items": { "$ref": "#/$defs/finding" }

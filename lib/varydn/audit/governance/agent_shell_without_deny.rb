@@ -23,8 +23,8 @@ module Varydn
         end
 
         def judge_denies
-          exposed = sensitive_files_by_category { |file| !denied?(file) }
-          exposed.empty? ? passed : failed(exposed.map { |category, files| undenied(category, files) })
+          exposed = exposures { |file| !denied?(file) }
+          exposed.empty? ? passed : failed(exposed.map { |exposure| undenied(exposure) })
         end
 
         def settings
@@ -49,15 +49,16 @@ module Varydn
           denies.any? { |rule| Checks::ClaudeSettings.denies_read?(rule, file, tools: DENY_TOOLS) }
         end
 
-        def undenied(category, files)
+        def undenied(exposure)
           finding(
-            file: files.first,
+            file: exposure.example,
             scenario: "Claude Code may run any shell command here and no deny rule names " \
-                      "#{code(files.first)}, so a session could rewrite it and open the PR itself.",
-            evidence: { "sensitive_category" => category, "undenied_files" => files.first(20),
-                        "undenied_count" => files.size },
+                      "#{code(exposure.example)} (#{exposure.label}), so a session could rewrite it and open the " \
+                      "PR itself.",
+            evidence: { "sensitive_category" => exposure.category, "undenied_files" => exposure.files.first(20),
+                        "undenied_count" => exposure.files.size },
             remediation: "Replace the unrestricted Bash rule with the commands the project needs, and add " \
-                         "`Edit(./#{files.first})` style deny rules for sensitive files in .claude/settings.json."
+                         "`Edit(./#{exposure.example})` style deny rules for sensitive files in .claude/settings.json."
           )
         end
       end

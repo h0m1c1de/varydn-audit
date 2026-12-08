@@ -201,6 +201,41 @@ RSpec.describe Varydn::Audit::CLI do
     end
   end
 
+  describe "assess --notes" do
+    let(:output) { File.join(repository, "out") }
+    let(:notes) { File.join(repository, "notes.md") }
+    let(:argv) { [ "assess", repository, "--no-github", "--output", output, "--notes", notes ] }
+
+    it "carries the operator's notes into both reports" do
+      File.write(notes, "Reviewed with the CTO.\n")
+
+      expect(status).to eq(described_class::EXIT_CLEAN)
+      expect(JSON.parse(File.read(File.join(output, "report.json")))["notes"]).to eq("Reviewed with the CTO.\n")
+      expect(File.read(File.join(output, "report.md")))
+        .to end_with("## Manual review notes\n\nReviewed with the CTO.\n")
+    end
+
+    it "refuses a notes file it cannot read before assessing anything" do
+      expect(status).to eq(described_class::EXIT_ERROR)
+      expect(stderr.string).to start_with("varydn-audit: --notes #{notes} could not be read: ")
+      expect(File.exist?(output)).to be(false)
+    end
+
+    it "refuses a notes file larger than the limit" do
+      File.write(notes, "x" * (described_class::Notes::LIMIT + 1))
+
+      expect(status).to eq(described_class::EXIT_ERROR)
+      expect(stderr.string).to eq("varydn-audit: --notes #{notes} is larger than 64 KB\n")
+    end
+
+    it "refuses a notes file that is not UTF-8" do
+      File.binwrite(notes, "caf\xE9\n")
+
+      expect(status).to eq(described_class::EXIT_ERROR)
+      expect(stderr.string).to eq("varydn-audit: --notes #{notes} is not UTF-8 text\n")
+    end
+  end
+
   describe "assess --output" do
     let(:output) { File.join(repository, "out", "nested") }
     let(:argv) { [ "assess", repository, "--output", output ] }

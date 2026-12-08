@@ -44,6 +44,11 @@ module Varydn
       def sensitive_paths
         @sensitive_paths ||= SensitivePaths.new(repository, sensitive_columns:)
       end
+
+      # The sensitive path map with every input that could not be read.
+      def sensitive_path_map
+        sensitive_paths.as_json(problems: [ *schema.problems, *models.problems, *sensitive_paths.problems ])
+      end
     end
   end
 end

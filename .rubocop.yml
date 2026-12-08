@@ -5,6 +5,7 @@ AllCops:
   Exclude:
     - "vendor/**/*"
     - "pkg/**/*"
+    - "spec/fixtures/**/*"
 
 Style/StringLiterals:
   EnforcedStyle: double_quotes

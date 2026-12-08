@@ -25,6 +25,17 @@ module Varydn
         @problems = bundle.problems
       end
 
+      # `problems` defaults to the bundle's; the caller adds the schema's and
+      # the models', since a map built on an unreadable schema is incomplete.
+      def as_json(problems: self.problems)
+        {
+          "status" => entries.any? ? "found" : "none_found",
+          "entries" => entries.map(&:as_json),
+          "problems" => problems.map { |problem| { "path" => problem.path, "message" => problem.message } }
+                                .uniq.sort_by { |problem| [ problem["path"], problem["message"] ] }
+        }
+      end
+
       private
 
       def active_rules(rules, bundle)

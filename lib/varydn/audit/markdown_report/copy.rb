@@ -1,8 +1,8 @@
 module Varydn
   module Audit
     class MarkdownReport
-      # The fixed prose of report.md, kept apart from the rendering so it can
-      # be reviewed as copy.
+      # The fixed prose of the reports, kept apart from the rendering so it
+      # can be reviewed as copy. report.html uses the same text.
       module Copy
         KIND_LABELS = {
           "claude_instructions" => "Claude Code instructions",
@@ -18,13 +18,18 @@ module Varydn
           "codeowners" => "CODEOWNERS"
         }.freeze
 
-        NOT_EVALUATED = {
-          "Sensitive path map" => "Not evaluated by this version. It will classify PHI, PII and payment columns, " \
-                                  "authentication, authorization and encryption code.",
-          "Pull request sample" => "Not evaluated by this version. It requires GitHub collection with a " \
-                                   "read-only token.",
-          "Control mapping" => "Not evaluated by this version."
+        CHECK_STATUS_LABELS = {
+          "failed" => "Failed",
+          "passed" => "Passed",
+          "not_evaluated" => "Could not evaluate",
+          "not_applicable" => "Not applicable"
         }.freeze
+
+        CONTROLS_INTRO = "Each finding is listed against the controls it is relevant to. A listing is not a " \
+                         "determination that a control is met or failed; that judgment belongs to the auditor.".freeze
+
+        SENSITIVE_PATHS_INTRO = "Files where a change is security sensitive, with the evidence for each. The " \
+                                "policy checks and the pull request sample are measured against this map.".freeze
 
         LIMITATIONS = [
           "The assessment ran on the operator's machine and uploaded nothing. This report leaves it only " \
@@ -35,8 +40,19 @@ module Varydn
           "Claude Code managed and user settings live outside the repository and were not visible. A path " \
           "reported as not denied may still be denied there.",
           "Instruction checks match a published phrase vocabulary. Paraphrased instructions can be missed, " \
-          "and a match is evidence for a reviewer to confirm, not a conclusion."
+          "and a match is evidence for a reviewer to confirm, not a conclusion.",
+          "Agent involvement is detected by signals and never asserted. A strong signal is an account GitHub " \
+          "marks as automated acting on the pull request. A weak signal is text anyone can type: a co-author " \
+          "trailer, a branch name or a marker in the description. An agent that leaves no signal is not seen.",
+          "Only pull requests merged into the default branch within the window were read, newest first, up " \
+          "to the cap. GitHub lists at most 3,000 files of a pull request; a longer list is marked truncated.",
+          "Branch protection and rulesets were read as they stand at the time of the assessment, not as they " \
+          "stood when each pull request merged.",
+          "The sensitive path map is built from the bundle, the code that uses security gems, conventional " \
+          "locations and the database schema. Sensitive code outside those is not on the map."
         ].freeze
+
+        NO_NOTES = "None provided.".freeze
       end
     end
   end
