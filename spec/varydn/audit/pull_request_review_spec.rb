@@ -73,6 +73,50 @@ RSpec.describe Varydn::Audit::PullRequestReview do
       expect(review.sensitive_touches(pull).map(&:path)).to eq([ "app/models/patient.rb" ])
     end
 
+    context "with a lockfile on the map for its security gems" do
+      let(:sensitive_paths) do
+        instance_double(Varydn::Audit::SensitivePaths, entries: [
+                          entry.new(glob: "Gemfile.lock", category: "auth", reasons: [], gems: Set["devise", "warden"])
+                        ])
+      end
+
+      def lockfile_change(patch)
+        Varydn::Audit::Github::ChangedFile.from_api("filename" => "Gemfile.lock", "status" => "modified",
+                                                    "patch" => patch)
+      end
+
+      def touched_by(patch)
+        review.sensitive_touches(build_pull.with(files: [ lockfile_change(patch) ])).map(&:path)
+      end
+
+      it "ignores a diff that bumps only other gems" do
+        expect(touched_by(<<~PATCH)).to be_empty
+          @@ -120,7 +120,7 @@ GEM
+               rack (>= 2.2.4)
+          -    sidekiq (8.1.7)
+          +    sidekiq (8.1.8)
+               connection_pool (>= 2.3.0)
+        PATCH
+      end
+
+      it "counts a diff that changes one of the security gems" do
+        expect(touched_by(<<~PATCH)).to eq([ "Gemfile.lock" ])
+          @@ -80,7 +80,7 @@ GEM
+          -    devise (4.9.3)
+          +    devise (4.9.4)
+               bcrypt (~> 3.0)
+        PATCH
+      end
+
+      it "counts a security gem added as a dependency of another" do
+        expect(touched_by("@@ -1,3 +1,4 @@\n     omniauth (2.1.2)\n+      warden (~> 1.2)\n")).to eq([ "Gemfile.lock" ])
+      end
+
+      it "counts a lockfile whose diff GitHub left out" do
+        expect(touched_by(nil)).to eq([ "Gemfile.lock" ])
+      end
+    end
+
     it "is empty for a pull request touching nothing sensitive" do
       expect(touched("README.md", "app/models/post.rb")).to be_empty
     end
