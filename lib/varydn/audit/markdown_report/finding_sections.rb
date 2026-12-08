@@ -35,6 +35,7 @@ module Varydn
         def optional_details(finding)
           [
             ("- Excerpt: #{code(finding.excerpt)}" unless finding.excerpt.strip.empty?),
+            view.finding_scope(finding)&.then { |scope| "- Scope: #{scope}" },
             ("- Occurrences: #{finding.occurrences}" if finding.occurrences > 1),
             ("- Remediation: #{finding.remediation}" unless finding.remediation.strip.empty?)
           ].compact

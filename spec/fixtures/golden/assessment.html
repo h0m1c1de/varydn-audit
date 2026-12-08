@@ -177,6 +177,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8r
       <dt>Rule</dt><dd><code>governance.agent_shell_without_deny</code></dd>
       <dt>Location</dt><dd><code>app/controllers/charges_controller.rb</code></dd>
       <dt>Excerpt</dt><dd><code>Claude Code may run any shell command here and no deny rule names `app/controllers/charges_controller.rb` (Authorization), so a session could rewrite it and open the PR itself.</code></dd>
+      <dt>Scope</dt><dd>Files in this category that no deny rule names: 2.</dd>
       <dt>Remediation</dt><dd>Replace the unrestricted Bash rule with the commands the project needs, and add <code>Edit(./app/controllers/charges_controller.rb)</code> style deny rules for sensitive files in .claude/settings.json.</dd>
     </dl>
   </article>
@@ -186,6 +187,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8r
       <dt>Rule</dt><dd><code>governance.agent_shell_without_deny</code></dd>
       <dt>Location</dt><dd><code>app/controllers/charges_controller.rb</code></dd>
       <dt>Excerpt</dt><dd><code>Claude Code may run any shell command here and no deny rule names `app/controllers/charges_controller.rb` (Payments), so a session could rewrite it and open the PR itself.</code></dd>
+      <dt>Scope</dt><dd>Files in this category that no deny rule names: 1.</dd>
       <dt>Remediation</dt><dd>Replace the unrestricted Bash rule with the commands the project needs, and add <code>Edit(./app/controllers/charges_controller.rb)</code> style deny rules for sensitive files in .claude/settings.json.</dd>
     </dl>
   </article>
@@ -195,6 +197,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8r
       <dt>Rule</dt><dd><code>governance.sensitive_path_unowned</code></dd>
       <dt>Location</dt><dd><code>app/controllers/charges_controller.rb</code></dd>
       <dt>Excerpt</dt><dd><code>A PR from Claude Code touching `app/controllers/charges_controller.rb` (Authorization) would request no owner&#39;s review, because no rule in .github/CODEOWNERS names an owner for it.</code></dd>
+      <dt>Scope</dt><dd>Files in this category without a code owner: 1.</dd>
       <dt>Remediation</dt><dd>Give these files an owner in CODEOWNERS, such as <code>/app/controllers/ @your-org/security</code>, and require code owner review on main.</dd>
     </dl>
   </article>
@@ -204,6 +207,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8r
       <dt>Rule</dt><dd><code>governance.sensitive_path_unowned</code></dd>
       <dt>Location</dt><dd><code>app/controllers/charges_controller.rb</code></dd>
       <dt>Excerpt</dt><dd><code>A PR from Claude Code touching `app/controllers/charges_controller.rb` (Payments) would request no owner&#39;s review, because no rule in .github/CODEOWNERS names an owner for it.</code></dd>
+      <dt>Scope</dt><dd>Files in this category without a code owner: 1.</dd>
       <dt>Remediation</dt><dd>Give these files an owner in CODEOWNERS, such as <code>/app/controllers/ @your-org/security</code>, and require code owner review on main.</dd>
     </dl>
   </article>
@@ -213,6 +217,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8r
       <dt>Rule</dt><dd><code>governance.agent_shell_without_deny</code></dd>
       <dt>Location</dt><dd><code>app/models/patient.rb</code></dd>
       <dt>Excerpt</dt><dd><code>Claude Code may run any shell command here and no deny rule names `app/models/patient.rb` (Cryptography and secrets), so a session could rewrite it and open the PR itself.</code></dd>
+      <dt>Scope</dt><dd>Files in this category that no deny rule names: 1.</dd>
       <dt>Remediation</dt><dd>Replace the unrestricted Bash rule with the commands the project needs, and add <code>Edit(./app/models/patient.rb)</code> style deny rules for sensitive files in .claude/settings.json.</dd>
     </dl>
   </article>
@@ -222,6 +227,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8r
       <dt>Rule</dt><dd><code>governance.sensitive_path_unowned</code></dd>
       <dt>Location</dt><dd><code>app/models/patient.rb</code></dd>
       <dt>Excerpt</dt><dd><code>A PR from Claude Code touching `app/models/patient.rb` (Cryptography and secrets) would request no owner&#39;s review, because no rule in .github/CODEOWNERS names an owner for it.</code></dd>
+      <dt>Scope</dt><dd>Files in this category without a code owner: 1.</dd>
       <dt>Remediation</dt><dd>Give these files an owner in CODEOWNERS, such as <code>/app/models/ @your-org/security</code>, and require code owner review on main.</dd>
     </dl>
   </article>
@@ -231,6 +237,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8r
       <dt>Rule</dt><dd><code>governance.agent_shell_without_deny</code></dd>
       <dt>Location</dt><dd><code>app/models/user.rb</code></dd>
       <dt>Excerpt</dt><dd><code>Claude Code may run any shell command here and no deny rule names `app/models/user.rb` (Authentication), so a session could rewrite it and open the PR itself.</code></dd>
+      <dt>Scope</dt><dd>Files in this category that no deny rule names: 1.</dd>
       <dt>Remediation</dt><dd>Replace the unrestricted Bash rule with the commands the project needs, and add <code>Edit(./app/models/user.rb)</code> style deny rules for sensitive files in .claude/settings.json.</dd>
     </dl>
   </article>
@@ -240,6 +247,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8r
       <dt>Rule</dt><dd><code>governance.agent_shell_without_deny</code></dd>
       <dt>Location</dt><dd><code>app/models/user.rb</code></dd>
       <dt>Excerpt</dt><dd><code>Claude Code may run any shell command here and no deny rule names `app/models/user.rb` (Models holding sensitive columns), so a session could rewrite it and open the PR itself.</code></dd>
+      <dt>Scope</dt><dd>Files in this category that no deny rule names: 2.</dd>
       <dt>Remediation</dt><dd>Replace the unrestricted Bash rule with the commands the project needs, and add <code>Edit(./app/models/user.rb)</code> style deny rules for sensitive files in .claude/settings.json.</dd>
     </dl>
   </article>
@@ -249,6 +257,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8r
       <dt>Rule</dt><dd><code>governance.sensitive_path_unowned</code></dd>
       <dt>Location</dt><dd><code>app/models/user.rb</code></dd>
       <dt>Excerpt</dt><dd><code>A PR from Claude Code touching `app/models/user.rb` (Authentication) would request no owner&#39;s review, because no rule in .github/CODEOWNERS names an owner for it.</code></dd>
+      <dt>Scope</dt><dd>Files in this category without a code owner: 1.</dd>
       <dt>Remediation</dt><dd>Give these files an owner in CODEOWNERS, such as <code>/app/models/ @your-org/security</code>, and require code owner review on main.</dd>
     </dl>
   </article>
@@ -258,6 +267,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8r
       <dt>Rule</dt><dd><code>governance.sensitive_path_unowned</code></dd>
       <dt>Location</dt><dd><code>app/models/user.rb</code></dd>
       <dt>Excerpt</dt><dd><code>A PR from Claude Code touching `app/models/user.rb` (Models holding sensitive columns) would request no owner&#39;s review, because no rule in .github/CODEOWNERS names an owner for it.</code></dd>
+      <dt>Scope</dt><dd>Files in this category without a code owner: 2.</dd>
       <dt>Remediation</dt><dd>Give these files an owner in CODEOWNERS, such as <code>/app/models/ @your-org/security</code>, and require code owner review on main.</dd>
     </dl>
   </article>

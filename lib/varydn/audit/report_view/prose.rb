@@ -4,6 +4,13 @@ module Varydn
       # The sentences both formats print, as plain text. Each renderer
       # escapes them for its own format.
       module Prose
+        # A finding that stands for a set of files names one of them as its
+        # location; the evidence holds how many there are and lists a few.
+        SCOPES = {
+          "unowned_count" => [ "unowned_files", "Files in this category without a code owner" ],
+          "undenied_count" => [ "undenied_files", "Files in this category that no deny rule names" ]
+        }.freeze
+
         def count(number, noun)
           "#{number} #{noun}#{"s" unless number == 1}"
         end
@@ -21,6 +28,15 @@ module Varydn
           return reason if reason.empty?
 
           "#{reason[0].upcase}#{reason[1..]}#{"." unless reason.end_with?(".")}"
+        end
+
+        def finding_scope(finding)
+          count_key, (list_key, label) = SCOPES.find { |key, _| finding.evidence.key?(key) }
+          return unless count_key
+
+          total = finding.evidence.fetch(count_key)
+          listed = finding.evidence.fetch(list_key).size
+          "#{label}: #{total}.#{" report.json lists the first #{listed}." if total > listed}"
         end
 
         def window_sentence
