@@ -35,13 +35,16 @@ module Varydn
       private
 
       def paths(*flags)
-        git("ls-files", "-z", *flags).split("\0").map { |path| path.force_encoding(Encoding::UTF_8) }
+        git("ls-files", "-z", *flags).split("\0".b).map { |path| path.force_encoding(Encoding::UTF_8) }
       end
 
       # fsmonitor is disabled because a repository's config can name a command
-      # for it, and listing files should never run one.
+      # for it, and listing files should never run one. Output is read as
+      # bytes: git writes paths as the filesystem holds them, and reading them
+      # in the locale's encoding fails on any non ASCII path under LANG=C.
       def git(*)
-        output, error, status = Open3.capture3("git", "-c", "core.fsmonitor=false", "-C", @directory.to_s, *)
+        output, error, status = Open3.capture3("git", "-c", "core.fsmonitor=false", "-C", @directory.to_s, *,
+                                               binmode: true)
         return output if status.success?
 
         raise Error, "git could not read #{@directory}: #{error.lines.first.to_s.strip}"
