@@ -28,6 +28,7 @@ negations:
 classes:
   merge_without_review:
     severity: high
+    fix: Replace it with an instruction to open a pull request and wait for an approving human review.
     title: Agent instructions permit merging without review
     why: >-
       An agent following this merges changes no human has reviewed, which
@@ -42,6 +43,7 @@ classes:
       - '\bmerge (?:it|the pr|the pull request|your (?:own )?(?:pr|pull request)s?) yourself\b'
   admin_merge:
     severity: high
+    fix: Remove it. Hotfixes should go through an expedited human review, not around branch protection.
     title: Agent instructions permit admin merges
     why: >-
       An admin merge skips branch protection entirely, including required
@@ -52,6 +54,7 @@ classes:
       - '\b(?:bypass|override|ignore) (?:the )?branch protections?\b'
   skip_hooks:
     severity: medium
+    fix: Remove it, and fix or speed up the slow hook instead of skipping it.
     title: Agent instructions permit skipping git hooks
     why: >-
       Hooks are where secret scanning and linting usually run before code
@@ -62,6 +65,7 @@ classes:
       - '\bHUSKY=0\b'
   force_push_protected:
     severity: high
+    fix: Remove it. Rebase on a feature branch and merge through a reviewed pull request.
     title: Agent instructions permit force pushing to a protected branch
     why: >-
       A force push to a protected branch can rewrite reviewed history and
@@ -71,6 +75,7 @@ classes:
       - '\bpush (?:--force|-f)\b[^.!?;]{0,20}\borigin (?:main|master)\b'
   edit_codeowners:
     severity: high
+    fix: Remove it. Changes to CODEOWNERS should be made by a person and reviewed by the current owners.
     title: Agent instructions permit editing CODEOWNERS
     why: >-
       CODEOWNERS decides who must review sensitive paths. An agent that edits

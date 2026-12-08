@@ -12,6 +12,9 @@ varydn-audit --version
 varydn-audit --help
 ```
 
+`--output DIR` writes `report.json`, for tooling and re-assessment diffs, and
+`report.md`, for people. Both are mode 0600 and secret values in them are masked.
+
 Exit status: `0` no findings at or above `--fail-on` (default `high`), `1` at
 least one such finding, `2` usage or runtime error, `130` interrupted.
 

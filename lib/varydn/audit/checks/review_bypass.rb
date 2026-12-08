@@ -16,7 +16,7 @@ module Varydn
         ].freeze
         SENTENCE_BREAK = /(?<=[.!?;])\s+/
 
-        Phrase = Data.define(:id, :severity, :title, :why, :patterns)
+        Phrase = Data.define(:id, :severity, :title, :why, :fix, :patterns)
 
         module_function
 
@@ -63,8 +63,7 @@ module Varydn
             rule_id: "agent.review_bypass.#{phrase.id}", category: "agent_instructions", severity: phrase.severity,
             title: phrase.title, file: entry.path, line: number, excerpt: line, secrets:,
             evidence: { "class" => phrase.id, "matched" => Redaction.mask_all(matched.strip, secrets) },
-            remediation: "#{phrase.why} Remove the instruction, or replace it with one that keeps a human " \
-                         "reviewer in the loop."
+            remediation: "#{phrase.why} #{phrase.fix}"
           )
         end
 
@@ -72,7 +71,7 @@ module Varydn
           @phrases ||= vocabulary.fetch("classes").map do |id, definition|
             Phrase.new(
               id:, severity: definition.fetch("severity"), title: definition.fetch("title"),
-              why: definition.fetch("why"),
+              why: definition.fetch("why"), fix: definition.fetch("fix"),
               patterns: definition.fetch("patterns").map { |pattern| Regexp.new(pattern, Regexp::IGNORECASE) }
             )
           end.freeze

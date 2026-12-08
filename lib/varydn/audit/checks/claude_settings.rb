@@ -97,7 +97,8 @@ module Varydn
             title: "Project settings do not stop Claude Code reading #{secret.label}",
             file: ".claude/settings.json", excerpt: "missing deny: #{secret.suggested.join(", ")}",
             evidence: { "secret_path" => secret.id, "suggested_deny" => secret.suggested },
-            remediation: "Add #{secret.suggested.join(" and ")} to permissions.deny in .claude/settings.json. " \
+            remediation: "Add #{secret.suggested.map { |rule| "`#{rule}`" }.join(" and ")} to permissions.deny " \
+                         "in .claude/settings.json. " \
                          "A Read deny does not stop `cat` through Bash, so restrict Bash as well."
           )
         end
