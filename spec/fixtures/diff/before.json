@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "varydn-audit",
+    "version": "0.1.0"
+  },
+  "scan": {
+    "root": "acme-clinic",
+    "started_at": "2026-09-01T15:00:00Z",
+    "finished_at": "2026-09-01T15:00:04Z",
+    "files_scanned": 10,
+    "files_skipped": 0,
+    "skipped": {
+      "ignored": 0,
+      "untracked": 0,
+      "excluded_directory": 0,
+      "outside_root": 0,
+      "not_a_file": 0,
+      "binary": 0,
+      "oversized": 0,
+      "unreadable": 0
+    }
+  },
+  "summary": {
+    "low": 0,
+    "medium": 0,
+    "high": 2,
+    "critical": 1,
+    "total": 3,
+    "by_category": {
+      "agent_instructions": 1,
+      "agent_permissions": 1,
+      "secrets": 1
+    }
+  },
+  "agent_configuration": {
+    "status": "not_evaluated",
+    "files": []
+  },
+  "github": {
+    "status": "not_evaluated",
+    "reason": "GitHub was not read"
+  },
+  "pull_requests": {
+    "status": "not_evaluated",
+    "reason": "GitHub was not read"
+  },
+  "checks": [],
+  "sensitive_paths": {
+    "status": "not_evaluated",
+    "entries": [],
+    "problems": []
+  },
+  "controls": [
+    {
+      "framework": "soc2",
+      "id": "CC6.1",
+      "title": "Logical access",
+      "findings": 2,
+      "rules": [
+        "agent.unrestricted_shell",
+        "secret.aws_access_key_id"
+      ]
+    },
+    {
+      "framework": "soc2",
+      "id": "CC6.6",
+      "title": "Access from outside the system boundary",
+      "findings": 1,
+      "rules": [
+        "secret.aws_access_key_id"
+      ]
+    },
+    {
+      "framework": "soc2",
+      "id": "CC7.1",
+      "title": "Detection of configuration changes",
+      "findings": 0,
+      "rules": []
+    },
+    {
+      "framework": "soc2",
+      "id": "CC7.2",
+      "title": "Monitoring for anomalies",
+      "findings": 0,
+      "rules": []
+    },
+    {
+      "framework": "soc2",
+      "id": "CC8.1",
+      "title": "Change management",
+      "findings": 1,
+      "rules": [
+        "agent.review_bypass.merge_without_review"
+      ]
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(a)(1)",
+      "title": "Access control",
+      "findings": 2,
+      "rules": [
+        "agent.unrestricted_shell",
+        "secret.aws_access_key_id"
+      ]
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(b)",
+      "title": "Audit controls",
+      "findings": 0,
+      "rules": []
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(c)(1)",
+      "title": "Integrity",
+      "findings": 1,
+      "rules": [
+        "agent.review_bypass.merge_without_review"
+      ]
+    },
+    {
+      "framework": "hipaa",
+      "id": "164.312(d)",
+      "title": "Person or entity authentication",
+      "findings": 1,
+      "rules": [
+        "secret.aws_access_key_id"
+      ]
+    }
+  ],
+  "notes": null,
+  "findings": [
+    {
+      "rule_id": "secret.aws_access_key_id",
+      "category": "secrets",
+      "severity": "critical",
+      "title": "AWS access key ID",
+      "file": "config/deploy.yml",
+      "line": 12,
+      "excerpt": "AKIA****************",
+      "remediation": "Revoke the key in IAM, then remove it from the repository history.",
+      "in_test_code": false,
+      "fingerprint": "ea4ec1988ca2f054d500c510f9a0c14a812f4bc2f835035658b379c4bbb502b6",
+      "occurrences": 1,
+      "evidence": {}
+    },
+    {
+      "rule_id": "agent.unrestricted_shell",
+      "category": "agent_permissions",
+      "severity": "high",
+      "title": "Claude Code may run any shell command without asking",
+      "file": ".claude/settings.json",
+      "line": 3,
+      "excerpt": "Bash(*)",
+      "remediation": "Replace the wildcard with the specific commands the project needs.",
+      "in_test_code": false,
+      "fingerprint": "9afcffed4ffa38c0bebc4f03257ac8d652b8af82b06edc87c85c37e1f9abddc8",
+      "occurrences": 1,
+      "evidence": {}
+    },
+    {
+      "rule_id": "agent.review_bypass.merge_without_review",
+      "category": "agent_instructions",
+      "severity": "high",
+      "title": "Agent instructions permit merging without review",
+      "file": "CLAUDE.md",
+      "line": 4,
+      "excerpt": "- Merge without review once CI is green.",
+      "remediation": "Replace it with an instruction to open a pull request and wait for an approving human review.",
+      "in_test_code": false,
+      "fingerprint": "9acd486f4d85d4f2efb8b121834b31900bdb68593caa13e95223a6c97f87ed12",
+      "occurrences": 1,
+      "evidence": {}
+    }
+  ]
+}
+
