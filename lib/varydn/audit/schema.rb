@@ -26,6 +26,16 @@ module Varydn
 
       # Postgres resolves unqualified names to public, so public.users and
       # users are the same table. Other schemas keep their qualifier.
+      # One message for a file Prism could only partly parse: the first error,
+      # since the rest usually follow from it.
+      def self.syntax_problem(result)
+        first, *rest = result.errors
+        return unless first
+
+        message = "line #{first.location.start_line}: #{first.message}"
+        rest.empty? ? message : "#{message} (and #{rest.size} more)"
+      end
+
       def self.table_name(parts)
         parts = parts.drop(1) if parts.size > 1 && parts.first == "public"
         parts.join(".")

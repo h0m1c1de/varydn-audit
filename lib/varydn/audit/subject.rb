@@ -16,6 +16,14 @@ module Varydn
       def schema
         @schema ||= Schema.new(repository)
       end
+
+      def models
+        @models ||= Models.new(repository, schema:)
+      end
+
+      def sensitive_columns
+        @sensitive_columns ||= SensitiveColumns.new(schema, models)
+      end
     end
   end
 end

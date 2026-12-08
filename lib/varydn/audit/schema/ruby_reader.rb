@@ -23,7 +23,7 @@ module Varydn
         def initialize(source)
           result = Prism.parse(source)
           @tables = {}
-          @problems = result.errors.map { |error| "line #{error.location.start_line}: #{error.message}" }
+          @problems = [ Schema.syntax_problem(result) ].compact
           visit(result.value)
         end
 
