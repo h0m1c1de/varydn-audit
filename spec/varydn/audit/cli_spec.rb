@@ -15,14 +15,14 @@ RSpec.describe Varydn::Audit::CLI do
   attr_reader :repository
 
   def check_returning(*severities)
-    lambda do |_repository|
+    lambda do |_subject|
       severities.map.with_index { |severity, index| build_finding(severity:, rule_id: "test.#{severity}_#{index}") }
     end
   end
 
   def recording_check(received)
     lambda do |checked|
-      received << checked.root
+      received << checked.repository.root
       []
     end
   end
@@ -220,6 +220,37 @@ RSpec.describe Varydn::Audit::CLI do
       expect(status).to eq(described_class::EXIT_ERROR)
       expect(stderr.string).to start_with("varydn-audit: could not write the report to ")
       expect(stderr.string.lines.size).to eq(1)
+    end
+  end
+
+  describe "assess with the default checks" do
+    subject(:status) { described_class.new(argv, stdout:, stderr:).call }
+
+    let(:output) { File.join(repository, "out") }
+
+    before do
+      File.write(File.join(repository, "CLAUDE.md"), "# Rules\n")
+      File.write(File.join(repository, ".mcp.json"), "{")
+    end
+
+    context "when the threshold is above the findings" do
+      let(:argv) { [ "assess", repository, "--output", output ] }
+
+      it "inventories agent configuration and reports the unparseable file" do
+        expect(status).to eq(described_class::EXIT_CLEAN)
+
+        report = JSON.parse(File.read(File.join(output, "report.json")))
+        expect(report["agent_configuration"]["files"].map { |file| file["path"] }).to eq([ ".mcp.json", "CLAUDE.md" ])
+        expect(report["findings"].map { |finding| finding["rule_id"] }).to eq([ "config.unparseable" ])
+      end
+    end
+
+    context "when the threshold meets the findings" do
+      let(:argv) { [ "assess", repository, "--fail-on", "medium" ] }
+
+      it "exits with the findings status" do
+        expect(status).to eq(described_class::EXIT_FINDINGS)
+      end
     end
   end
 

@@ -3,7 +3,7 @@
   "$id": "https://varydn.com/schemas/varydn-audit/report-1.json",
   "title": "varydn-audit report, schema version 1",
   "type": "object",
-  "required": ["schema_version", "tool", "scan", "summary", "findings"],
+  "required": ["schema_version", "tool", "scan", "summary", "agent_configuration", "findings"],
   "additionalProperties": false,
   "properties": {
     "schema_version": { "const": 1 },
@@ -59,12 +59,39 @@
         }
       }
     },
+    "agent_configuration": {
+      "type": "object",
+      "required": ["status", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["found", "none_found", "not_evaluated"] },
+        "files": { "type": "array", "items": { "$ref": "#/$defs/agent_configuration_file" } }
+      }
+    },
     "findings": {
       "type": "array",
       "items": { "$ref": "#/$defs/finding" }
     }
   },
   "$defs": {
+    "agent_configuration_file": {
+      "type": "object",
+      "required": ["kind", "path", "parsed", "summary", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "claude_instructions", "agents_instructions", "claude_settings", "claude_local_settings",
+            "mcp_config", "cursor_rule", "cursor_legacy_rules", "copilot_instructions",
+            "copilot_path_instructions", "claude_approvals", "codeowners"
+          ]
+        },
+        "path": { "type": "string", "minLength": 1, "pattern": "^[^/~]" },
+        "parsed": { "type": "boolean" },
+        "summary": { "type": ["object", "null"] },
+        "error": { "type": ["string", "null"] }
+      }
+    },
     "finding": {
       "type": "object",
       "required": [

@@ -25,6 +25,22 @@ RSpec.describe Varydn::Audit::Report do
     expect(errors).to be_empty
   end
 
+  it "validates with an agent configuration inventory, parsed and unparsed" do
+    Dir.mktmpdir do |directory|
+      File.write(File.join(directory, "CLAUDE.md"), "# Rules\n")
+      File.write(File.join(directory, ".mcp.json"), "{")
+      configuration = Varydn::Audit::AgentConfiguration.new(Varydn::Audit::Repository.new(directory))
+      report = report_for(configuration.findings, agent_configuration: configuration.as_json)
+
+      expect(schema.validate(JSON.parse(report.to_json)).map { |error| error["error"] }).to be_empty
+    end
+  end
+
+  it "marks the agent configuration not evaluated when none was given" do
+    expect(JSON.parse(report_for([]).to_json)["agent_configuration"])
+      .to eq("status" => "not_evaluated", "files" => [])
+  end
+
   it "validates with no findings" do
     expect(schema.valid?(JSON.parse(report_for([]).to_json))).to be(true)
   end
