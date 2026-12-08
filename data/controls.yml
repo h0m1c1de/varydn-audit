@@ -1,0 +1,60 @@
+# Control references for each rule a check can report, by ID with a short
+# title of our own. A reference means the finding is relevant to that control,
+# never that the control is met or failed. No criteria or regulation text is
+# reproduced here; a spec refuses anything beyond IDs and short titles.
+#
+# Every rule id the tool can emit is either under `rules` or listed under
+# `unmapped`, and a spec fails on one that is neither.
+version: 1
+
+frameworks:
+  soc2:
+    name: SOC 2
+    controls:
+      CC6.1: Logical access
+      CC6.6: Access from outside the system boundary
+      CC7.1: Detection of configuration changes
+      CC7.2: Monitoring for anomalies
+      CC8.1: Change management
+  hipaa:
+    name: HIPAA Security Rule
+    controls:
+      164.312(a)(1): Access control
+      164.312(b): Audit controls
+      164.312(c)(1): Integrity
+      164.312(d): Person or entity authentication
+
+rules:
+  governance.sensitive_path_unowned: [ CC8.1, 164.312(c)(1) ]
+  governance.code_owner_review_not_required: [ CC8.1, 164.312(c)(1) ]
+  governance.no_required_approvals: [ CC6.1, CC8.1, 164.312(c)(1) ]
+  governance.bot_approval_observed: [ CC8.1, 164.312(c)(1), 164.312(d) ]
+  governance.admin_bypass: [ CC6.1, CC8.1, 164.312(a)(1) ]
+  governance.observed_agent_sensitive_unreviewed: [ CC7.2, CC8.1, 164.312(b), 164.312(c)(1) ]
+  governance.stale_approvals_not_dismissed: [ CC8.1, 164.312(c)(1) ]
+  governance.no_required_status_checks: [ CC7.1, CC8.1 ]
+  governance.agent_shell_without_deny: [ CC6.1, 164.312(a)(1) ]
+
+  agent.unrestricted_shell: [ CC6.1, 164.312(a)(1) ]
+  agent.permissions_bypassed: [ CC6.1, 164.312(a)(1) ]
+  agent.secret_path_not_denied: [ CC6.1, 164.312(a)(1) ]
+  agent.local_settings_committed: [ CC6.1, CC7.1 ]
+
+  agent.review_bypass.merge_without_review: [ CC8.1, 164.312(c)(1) ]
+  agent.review_bypass.admin_merge: [ CC6.1, CC8.1, 164.312(c)(1) ]
+  agent.review_bypass.skip_hooks: [ CC7.1, CC8.1 ]
+  agent.review_bypass.force_push_protected: [ CC8.1, 164.312(c)(1) ]
+  agent.review_bypass.edit_codeowners: [ CC8.1, 164.312(c)(1) ]
+
+  secret.aws_access_key_id: [ CC6.1, CC6.6, 164.312(a)(1), 164.312(d) ]
+  secret.private_key_block: [ CC6.1, CC6.6, 164.312(a)(1), 164.312(d) ]
+  secret.github_token: [ CC6.1, CC6.6, 164.312(a)(1), 164.312(d) ]
+  secret.slack_token: [ CC6.1, CC6.6, 164.312(d) ]
+  secret.stripe_live_key: [ CC6.1, CC6.6, 164.312(d) ]
+  secret.url_credentials: [ CC6.1, CC6.6, 164.312(a)(1), 164.312(d) ]
+  secret.generic_assignment: [ CC6.1, CC6.6, 164.312(a)(1), 164.312(d) ]
+  secret.agent_env_literal: [ CC6.1, CC6.6, 164.312(a)(1), 164.312(d) ]
+
+# Rules that report on the assessment itself rather than on a control.
+unmapped:
+  - config.unparseable
