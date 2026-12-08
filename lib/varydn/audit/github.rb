@@ -46,6 +46,18 @@ module Varydn
         raise HostRefused, "refused a request to an unparseable URL"
       end
 
+      # GitHub's X-Accepted-GitHub-Permissions ("administration=read;
+      # contents=read") as the names its token settings page shows.
+      def permission_names(header)
+        pairs = header.to_s.split(/[;,]/).map(&:strip).reject(&:empty?)
+        return if pairs.empty?
+
+        pairs.map do |pair|
+          name, level = pair.split("=", 2)
+          "#{name.split("_").map(&:capitalize).join(" ")}: #{level}"
+        end.join(", ")
+      end
+
       def path_of(url)
         URI(url).path
       rescue URI::InvalidURIError

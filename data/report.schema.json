@@ -3,7 +3,7 @@
   "$id": "https://varydn.com/schemas/varydn-audit/report-1.json",
   "title": "varydn-audit report, schema version 1",
   "type": "object",
-  "required": ["schema_version", "tool", "scan", "summary", "agent_configuration", "findings"],
+  "required": ["schema_version", "tool", "scan", "summary", "agent_configuration", "github", "findings"],
   "additionalProperties": false,
   "properties": {
     "schema_version": { "const": 1 },
@@ -68,12 +68,119 @@
         "files": { "type": "array", "items": { "$ref": "#/$defs/agent_configuration_file" } }
       }
     },
+    "github": { "$ref": "#/$defs/github" },
     "findings": {
       "type": "array",
       "items": { "$ref": "#/$defs/finding" }
     }
   },
   "$defs": {
+    "github": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["evaluated", "not_evaluated"] },
+        "reason": { "type": "string" },
+        "repository": { "type": "string" },
+        "visibility": { "type": ["string", "null"] },
+        "default_branch": { "type": "string" },
+        "branch_protection": { "$ref": "#/$defs/branch_protection" }
+      },
+      "if": { "properties": { "status": { "const": "evaluated" } } },
+      "then": { "required": ["repository", "visibility", "default_branch", "branch_protection"] },
+      "else": { "required": ["reason"] }
+    },
+    "branch_protection": {
+      "type": "object",
+      "required": [
+        "branch", "status", "complete", "classic", "rulesets", "effective", "effective_for_admins", "bypass_actors",
+        "not_readable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "branch": { "type": "string" },
+        "status": { "enum": ["protected", "unprotected", "not_readable"] },
+        "complete": { "type": "boolean" },
+        "classic": {
+          "type": "object",
+          "required": ["state"],
+          "additionalProperties": false,
+          "properties": {
+            "state": { "$ref": "#/$defs/protection_state" },
+            "enforce_admins": { "type": "boolean" }
+          }
+        },
+        "rulesets": {
+          "type": "object",
+          "required": ["state", "in_force"],
+          "additionalProperties": false,
+          "properties": {
+            "state": { "$ref": "#/$defs/protection_state" },
+            "in_force": { "type": "array", "items": { "$ref": "#/$defs/ruleset" } }
+          }
+        },
+        "effective": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/requirements" }] },
+        "effective_for_admins": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/requirements" }] },
+        "bypass_actors": { "type": "array", "items": { "$ref": "#/$defs/bypass_actor" } },
+        "not_readable": { "type": "array", "items": { "$ref": "#/$defs/not_readable" } }
+      }
+    },
+    "bypass_actor": {
+      "type": "object",
+      "required": ["source", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "type": { "type": "string" },
+        "name": { "type": ["string", "null"] },
+        "id": { "type": ["integer", "null"] },
+        "mode": { "type": ["string", "null"] }
+      }
+    },
+    "protection_state": { "enum": ["present", "absent", "unavailable_on_plan", "not_readable"] },
+    "ruleset": {
+      "type": "object",
+      "required": ["id", "name", "source", "source_type", "enforcement", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "integer" },
+        "name": { "type": ["string", "null"] },
+        "source": { "type": ["string", "null"] },
+        "source_type": { "type": ["string", "null"] },
+        "enforcement": { "type": ["string", "null"] },
+        "rules": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "required": [
+        "pull_request", "required_approvals", "code_owner_review", "dismiss_stale_reviews", "last_push_approval",
+        "status_checks", "strict_status_checks", "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pull_request": { "type": "boolean" },
+        "required_approvals": { "type": "integer", "minimum": 0 },
+        "code_owner_review": { "type": "boolean" },
+        "dismiss_stale_reviews": { "type": "boolean" },
+        "last_push_approval": { "type": "boolean" },
+        "status_checks": { "type": "array", "items": { "type": "string" } },
+        "strict_status_checks": { "type": "boolean" },
+        "sources": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "not_readable": {
+      "type": "object",
+      "required": ["part", "status", "permission", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "part": { "type": "string" },
+        "status": { "type": "integer" },
+        "permission": { "type": "string" },
+        "message": { "type": ["string", "null"] }
+      }
+    },
     "agent_configuration_file": {
       "type": "object",
       "required": ["kind", "path", "parsed", "summary", "error"],

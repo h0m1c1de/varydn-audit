@@ -1,0 +1,14 @@
+{
+  "repository": "acme/clinic",
+  "recorded_at": "2026-12-08T00:00:00Z",
+  "constructed": "GitHub's answer for a repository the token cannot see.",
+  "responses": {
+    "https://api.github.com/repos/acme/clinic": {
+      "status": 404,
+      "body": {
+        "message": "Not Found",
+        "status": "404"
+      }
+    }
+  }
+}

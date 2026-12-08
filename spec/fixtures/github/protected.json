@@ -1,0 +1,152 @@
+{
+  "repository": "acme/clinic",
+  "recorded_at": "2026-12-08T00:00:00Z",
+  "constructed": "Built from GitHub's documented response schemas: no repository this tool can read has classic protection.",
+  "responses": {
+    "https://api.github.com/repos/acme/clinic": {
+      "status": 200,
+      "body": {
+        "full_name": "acme/clinic",
+        "private": true,
+        "visibility": "private",
+        "default_branch": "main"
+      }
+    },
+    "https://api.github.com/repos/acme/clinic/branches/main/protection": {
+      "status": 200,
+      "body": {
+        "required_status_checks": {
+          "strict": true,
+          "contexts": [
+            "ci/rspec"
+          ],
+          "checks": [
+            {
+              "context": "ci/rspec",
+              "app_id": 15368
+            },
+            {
+              "context": "ci/rubocop",
+              "app_id": 15368
+            }
+          ]
+        },
+        "enforce_admins": {
+          "enabled": false
+        },
+        "required_pull_request_reviews": {
+          "dismiss_stale_reviews": false,
+          "require_code_owner_reviews": true,
+          "require_last_push_approval": false,
+          "required_approving_review_count": 2,
+          "bypass_pull_request_allowances": {
+            "users": [
+              {
+                "login": "release-manager",
+                "type": "User"
+              }
+            ],
+            "teams": [
+              {
+                "slug": "platform"
+              }
+            ],
+            "apps": [
+              {
+                "slug": "dependabot"
+              }
+            ]
+          }
+        },
+        "required_signatures": {
+          "enabled": false
+        },
+        "allow_force_pushes": {
+          "enabled": false
+        },
+        "allow_deletions": {
+          "enabled": false
+        }
+      }
+    },
+    "https://api.github.com/repos/acme/clinic/rules/branches/main?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 1,
+            "dismiss_stale_reviews_on_push": true,
+            "require_code_owner_review": false,
+            "require_last_push_approval": true,
+            "required_review_thread_resolution": false
+          },
+          "ruleset_source_type": "Organization",
+          "ruleset_source": "acme",
+          "ruleset_id": 501
+        },
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "strict_required_status_checks_policy": false,
+            "required_status_checks": [
+              {
+                "context": "security/brakeman"
+              }
+            ]
+          },
+          "ruleset_source_type": "Organization",
+          "ruleset_source": "acme",
+          "ruleset_id": 501
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 3,
+            "dismiss_stale_reviews_on_push": false,
+            "require_code_owner_review": false,
+            "require_last_push_approval": false
+          },
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "acme/clinic",
+          "ruleset_id": 502
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/rulesets/501?includes_parents=true": {
+      "status": 200,
+      "body": {
+        "id": 501,
+        "name": "Org baseline",
+        "target": "branch",
+        "source_type": "Organization",
+        "source": "acme",
+        "enforcement": "active",
+        "bypass_actors": [
+          {
+            "actor_id": 5,
+            "actor_type": "RepositoryRole",
+            "bypass_mode": "always"
+          },
+          {
+            "actor_id": 29110,
+            "actor_type": "Integration",
+            "bypass_mode": "pull_request"
+          }
+        ]
+      }
+    },
+    "https://api.github.com/repos/acme/clinic/rulesets/502?includes_parents=true": {
+      "status": 200,
+      "body": {
+        "id": 502,
+        "name": "Trial: three reviewers",
+        "target": "branch",
+        "source_type": "Repository",
+        "source": "acme/clinic",
+        "enforcement": "evaluate",
+        "bypass_actors": []
+      }
+    }
+  }
+}
