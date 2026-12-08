@@ -3,7 +3,7 @@
   "$id": "https://varydn.com/schemas/varydn-audit/report-1.json",
   "title": "varydn-audit report, schema version 1",
   "type": "object",
-  "required": ["schema_version", "tool", "scan", "summary", "agent_configuration", "github", "pull_requests", "findings"],
+  "required": ["schema_version", "tool", "scan", "summary", "agent_configuration", "github", "pull_requests", "checks", "findings"],
   "additionalProperties": false,
   "properties": {
     "schema_version": { "const": 1 },
@@ -70,6 +70,10 @@
     },
     "github": { "$ref": "#/$defs/github" },
     "pull_requests": { "$ref": "#/$defs/pull_requests" },
+    "checks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/check" }
+    },
     "findings": {
       "type": "array",
       "items": { "$ref": "#/$defs/finding" }
@@ -379,6 +383,18 @@
         "parsed": { "type": "boolean" },
         "summary": { "type": ["object", "null"] },
         "error": { "type": ["string", "null"] }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": ["id", "title", "status", "reason", "findings"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "title": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["failed", "passed", "not_evaluated", "not_applicable"] },
+        "reason": { "type": ["string", "null"] },
+        "findings": { "type": "integer", "minimum": 0 }
       }
     },
     "finding": {
