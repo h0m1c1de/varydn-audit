@@ -25,6 +25,14 @@ RSpec.describe Varydn::Audit::Repository do
     repository.files.map(&:path)
   end
 
+  def with_default_external(encoding)
+    external = Encoding.default_external
+    Encoding.default_external = encoding
+    yield
+  ensure
+    Encoding.default_external = external
+  end
+
   shared_examples "an excluding walker" do
     it "excludes a symlink that resolves outside the root" do
       workspace.join("secrets.txt").write("outside\n")
@@ -157,6 +165,13 @@ RSpec.describe Varydn::Audit::Repository do
 
       expect(paths).to eq([ "docs/réglement.md" ])
       expect(paths.first.encoding).to eq(Encoding::UTF_8)
+    end
+
+    it "keeps non ASCII paths intact under a locale that is not UTF-8, such as LANG=C" do
+      write("docs/réglement.md")
+      track("docs/réglement.md")
+
+      expect(with_default_external(Encoding::US_ASCII) { paths }).to eq([ "docs/réglement.md" ])
     end
 
     it "refuses to fall back to a filesystem walk when git cannot read the checkout" do
