@@ -61,4 +61,26 @@ RSpec.describe "The golden assessment report" do
                              "Methodology and limitations", "Manual review notes"
                            ])
   end
+
+  # The sample report published on varydn.com, from an invented history in
+  # which agents wrote two of the five merged pull requests. Copy sample.html
+  # to the website as sample-report.html after regenerating it.
+  context "with the sample history" do
+    let(:report) { assess("sample_clinic", notes: fixtures.join("review_notes.md").read) }
+
+    it "renders report.md" do
+      matches_golden("sample.md", Varydn::Audit::MarkdownReport.new(report).render)
+    end
+
+    it "renders report.html" do
+      matches_golden("sample.html", Varydn::Audit::HtmlReport.new(report).render)
+    end
+
+    it "flags the agent's unreviewed change to the patient model" do
+      critical = report.findings.select { |finding| finding.severity == "critical" }
+
+      expect(critical.map(&:file)).to eq([ "github:pulls/318" ])
+      expect(critical.first.excerpt).to include("Claude Code", "app/models/patient.rb")
+    end
+  end
 end
