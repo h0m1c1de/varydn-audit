@@ -27,12 +27,32 @@ RSpec.describe Varydn::Audit::PullRequestApprovals do
     expect(approvals).not_to be_human
   end
 
-  it "classifies the author, or a commit's author, as self" do
-    commits = [ build_commit(sha: "a" * 40, author: "pat"), last_commit ]
+  it "classifies the pull request's author as self" do
+    approvals = approvals_for([ build_review(reviewer: "agent-dev", commit_id: "b" * 40) ])
+
+    expect(classes(approvals)).to eq([ %w[agent-dev self] ])
+    expect(approvals).not_to be_human
+  end
+
+  it "classifies a commit author whose commit credits an agent as self" do
+    trailers = [ { "key" => "Co-Authored-By", "value" => "Claude <noreply@anthropic.com>" } ]
+    commits = [ build_commit(sha: "a" * 40, author: "pat", trailers:), last_commit ]
     approvals = approvals_for([ build_review(reviewer: "pat", commit_id: "b" * 40) ], author: "sam", commits:)
 
     expect(classes(approvals)).to eq([ %w[pat self] ])
     expect(approvals).not_to be_human
+  end
+
+  it "counts a contributor's approval of someone else's pull request as a human review" do
+    agent_commit = build_commit(sha: "a" * 40, author: "claude[bot]", author_type: "Bot")
+    fix = build_commit(sha: "b" * 40, author: "pat")
+    approvals = approvals_for([ build_review(reviewer: "pat", commit_id: "a" * 40) ],
+                              author: "claude[bot]", commits: [ agent_commit, fix ])
+
+    expect(classes(approvals)).to eq([ %w[pat contributor] ])
+    expect(approvals).to be_human
+    expect(approvals).not_to be_current_human
+    expect(approvals.stale.map(&:reviewer)).to eq([ "pat" ])
   end
 
   it "marks an approval of an earlier commit as predating the last commit" do

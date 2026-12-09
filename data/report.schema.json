@@ -159,7 +159,7 @@
             "additionalProperties": false,
             "properties": {
               "reviewer": { "type": "string" },
-              "class": { "enum": ["human", "bot", "self"] },
+              "class": { "enum": ["human", "contributor", "bot", "self"] },
               "commit_id": { "type": ["string", "null"] },
               "current": { "type": "boolean" }
             }
