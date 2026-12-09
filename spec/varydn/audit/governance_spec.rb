@@ -273,6 +273,24 @@ RSpec.describe Varydn::Audit::Governance do
       expect(governance_result(check, protected_by(pulls:)))
         .to have_attributes(status: "passed", reason: "Reviewed 3 merged pull requests")
     end
+
+    it "passes when the human who approved an agent's pull request also pushed a fix to it" do
+      agent_commit = build_commit(sha: "a" * 40, author: "claude[bot]", author_type: "Bot")
+      fix = build_commit(sha: "b" * 40, author: "lead")
+      pull = build_pull(number: 4, author: "claude[bot]", files: [ policy ], commits: [ agent_commit, fix ],
+                        reviews: [ build_review(reviewer: "lead", commit_id: "a" * 40) ])
+
+      expect(governance_result(check, protected_by(pulls: [ pull ])).status).to eq("passed")
+    end
+
+    it "fails when the only approver ran the agent in their own commit" do
+      trailer = { "key" => "Co-authored-by", "value" => "Claude <noreply@anthropic.com>" }
+      pull = build_pull(number: 5, author: "sam", files: [ policy ],
+                        commits: [ build_commit(author: "lead", trailers: [ trailer ]) ],
+                        reviews: [ build_review(reviewer: "lead") ])
+
+      expect(sole(governance_result(check, protected_by(pulls: [ pull ])).findings).file).to eq("github:pulls/5")
+    end
   end
 
   describe "stale_approvals_not_dismissed" do

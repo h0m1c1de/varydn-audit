@@ -6,12 +6,16 @@ module Varydn
     # and a comment changes nothing.
     #
     # An approver is a bot (an automated account), self (the pull request's
-    # author, or the author of one of its commits, approving their own
-    # work) or human. An approval of a commit other than the one that
-    # merged predates the last commit: whatever was pushed after it was not
-    # reviewed.
+    # author, or the author of a commit that credits an agent, approving
+    # their own work), contributor (a person who pushed commits to someone
+    # else's pull request: they reviewed everyone's work but their own) or
+    # human. A human or a contributor approval is a human review of the
+    # pull request's author and of any agent. An approval of a commit other
+    # than the one that merged predates the last commit: whatever was
+    # pushed after it was not reviewed.
     class PullRequestApprovals
       DECISIONS = %w[APPROVED CHANGES_REQUESTED DISMISSED].freeze
+      INDEPENDENT = %w[human contributor].freeze
 
       Approval = Data.define(:reviewer, :approver_class, :commit_id, :current) do
         def as_json
@@ -32,11 +36,11 @@ module Varydn
       end
 
       def human?
-        approvals.any? { |approval| approval.approver_class == "human" }
+        approvals.any? { |approval| INDEPENDENT.include?(approval.approver_class) }
       end
 
       def current_human?
-        approvals.any? { |approval| approval.approver_class == "human" && approval.current }
+        approvals.any? { |approval| INDEPENDENT.include?(approval.approver_class) && approval.current }
       end
 
       def bot_approvers
@@ -58,13 +62,19 @@ module Varydn
 
       def approver_class(review)
         return "bot" if @agent_signals.bot?(review.reviewer, review.reviewer_type)
-        return "self" if contributors.include?(review.reviewer)
+        return "self" if review.reviewer == @pull.author || agent_operators.include?(review.reviewer)
+        return "contributor" if contributors.include?(review.reviewer)
 
         "human"
       end
 
       def contributors
-        @contributors ||= ([ @pull.author ] + @pull.commits.flat_map { |commit| [ commit.author ] }).compact.uniq
+        @contributors ||= @pull.commits.filter_map(&:author).uniq
+      end
+
+      def agent_operators
+        @agent_operators ||= @pull.commits.select { |commit| @agent_signals.agent_co_authored?(commit) }
+                                  .filter_map(&:author).uniq
       end
 
       def last_commit

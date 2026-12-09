@@ -55,6 +55,12 @@ module Varydn
         }
       end
 
+      # Whether a commit credits a known agent as co-author: its author ran
+      # the agent for that commit.
+      def agent_co_authored?(commit)
+        trailer_agents(commit).any?
+      end
+
       def name_of(agent_id)
         agents.find { |agent| agent.id == agent_id }&.name
       end
@@ -88,13 +94,19 @@ module Varydn
 
       def co_author_trailers(pull)
         pull.commits.flat_map do |commit|
-          commit.trailers.filter_map do |trailer|
-            next unless trailer["key"].casecmp?(CO_AUTHOR)
-
-            agent = agent_with_email(trailer["value"][TRAILER_EMAIL, :email])
-            agent && Signal.new(signal: "co_author_trailer", strength: "weak", agent: agent.id,
-                                evidence: "commit #{commit.sha[0, 7]}: #{trailer["key"]}: #{trailer["value"]}")
+          trailer_agents(commit).map do |trailer, agent|
+            Signal.new(signal: "co_author_trailer", strength: "weak", agent: agent.id,
+                       evidence: "commit #{commit.sha[0, 7]}: #{trailer["key"]}: #{trailer["value"]}")
           end
+        end
+      end
+
+      def trailer_agents(commit)
+        commit.trailers.filter_map do |trailer|
+          next unless trailer["key"].casecmp?(CO_AUTHOR)
+
+          agent = agent_with_email(trailer["value"][TRAILER_EMAIL, :email])
+          [ trailer, agent ] if agent
         end
       end
 
