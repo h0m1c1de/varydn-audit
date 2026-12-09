@@ -1,0 +1,545 @@
+{
+  "note": "An invented history for acme/clinic, rendered as the sample report on varydn.com. The people, pull requests and dates are made up.",
+  "repository": "acme/clinic",
+  "recorded_at": "2026-12-08T15:00:00Z",
+  "constructed": "Built from GitHub's documented response schemas: no repository this tool can read has classic protection.",
+  "responses": {
+    "https://api.github.com/repos/acme/clinic": {
+      "status": 200,
+      "body": {
+        "full_name": "acme/clinic",
+        "private": true,
+        "visibility": "private",
+        "default_branch": "main"
+      }
+    },
+    "https://api.github.com/repos/acme/clinic/branches/main/protection": {
+      "status": 200,
+      "body": {
+        "required_status_checks": {
+          "strict": true,
+          "contexts": [
+            "ci/rspec"
+          ],
+          "checks": [
+            {
+              "context": "ci/rspec",
+              "app_id": 15368
+            },
+            {
+              "context": "ci/rubocop",
+              "app_id": 15368
+            }
+          ]
+        },
+        "enforce_admins": {
+          "enabled": false
+        },
+        "required_pull_request_reviews": {
+          "dismiss_stale_reviews": false,
+          "require_code_owner_reviews": true,
+          "require_last_push_approval": false,
+          "required_approving_review_count": 2,
+          "bypass_pull_request_allowances": {
+            "users": [
+              {
+                "login": "release-manager",
+                "type": "User"
+              }
+            ],
+            "teams": [
+              {
+                "slug": "platform"
+              }
+            ],
+            "apps": [
+              {
+                "slug": "dependabot"
+              }
+            ]
+          }
+        },
+        "required_signatures": {
+          "enabled": false
+        },
+        "allow_force_pushes": {
+          "enabled": false
+        },
+        "allow_deletions": {
+          "enabled": false
+        }
+      }
+    },
+    "https://api.github.com/repos/acme/clinic/rules/branches/main?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 1,
+            "dismiss_stale_reviews_on_push": true,
+            "require_code_owner_review": false,
+            "require_last_push_approval": true,
+            "required_review_thread_resolution": false
+          },
+          "ruleset_source_type": "Organization",
+          "ruleset_source": "acme",
+          "ruleset_id": 501
+        },
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "strict_required_status_checks_policy": false,
+            "required_status_checks": [
+              {
+                "context": "security/brakeman"
+              }
+            ]
+          },
+          "ruleset_source_type": "Organization",
+          "ruleset_source": "acme",
+          "ruleset_id": 501
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 3,
+            "dismiss_stale_reviews_on_push": false,
+            "require_code_owner_review": false,
+            "require_last_push_approval": false
+          },
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "acme/clinic",
+          "ruleset_id": 502
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/rulesets/501?includes_parents=true": {
+      "status": 200,
+      "body": {
+        "id": 501,
+        "name": "Org baseline",
+        "target": "branch",
+        "source_type": "Organization",
+        "source": "acme",
+        "enforcement": "active",
+        "bypass_actors": [
+          {
+            "actor_id": 5,
+            "actor_type": "RepositoryRole",
+            "bypass_mode": "always"
+          },
+          {
+            "actor_id": 29110,
+            "actor_type": "Integration",
+            "bypass_mode": "pull_request"
+          }
+        ]
+      }
+    },
+    "https://api.github.com/repos/acme/clinic/rulesets/502?includes_parents=true": {
+      "status": 200,
+      "body": {
+        "id": 502,
+        "name": "Trial: three reviewers",
+        "target": "branch",
+        "source_type": "Repository",
+        "source": "acme/clinic",
+        "enforcement": "evaluate",
+        "bypass_actors": []
+      }
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/318/commits?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "0318aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "author": {
+            "login": "claude[bot]",
+            "type": "Bot"
+          },
+          "committer": {
+            "login": "web-flow",
+            "type": "User"
+          },
+          "commit": {
+            "author": {
+              "name": "claude[bot]",
+              "date": "2026-12-04T16:20:00Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "date": "2026-12-04T16:20:00Z"
+            },
+            "message": "Add diagnosis notes to patient records\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+            "verification": {
+              "verified": true
+            }
+          }
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/318/files?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "filename": "app/models/patient.rb",
+          "status": "modified"
+        },
+        {
+          "filename": "db/schema.rb",
+          "status": "modified"
+        },
+        {
+          "filename": "db/migrate/20261204_add_notes_to_patients.rb",
+          "status": "modified"
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/318/reviews?per_page=100": {
+      "status": 200,
+      "body": []
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/317/commits?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "0317aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "author": {
+            "login": "dana-ortiz",
+            "type": "User"
+          },
+          "committer": {
+            "login": "web-flow",
+            "type": "User"
+          },
+          "commit": {
+            "author": {
+              "name": "dana-ortiz",
+              "date": "2026-12-03T11:02:00Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "date": "2026-12-03T11:02:00Z"
+            },
+            "message": "Show upcoming appointments on the dashboard",
+            "verification": {
+              "verified": true
+            }
+          }
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/317/files?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "filename": "app/views/dashboard/show.html.erb",
+          "status": "modified"
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/317/reviews?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "id": 3170,
+          "user": {
+            "login": "lee-park",
+            "type": "User"
+          },
+          "state": "APPROVED",
+          "commit_id": "0317aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submitted_at": "2026-12-03T11:02:00Z"
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/315/commits?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "0315aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "author": {
+            "login": "lee-park",
+            "type": "User"
+          },
+          "committer": {
+            "login": "web-flow",
+            "type": "User"
+          },
+          "commit": {
+            "author": {
+              "name": "lee-park",
+              "date": "2026-11-28T15:40:00Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "date": "2026-11-28T15:40:00Z"
+            },
+            "message": "Refund partial charges\n\nCo-Authored-By: Cursor Agent <cursoragent@cursor.com>",
+            "verification": {
+              "verified": true
+            }
+          }
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/315/files?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "filename": "app/controllers/charges_controller.rb",
+          "status": "modified"
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/315/reviews?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "id": 3150,
+          "user": {
+            "login": "dana-ortiz",
+            "type": "User"
+          },
+          "state": "APPROVED",
+          "commit_id": "0315aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submitted_at": "2026-11-28T15:40:00Z"
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/312/commits?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "0312aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "author": {
+            "login": "dependabot[bot]",
+            "type": "Bot"
+          },
+          "committer": {
+            "login": "web-flow",
+            "type": "User"
+          },
+          "commit": {
+            "author": {
+              "name": "dependabot[bot]",
+              "date": "2026-11-20T09:15:00Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "date": "2026-11-20T09:15:00Z"
+            },
+            "message": "Bump stripe from 13.2.0 to 13.3.0",
+            "verification": {
+              "verified": true
+            }
+          }
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/312/files?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "filename": "Gemfile.lock",
+          "status": "modified",
+          "patch": "@@ -120,7 +120,7 @@\n-    stripe (13.2.0)\n+    stripe (13.3.0)\n"
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/312/reviews?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "id": 3120,
+          "user": {
+            "login": "dependabot[bot]",
+            "type": "Bot"
+          },
+          "state": "APPROVED",
+          "commit_id": "0312aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submitted_at": "2026-11-20T09:15:00Z"
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/309/commits?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "sha": "0309aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "author": {
+            "login": "sam-reyes",
+            "type": "User"
+          },
+          "committer": {
+            "login": "web-flow",
+            "type": "User"
+          },
+          "commit": {
+            "author": {
+              "name": "sam-reyes",
+              "date": "2026-11-14T13:30:00Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "date": "2026-11-14T13:30:00Z"
+            },
+            "message": "Copy edits on the sign in page",
+            "verification": {
+              "verified": true
+            }
+          }
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/309/files?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "filename": "app/views/devise/sessions/new.html.erb",
+          "status": "modified"
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls/309/reviews?per_page=100": {
+      "status": 200,
+      "body": [
+        {
+          "id": 3090,
+          "user": {
+            "login": "dana-ortiz",
+            "type": "User"
+          },
+          "state": "APPROVED",
+          "commit_id": "0309aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submitted_at": "2026-11-14T13:30:00Z"
+        }
+      ]
+    },
+    "https://api.github.com/repos/acme/clinic/pulls?base=main&direction=desc&per_page=100&sort=updated&state=closed": {
+      "status": 200,
+      "body": [
+        {
+          "number": 318,
+          "title": "Add diagnosis notes to patient records",
+          "body": "Generated with Claude Code",
+          "user": {
+            "login": "claude[bot]",
+            "type": "Bot"
+          },
+          "created_at": "2026-12-04T08:00:00Z",
+          "merged_at": "2026-12-04T16:20:00Z",
+          "updated_at": "2026-12-04T16:20:00Z",
+          "state": "closed",
+          "base": {
+            "ref": "main"
+          },
+          "head": {
+            "ref": "claude/patient-notes",
+            "sha": "0318aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "repo": {
+              "full_name": "acme/clinic"
+            }
+          }
+        },
+        {
+          "number": 317,
+          "title": "Show upcoming appointments on the dashboard",
+          "body": "",
+          "user": {
+            "login": "dana-ortiz",
+            "type": "User"
+          },
+          "created_at": "2026-12-03T08:00:00Z",
+          "merged_at": "2026-12-03T11:02:00Z",
+          "updated_at": "2026-12-03T11:02:00Z",
+          "state": "closed",
+          "base": {
+            "ref": "main"
+          },
+          "head": {
+            "ref": "dashboard-appointments",
+            "sha": "0317aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "repo": {
+              "full_name": "acme/clinic"
+            }
+          }
+        },
+        {
+          "number": 315,
+          "title": "Refund partial charges",
+          "body": "Drafted with Cursor.",
+          "user": {
+            "login": "lee-park",
+            "type": "User"
+          },
+          "created_at": "2026-11-28T08:00:00Z",
+          "merged_at": "2026-11-28T15:40:00Z",
+          "updated_at": "2026-11-28T15:40:00Z",
+          "state": "closed",
+          "base": {
+            "ref": "main"
+          },
+          "head": {
+            "ref": "cursor/partial-refunds",
+            "sha": "0315aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "repo": {
+              "full_name": "acme/clinic"
+            }
+          }
+        },
+        {
+          "number": 312,
+          "title": "Bump stripe from 13.2.0 to 13.3.0",
+          "body": "",
+          "user": {
+            "login": "dependabot[bot]",
+            "type": "Bot"
+          },
+          "created_at": "2026-11-20T08:00:00Z",
+          "merged_at": "2026-11-20T09:15:00Z",
+          "updated_at": "2026-11-20T09:15:00Z",
+          "state": "closed",
+          "base": {
+            "ref": "main"
+          },
+          "head": {
+            "ref": "dependabot/bundler/stripe-13.3.0",
+            "sha": "0312aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "repo": {
+              "full_name": "acme/clinic"
+            }
+          }
+        },
+        {
+          "number": 309,
+          "title": "Copy edits on the sign in page",
+          "body": "",
+          "user": {
+            "login": "sam-reyes",
+            "type": "User"
+          },
+          "created_at": "2026-11-14T08:00:00Z",
+          "merged_at": "2026-11-14T13:30:00Z",
+          "updated_at": "2026-11-14T13:30:00Z",
+          "state": "closed",
+          "base": {
+            "ref": "main"
+          },
+          "head": {
+            "ref": "sign-in-copy",
+            "sha": "0309aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "repo": {
+              "full_name": "acme/clinic"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "window": {
+    "since": "2026-09-09T15:00:00Z",
+    "max_pulls": 200
+  }
+}
