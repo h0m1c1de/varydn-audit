@@ -2,7 +2,7 @@
   "schema_version": 1,
   "tool": {
     "name": "varydn-audit",
-    "version": "0.1.2"
+    "version": "0.1.3"
   },
   "scan": {
     "root": "acme-clinic",

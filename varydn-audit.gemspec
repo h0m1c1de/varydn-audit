@@ -11,12 +11,12 @@ Gem::Specification.new do |spec|
     writes an evidence report. Runs entirely on the operator's machine.
   DESCRIPTION
   spec.homepage = "https://varydn.com"
-  spec.license = "Nonstandard"
+  spec.license = "MIT"
   spec.required_ruby_version = ">= 3.3"
 
   spec.metadata["rubygems_mfa_required"] = "true"
 
-  spec.files = Dir["lib/**/*.rb", "exe/*", "data/**/*", "README.md"]
+  spec.files = Dir["lib/**/*.rb", "exe/*", "data/**/*", "README.md", "LICENSE"]
   spec.bindir = "exe"
   spec.executables = [ "varydn-audit" ]
   spec.require_paths = [ "lib" ]

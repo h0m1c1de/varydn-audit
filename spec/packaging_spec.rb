@@ -9,11 +9,16 @@ RSpec.describe "varydn-audit packaging" do
     expect(specification.runtime_dependencies).to be_empty
   end
 
-  it "ships only library code, the executable, data and the README" do
-    allowed = %r{\A(lib/|exe/|data/|README\.md\z)}
+  it "ships only library code, the executable, data, the README and the license" do
+    allowed = %r{\A(lib/|exe/|data/|README\.md\z|LICENSE\z)}
 
     expect(specification.files).to all(match(allowed))
     expect(specification.files).to include("exe/varydn-audit", "lib/varydn/audit.rb")
+  end
+
+  it "is MIT licensed and carries the license text" do
+    expect(specification.license).to eq("MIT")
+    expect(specification.files).to include("LICENSE")
   end
 
   it "requires a Ruby that bundles Prism" do
